@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="让你的会话搭配一个负责审查每一步的第二个模型，在失误造成高昂代价之前提醒主智能体。">
+<title>顾问 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html" aria-current="page">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 顾问</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html" aria-current="page">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 06</span><strong>智能体与协作</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>顾问</h1>
+    <p class="lede">让你的会话搭配一个负责审查每一步的第二个模型，在失误造成高昂代价之前提醒主智能体。</p>
+  </header>
+  <article class="article"><p>顾问是一个在会话运行期间观察会话的第二个模型。每个步骤之后，它都会读取主智能体刚才做了什么，可以打开文件核查相关说法，并发送简短的备注：遗漏的要求、不存在的 API、无法证明任何事情的测试。主智能体会权衡每条备注并决定如何处理。</p>
+<p>对于耗时较长或风险较高的工作、不熟悉的代码，或任何值得额外花费来获取独立意见的情况，都可以使用顾问。它与<a href="review.html">代码审查</a>不同，代码审查是在更改完成后运行一次；顾问则会在工作进行过程中持续审查。</p>
+<p>顾问默认关闭。</p>
+<h2 id="turn-it-on">开启顾问</h2>
+<ol>
+<li>运行 <code>/model</code> 并为 <strong>Advisor</strong> 角色分配一个模型。</li>
+<li>运行 <code>/advisor on</code>。</li>
+<li>运行 <code>/advisor status</code> 确认它正在运行：</li>
+</ol>
+<pre><code class="language-text">Advisor is enabled (anthropic/claude-sonnet-4-5). Context: 12,400 / 200,000 tokens (6%). Spend: 11,900 input, 480 output, $0.0412.
+</code></pre>
+<p><code>/advisor on</code> 仅在当前会话中生效。若要在每个会话中启用顾问，请在 <code>/settings</code> 的 <strong>Model</strong> 选项卡中开启 <strong>Enable Advisor</strong>，或将以下内容添加到 <code>~/.omp/agent/config.yml</code>：</p>
+<pre><code class="language-yaml">modelRoles:
+  advisor: anthropic/claude-sonnet-4-5:medium
+
+advisor:
+  enabled: true
+</code></pre>
+<p>如果未为 <code>advisor</code> 角色分配模型，omp 会使用你的 <code>slow</code> 角色，然后使用其内置的强大模型列表。除非模型选择器指定了其他级别，否则顾问会以 <code>medium</code> 进行思考。</p>
+<h2 id="read-the-advisors-notes">阅读顾问的备注</h2>
+<p>备注会显示在记录中，每条备注都带有严重程度：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>严重程度</th>
+<th>含义</th>
+<th>后续处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nit</code></td>
+<td>清理工作或低风险边缘情况。</td>
+<td>在下一步悄然添加。绝不会中断。</td>
+</tr>
+<tr>
+<td><code>concern</code></td>
+<td>确实存在的风险、遗漏的约束或可能错误的方向。</td>
+<td>引导主智能体。如果智能体已经给出最终答案，它会继续处理这条备注。</td>
+</tr>
+<tr>
+<td><code>blocker</code></td>
+<td>继续下去会浪费工作或产出有问题的结果。</td>
+<td>立即中断主智能体，即使它正在执行某个步骤也一样。</td>
+</tr>
+</tbody></table>
+</div>
+<p>备注是建议，不是来自你的指令。主智能体会被告知要结合你的请求权衡这些建议。</p>
+<p>有三种情况会让备注以卡片形式留在记录中，而不是立即处理。备注会在你发送下一条消息时传递给智能体。</p>
+<ul>
+<li><strong>你按下了 <code>Esc</code>。</strong> 顾问绝不会重新启动你已停止的智能体。</li>
+<li><strong>计划模式。</strong> 只有你能推进计划。</li>
+<li><strong>智能体已完成，且备注低于继续处理的阈值。</strong> 见下文 <code>advisor.continueSeverity</code>。</li>
+</ul>
+<h2 id="control-the-advisor">控制顾问</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/advisor</code></td>
+<td>切换此会话中的顾问状态。</td>
+</tr>
+<tr>
+<td><code>/advisor on</code></td>
+<td>在此会话中启用顾问并重新加载其配置。</td>
+</tr>
+<tr>
+<td><code>/advisor off</code></td>
+<td>在此会话中停止顾问。</td>
+</tr>
+<tr>
+<td><code>/advisor status</code></td>
+<td>显示每个顾问的状态、模型、上下文用量和费用。</td>
+</tr>
+<tr>
+<td><code>/advisor dump</code></td>
+<td>将顾问的记录复制到剪贴板。</td>
+</tr>
+<tr>
+<td><code>/advisor configure</code></td>
+<td>打开多个顾问的编辑器。</td>
+</tr>
+</tbody></table>
+</div>
+<p>单独使用 <code>/advisor</code> 是切换命令，不是状态命令。这些命令都不会更改已保存的设置。</p>
+<p>对于单次无头运行，请传入 <code>--advisor</code>：</p>
+<pre><code class="language-sh">omp -p --advisor &quot;Audit this migration plan and report the safest rollout.&quot;
+</code></pre>
+<p>运行会等待顾问完成最终审查后才退出，因此可能比普通的 <code>-p</code> 运行结束得更晚。见<a href="headless.html">无头运行与 CI</a>。</p>
+<h2 id="tune-how-often-it-speaks">调整顾问发言频率</h2>
+<p>这些设置位于 <code>/settings</code> 的 <strong>Model</strong> 选项卡中的 <strong>Advisor</strong> 下。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>advisor.enabled</code></td>
+<td><code>false</code></td>
+<td>在每个会话中启动顾问。</td>
+</tr>
+<tr>
+<td><code>advisor.reviewMode</code></td>
+<td><code>turn</code></td>
+<td><code>turn</code> 会审查每个步骤。<code>agent-end</code> 会在智能体给出最终答案时审查一次。</td>
+</tr>
+<tr>
+<td><code>advisor.reviewInterval</code></td>
+<td><code>1</code></td>
+<td>每隔 N 个步骤审查一次。跳过的步骤会在下一次审查时一并纳入。</td>
+</tr>
+<tr>
+<td><code>advisor.continueSeverity</code></td>
+<td><code>concern</code></td>
+<td>使已完成的智能体继续处理的最低严重程度。<code>nit</code> 会因每条备注而继续处理。<code>blocker</code> 只会因阻断级问题而继续处理。</td>
+</tr>
+<tr>
+<td><code>advisor.immuneTurns</code></td>
+<td><code>3</code></td>
+<td>被中断后，接下来这么多个步骤中收到的其他问题会悄然处理。阻断级问题仍会中断。</td>
+</tr>
+<tr>
+<td><code>advisor.maxNotesPerUpdate</code></td>
+<td><code>4</code></td>
+<td>一次审查中接受的非阻断级备注的数量上限。</td>
+</tr>
+<tr>
+<td><code>advisor.syncBacklog</code></td>
+<td><code>off</code></td>
+<td>主智能体是否等待顾问追上进度。若顾问落后这么多次审查，<code>1</code>、<code>3</code> 或 <code>5</code> 会最多等待 30 秒。<code>strict</code> 会等待每一次计划的审查。</td>
+</tr>
+<tr>
+<td><code>tier.advisor</code></td>
+<td><code>none</code></td>
+<td>顾问请求使用的服务层级。<code>inherit</code> 会沿用主模型的设置，包括 <code>/fast</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>两种常见配置：</p>
+<ul>
+<li><strong>更省钱、更安静：</strong> 将 <code>advisor.reviewMode</code> 设为 <code>agent-end</code>，并将 <code>advisor.continueSeverity</code> 设为 <code>blocker</code>。顾问会对每个已完成的答案审查一次，只有发现严重问题时才会重新处理。</li>
+<li><strong>在你看到答案前先审查：</strong> 将 <code>advisor.reviewMode</code> 设为 <code>agent-end</code>，并将 <code>advisor.syncBacklog</code> 设为 <code>strict</code>。智能体的最终答案会等待审查完成。</li>
+</ul>
+<h2 id="tell-the-advisor-what-to-watch-for">告诉顾问需要关注什么</h2>
+<p>将审查重点写入 <code>WATCHDOG.md</code> 文件。只有顾问会读取该文件，因此不会占用主智能体的上下文。</p>
+<pre><code class="language-markdown"># Review priorities
+
+Especially watch for:
+
+- Writes that bypass the durable queue in `src/jobs/`.
+- User-controlled text rendered without escaping.
+- Schema changes without a backwards-compatible rollout.
+- Claims of success that no test or command output supports.
+</code></pre>
+<p>omp 会加载在以下位置找到的每个 <code>WATCHDOG.md</code>：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>作用范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>~/.omp/agent/WATCHDOG.md</code></td>
+<td>你的所有项目。</td>
+</tr>
+<tr>
+<td>当前目录及每个父目录中的 <code>WATCHDOG.md</code> 或 <code>.omp/WATCHDOG.md</code>，一直到仓库根目录</td>
+<td>此项目。</td>
+</tr>
+</tbody></table>
+</div>
+<p>多个文件的内容会累加；最近的文件不会替换其他文件。像 <code>@docs/security-review.md</code> 这样的行可以导入另一个文件。</p>
+<p>请让清单保持具体。“编写优秀代码”会消耗 token，却不会带来任何改变。</p>
+<h2 id="run-several-advisors">运行多个顾问</h2>
+<p>大多数工作只需要一个顾问。如果你想让不同顾问专攻不同领域，例如一个负责架构，一个负责安全，请运行 <code>/advisor configure</code>。编辑器会将名单保存到 <code>WATCHDOG.yml</code>，此文件可以位于此项目的仓库根目录，也可以位于 <code>~/.omp/agent/</code>，供你的所有项目使用。</p>
+<p>名单中的每个顾问都有自己的名称和指令，还可以选择配置自己的模型、工具和审查频率：</p>
+<pre><code class="language-yaml">advisors:
+  - name: Architecture
+    model: anthropic/claude-sonnet-4-5:medium
+    instructions: |
+      Watch module boundaries and public API growth.
+
+  - name: Final check
+    reviewMode: agent-end
+    instructions: |
+      Review the complete answer. Stay silent unless you have concrete evidence of a problem.
+</code></pre>
+<p>未配置 <code>model</code> 的顾问会使用 <code>advisor</code> 角色。在编辑器中保存的更改会立即生效。手动编辑文件后，请运行 <code>/advisor off</code>，然后运行 <code>/advisor on</code>。</p>
+<p>默认情况下，顾问的工具为只读：它可以读取和搜索文件。名单中的条目可以授予更多工具，包括能编辑文件或运行命令的工具。</p>
+<blockquote>
+<p><strong>警告：</strong> 配备 <code>edit</code>、<code>write</code> 或 <code>bash</code> 的顾问可以更改你的项目。你的审批设置仍然适用于它，但只应向你信任的模型授予这些工具，并且只在顾问确实需要时授予。</p>
+</blockquote>
+<h2 id="advise-a-subagent">为子智能体配置顾问</h2>
+<p>子智能体在运行时不会配备顾问，除非你选择为其启用。打开 <code>/agents</code>，在一个智能体上按下 <code>Enter</code>，并将其顾问设置为开启、关闭或指定模型。此后，该类型的每个子智能体都会配备自己的顾问。见<a href="subagents.html">子智能体</a>。</p>
+<h2 id="cost-and-privacy">费用与隐私</h2>
+<ul>
+<li><strong>费用。</strong> 顾问会自行发起模型请求，并单独计费。<code>/advisor status</code> 显示其花费。使用多个顾问会使费用倍增。</li>
+<li><strong>它能看到什么。</strong> 你的提示词、主智能体的输出和推理、工具调用及其结果、项目的上下文文件，以及它打开的任何文件。所有这些都会发送给顾问模型的服务提供商，而 omp 会先屏蔽它所知的机密信息。如果顾问使用的供应商与主模型不同，你的代码现在就会发送给两家供应商。</li>
+<li><strong>会保留什么。</strong> 顾问记录会与会话一同保存。它们会以只读行的形式显示在 Agent Hub 中。</li>
+</ul>
+<p>请参阅<a href="privacy.html">哪些内容会离开你的设备</a>。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>顾问设置已启用，但没有模型分配给“advisor”角色。</strong></td>
+<td>在 <code>/model</code> 中分配 <strong>Advisor</strong> 角色，并确认已登录服务提供商。然后运行 <code>/advisor on</code>。</td>
+</tr>
+<tr>
+<td><code>/advisor status</code> 将顾问显示为 <code>quota exhausted</code>。</td>
+<td>其服务提供商触及了使用限额。为该角色选择其他模型，或为 <code>advisor</code> 角色添加备用项（参见<a href="roles.html">模型和角色</a>），然后运行 <code>/advisor off</code> 和 <code>/advisor on</code>。</td>
+</tr>
+<tr>
+<td><code>/advisor status</code> 将顾问显示为 <code>error</code>。</td>
+<td>重复的请求失败导致顾问停止，以便主智能体继续运行。检查模型，然后运行 <code>/advisor off</code> 和 <code>/advisor on</code>。</td>
+</tr>
+<tr>
+<td>较晚提出的担忧没有让智能体重新开始。</td>
+<td>按下 <code>Esc</code> 后、处于计划模式时，以及对于低于 <code>advisor.continueSeverity</code> 的备注，出现这种情况是预期行为。该备注会随你的下一条消息发送。</td>
+</tr>
+<tr>
+<td>顾问打断得太频繁。</td>
+<td>提高 <code>advisor.immuneTurns</code>，将 <code>advisor.reviewMode</code> 切换为 <code>agent-end</code>，或缩小 <code>WATCHDOG.md</code> 的范围。</td>
+</tr>
+<tr>
+<td>手动编辑 <code>WATCHDOG.yml</code> 没有效果。</td>
+<td>运行 <code>/advisor off</code>，然后运行 <code>/advisor on</code>。包含无效 YAML 的文件会被跳过，并显示警告。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="review.html">代码审查</a>：对已完成的更改进行一次性审查</li>
+<li><a href="roles.html">模型和角色</a>：分配 <code>advisor</code> 角色及其备用项</li>
+<li><a href="subagents.html">子智能体</a>：为各个智能体分配自己的顾问</li>
+<li><a href="usage.html">速度、用量和费用</a>：查看顾问为会话费用增加了多少</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="subagents.html" rel="prev" class="prev">← 子智能体</a>
+    <a href="vibe.html" rel="next" class="next">氛围模式 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

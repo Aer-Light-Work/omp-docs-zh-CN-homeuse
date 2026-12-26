@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="跨项目继续工作，为重要对话命名并置顶，移动或安排会话，导出或分享副本，并清理旧历史记录。">
+<title>会话 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html" aria-current="page">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 会话</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html" aria-current="page">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 03</span><strong>会话与上下文</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>会话</h1>
+    <p class="lede">跨项目继续工作，为重要对话命名并置顶，移动或安排会话，导出或分享副本，并清理旧历史记录。</p>
+  </header>
+  <article class="article"><p>omp 会在消息和工具调用完成时自动保存对话，无需使用保存命令。每个已保存的会话都归属于启动该会话时所在的工作目录。</p>
+<p>你可以随时退出，并在同一文件夹中从上次中断的地方继续：</p>
+<pre><code class="language-sh">cd ~/work/api
+omp -c
+</code></pre>
+<p><code>-c</code> 会继续当前目录中此终端的上一个会话（若没有，则继续该目录中最近修改的会话；若仍没有，则启动新会话）。如果不想将运行记录写入磁盘，请使用 <code>omp --no-session</code> 启动。</p>
+<h2 id="start-continue-and-resume">启动、继续和恢复会话</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要…</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动一个新的已保存会话</td>
+<td><code>omp</code>，或在 omp 内使用 <code>/new</code></td>
+</tr>
+<tr>
+<td>清除模型上下文，同时保留当前会话</td>
+<td><code>/clear</code></td>
+</tr>
+<tr>
+<td>重置服务提供商的流状态，不更改对话记录</td>
+<td><code>/fresh</code></td>
+</tr>
+<tr>
+<td>继续此目录中最新的会话</td>
+<td><code>omp -c</code></td>
+</tr>
+<tr>
+<td>交互式选择已保存的会话</td>
+<td><code>omp -r</code>，或在 omp 内使用 <code>/resume</code></td>
+</tr>
+<tr>
+<td>按 ID 前缀或文件路径恢复指定会话</td>
+<td><code>omp -r &lt;id-or-path&gt;</code>，或 <code>/resume &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>启动时始终恢复最新会话</td>
+<td><code>omp config set autoResume true</code></td>
+</tr>
+<tr>
+<td>导入本地 Claude Code 或 Codex 会话</td>
+<td><code>omp --from-claude</code>、<code>omp --from-codex</code>，或 <code>/resume @claude</code>、<code>/resume @codex</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>使用 <code>/session info</code> 显示当前会话的 ID、标题、文件路径、工作目录和已启用的模式。<code>-r</code>、<code>/resume</code>、<code>/pin</code>、<code>/unpin</code> 和 <code>--fork</code> 均支持使用简短且唯一的 ID 前缀。</p>
+<h2 id="search-and-navigate-the-resume-picker">在会话恢复选择器中搜索和导航</h2>
+<p>在 shell 中运行 <code>omp -r</code>，或在 omp 内运行 <code>/resume</code>。默认情况下，选择器会显示当前仓库的会话（<code>session.worktreeScope: repo</code>，包括同级工作树；若只想显示当前文件夹中的会话，请将其设为 <code>directory</code>）。</p>
+<p>输入内容即可按标题、会话 ID、文件夹路径或匹配的文本片段搜索，甚至可以找到长会话中较早的提示词。置顶会话始终显示在顶部，<strong>interrupted</strong>、<strong>aborted</strong> 或 <strong>error</strong> 等状态徽标会标记未完成的运行。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Enter</code></td>
+<td>恢复高亮显示的会话。</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>在 <strong>current folder</strong> 和 <strong>all projects</strong> 之间切换（在所有项目视图中，每条结果前都会显示其所属文件夹）。</td>
+</tr>
+<tr>
+<td><code>Up</code> / <code>Down</code>，<code>PageUp</code> / <code>PageDown</code></td>
+<td>在结果之间移动。</td>
+</tr>
+<tr>
+<td><code>Home</code> / <code>End</code></td>
+<td>跳到第一条或最后一条结果。</td>
+</tr>
+<tr>
+<td><code>F2</code></td>
+<td>重命名高亮显示的会话。</td>
+</tr>
+<tr>
+<td><code>Alt+K</code> / <code>Alt+Shift+K</code></td>
+<td>置顶或取消置顶高亮显示的会话。</td>
+</tr>
+<tr>
+<td><code>Delete</code>，或在搜索框为空时按 <code>Backspace</code></td>
+<td>确认后删除高亮显示的会话。</td>
+</tr>
+<tr>
+<td><code>Escape</code></td>
+<td>先清除搜索内容，再关闭选择器。</td>
+</tr>
+</tbody></table>
+</div>
+<p>恢复另一个现有目录中的会话时，omp 会将工作目录切换到该目录。如果记录的目录已不存在，交互式启动时会询问是否将会话的根目录改为当前目录。</p>
+<h2 id="name-pin-and-delete">命名、置顶和删除</h2>
+<h3 id="name-and-pin">命名和置顶</h3>
+<p>为重要会话设置清晰的标题，而不是仅靠首条消息的预览来辨认：</p>
+<pre><code class="language-text">/rename Streaming importer investigation
+/pin
+</code></pre>
+<ul>
+<li><code>/rename [title]</code> 设置标题；省略 <code>&lt;title&gt;</code> 时，会根据对话生成标题。</li>
+<li><code>/pin [session-id]</code> 切换会话在恢复列表顶部的置顶状态。</li>
+<li><code>/unpin [session-id]</code> 直接取消会话置顶。</li>
+</ul>
+<p>将会话移到其他文件夹时，其置顶状态会随会话保留。</p>
+<blockquote>
+<p><strong>注意：</strong> <code>/session pin [account]</code> 与 <code>/pin</code> 不同：前者为本次会话的当前服务提供商固定一个已保存的 OAuth 账户，而不是在会话恢复选择器中置顶会话。</p>
+</blockquote>
+<h3 id="delete">删除</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在 <code>/resume</code> 中使用 <code>Delete</code> / <code>Backspace</code></td>
+<td>确认后删除高亮显示的会话及其产物。</td>
+</tr>
+<tr>
+<td><code>/session delete</code></td>
+<td>删除当前会话并返回会话选择器。</td>
+</tr>
+<tr>
+<td><code>/delete</code></td>
+<td>删除当前会话并立即启动新会话。</td>
+</tr>
+<tr>
+<td><code>/new</code></td>
+<td>将当前会话保留在磁盘上，并启动新会话。</td>
+</tr>
+</tbody></table>
+</div>
+<p>删除无法撤销。如果之后可能需要对话记录，请先运行 <code>/export</code>，或复制 <code>/session info</code> 所显示的 JSONL 文件。</p>
+<h2 id="move-sessions-folders-and-machines">移动会话、文件夹和跨机器迁移</h2>
+<ul>
+<li><strong>将当前会话移到另一个目录</strong>：运行 <code>/move &lt;path&gt;</code>。omp 会移动已保存的会话及其产物，更新其工作目录，并在目标文件夹下列出该会话。</li>
+<li><strong>将当前会话移到新的工作树</strong>：运行 <code>/wt [branch]</code>（别名为 <code>/worktree</code>），创建一个包含当前改动的工作树，并将会话移入其中。</li>
+<li><strong>移动磁盘上的项目文件夹</strong>：在另一个终端中运行 <code>omp mv &lt;source&gt; &lt;destination&gt;</code>。守护进程会暂停受影响的写入进程，移动目录及其历史记录，然后在新路径下恢复这些会话。如果有写入进程无法暂停，移动操作就不会开始。如果旧版守护进程不支持会话租约，omp 会先请求交接。如果没有兼容的守护进程，移动操作将不会进行协调，并发写入的数据可能会丢失。</li>
+<li><strong>添加额外的工作区目录</strong>：使用 <code>/add-dir &lt;path&gt;</code>、<code>/remove-dir &lt;path&gt;</code> 和 <code>/dirs</code>，在同一个会话中跨多个根目录工作。</li>
+<li><strong>将会话迁移到另一台机器</strong>：</li>
+</ul>
+<pre><code class="language-sh">omp session pack &lt;session-id-or-jsonl&gt; /tmp/session.tar
+omp session unpack /tmp/session.tar --cwd ~/src/project
+omp session moved &lt;session-id-or-jsonl&gt; --to cloud
+</code></pre>
+<p><code>pack</code> 会将会话连同其产物和图像二进制数据打包。<code>unpack</code> 会将其安装到 <code>--cwd</code> 下（并输出新的会话文件路径）。<code>moved</code> 会将原处留下的副本标记为过时，以便日后恢复它时明确创建分支，而不是在没有提示的情况下产生分歧。使用 <code>omp session lease [--json] -- &lt;session-id&gt;...</code> 检查会话当前是否由某个正在运行的 omp 进程持有。</p>
+<h2 id="schedule-a-prompt-for-later">安排稍后发送提示词</h2>
+<p>使用 <code>/schedule</code>，在经过一段延迟后、到达指定的本地时间时，或在服务提供商的速率限制重置时自动发送提示词：</p>
+<pre><code class="language-text">/schedule 45m Check whether the staging deploy finished and summarize any errors
+/schedule 14:05 Run the integration suite and open a PR if green
+/schedule reset Continue migrating the remaining callers
+</code></pre>
+<p>支持的时间格式：</p>
+<ul>
+<li><strong>时长</strong>：<code>d</code>、<code>h</code>、<code>m</code>、<code>s</code> 的组合（例如 <code>30m</code>、<code>2h30m</code>、<code>1d</code>）。</li>
+<li><strong>钟表时间</strong>：使用 24 小时制或 12 小时制的本地时间（例如 <code>14:05</code>、<code>9pm</code>、<code>7:30am</code>），以该时刻下一次出现为准。</li>
+<li><strong>速率限制重置</strong>：<code>reset</code> 或 <code>limit</code> 会将提示词安排在当前服务提供商的速率限制窗口重置 30 秒后发送。</li>
+</ul>
+<p>已安排的提示词会随会话保留，重启或恢复会话后仍然有效。如果到达预定时间时有轮次正在进行，提示词会排队等待该轮次结束；如果到达预定时间时 omp 已关闭，提示词会在交互式恢复会话时发送。使用 <code>/schedule</code>（或 <code>/schedule list</code>）和 <code>/schedule cancel &lt;id&gt;|all</code> 查看或取消待发送的提示词。</p>
+<h2 id="export-share-and-inspect-artifacts">导出、分享和查看产物</h2>
+<ul>
+<li><strong>导出本地 HTML</strong>：<code>/export [path]</code>（或 <code>omp --export &lt;session.jsonl&gt; &lt;out.html&gt;</code>）写入一个独立的只读 HTML 文件。无法从导出的 HTML 恢复会话。</li>
+<li><strong>分享加密链接</strong>：<code>/share</code>（或 <code>omp share &lt;session-id-or-path&gt;</code>）在客户端加密快照，并上传加密后的数据块。解密密钥保留在 URL 片段中，不会发送到服务器。默认会对敏感信息进行脱敏，但任何拥有完整 URL 的人都能读取快照，因此请在分享前检查。</li>
+<li><strong>复制或导出对话记录</strong>：<ul>
+<li><code>/dump</code> 将纯文本对话记录复制到剪贴板，并将原始 LLM 请求 JSON 写入临时文件。</li>
+<li><code>/dump all</code> 写入一个 ZIP 压缩包，其中包含主对话记录、LLM 请求 JSON 和子智能体文件。</li>
+<li><code>/dump anon</code>（或 <code>omp anonymize</code>）写入一个脱敏后的 ZIP 压缩包，使用一致的模拟标记替换内容，同时保留元数据。</li>
+</ul>
+</li>
+<li><strong>移交可编辑副本</strong>：发送 <code>/session info</code> 报告的 JSONL 文件。接收者可使用 <code>omp --fork ./received-session.jsonl</code> 将其作为独立会话分叉到自己的检出目录中。</li>
+<li><strong>查看会话文件和追踪记录</strong>：运行 <code>/local [name]</code>（或按 <code>Alt+G</code>），在 <code>$EDITOR</code> 中打开会话的 <code>local://</code> 草稿或溢出文件；或运行 <code>/trace</code>，在本地统计仪表板中打开此会话的追踪记录。</li>
+</ul>
+<h2 id="restart-and-crash-recovery">重启与崩溃恢复</h2>
+<ul>
+<li><strong>正常重启</strong>：在 omp 中运行 <code>/restart</code>，以相同的启动选项重新启动，并恢复当前会话及其正在运行的子智能体。</li>
+<li><strong>崩溃或终端重启后恢复</strong>：使用 <code>omp --restore</code> 启动（<a href="tern.html">Tern</a> 中会自动执行），或返回项目目录并运行 <code>omp -c</code>。</li>
+<li><strong>意外停止后核查</strong>：omp 会保留崩溃前已完成的每条记录，并忽略末尾不完整的记录。在 <code>omp -r</code> 中检查标记为 <strong>interrupted</strong> 的会话，阅读有关待处理工具调用的警告，并在重新运行命令前确认是否已产生外部副作用。</li>
+</ul>
+<h2 id="clean-up-old-sessions-omp-gc">清理旧会话（<code>omp gc</code>）</h2>
+<p>运行 <code>omp gc</code> 查看将清理的内容（默认仅试运行），然后加上 <code>--apply</code> 执行清理：</p>
+<pre><code class="language-sh">omp gc
+omp gc --apply
+omp gc --stale --compress --apply
+</code></pre>
+<p>默认情况下，<code>omp gc --apply</code> 会清除未被引用的数据块（<code>--blobs</code>）、归档长期不活跃的会话（<code>--archive</code>），并对数据库 WAL 文件执行检查点操作（<code>--wal</code>）。此外，还有三个可选择启用的阶段：</p>
+<ul>
+<li><code>--stale</code>：清除失去关联的会话标记，以及过时的调试报告或协作副本。</li>
+<li><code>--compress</code>：对闲置的会话文件应用透明文件系统压缩（APFS、NTFS）。</li>
+<li><code>--strip</code>：从长期闲置的会话中移除服务提供商的重放数据（签名、加密的推理内容和缓存的响应）。</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>autoResume</code></td>
+<td><code>false</code></td>
+<td>不带参数运行 <code>omp</code> 时，自动继续项目中最近的会话。</td>
+</tr>
+<tr>
+<td><code>session.worktreeScope</code></td>
+<td><code>repo</code></td>
+<td><code>repo</code> 会将同级 Git 工作树纳入会话恢复选择器的当前文件夹范围；<code>directory</code> 则仅限当前目录。</td>
+</tr>
+<tr>
+<td><code>gc.coldArchiveAfterDays</code></td>
+<td><code>30</code></td>
+<td>会话至少创建多少天后，<code>omp gc --archive</code> 才会将其归档。</td>
+</tr>
+<tr>
+<td><code>gc.retainNewestGlobal</code></td>
+<td><code>20</code></td>
+<td>全局至少保留多少个最新会话不归档。</td>
+</tr>
+<tr>
+<td><code>gc.retainNewestPerCwd</code></td>
+<td><code>10</code></td>
+<td>每个工作目录至少保留多少个最新会话不归档。</td>
+</tr>
+<tr>
+<td><code>gc.autoCompress</code></td>
+<td><code>false</code></td>
+<td>在交互式启动时独立运行 <code>omp gc --compress --apply</code>，每天最多一次。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="profiles-locations-and-privacy">配置档案、存储位置和隐私</h2>
+<p>会话按<strong>配置档案</strong>（<code>omp --profile &lt;name&gt;</code>）和<strong>工作目录</strong>划分。默认配置档案将会话存储在 <code>~/.omp/agent/sessions/</code> 下；具名配置档案将会话存储在 <code>~/.omp/profiles/&lt;name&gt;/agent/sessions/</code> 下。传入 <code>--session-dir &lt;path&gt;</code>，即可在自定义目录中存储和恢复会话。</p>
+<p>保存的会话可能包含源代码片段、工具输出、文件路径，以及命令输出的敏感信息。请像保护源代码和凭据一样保护会话目录。</p>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>会话恢复选择器显示没有会话</td>
+<td>按 <code>Tab</code> 查看所有项目，确认启动时使用了相同的 <code>--profile</code> 或 <code>--session-dir</code>，或在原会话中检查 <code>/session info</code>。</td>
+</tr>
+<tr>
+<td><code>omp -c</code> 打开了错误的会话</td>
+<td><code>-c</code> 优先选择此终端中的上一个会话，其次选择该文件夹中最近的会话。请使用 <code>omp -r</code>，或使用 <code>/rename</code> 和 <code>/pin</code> 操作你的主会话。</td>
+</tr>
+<tr>
+<td>找不到会话 ID</td>
+<td>在 <code>/resume</code> 中按 <code>Tab</code> 搜索所有项目，使用更长的 ID 前缀，或切换回原来的 <code>--profile</code>。</td>
+</tr>
+<tr>
+<td><code>/fork</code> 或 <code>/delete</code> 不可用</td>
+<td>等待正在流式输出的轮次结束，或中止该轮次。使用 <code>--no-session</code> 启动的会话没有可供分叉或删除的文件，刚创建的空会话也尚未保存文件。</td>
+</tr>
+<tr>
+<td><code>/schedule reset</code> 显示重置时间未知</td>
+<td>当前服务提供商未报告重置时间。请改为指定时长（<code>2h30m</code>）或具体时刻（<code>14:05</code>）。</td>
+</tr>
+<tr>
+<td>项目文件夹在 omp 外被重命名</td>
+<td>在交互式终端中按 ID 恢复会话，将会话的根目录改为当前目录；下次也可以使用 <code>omp mv</code>，将文件夹和会话一起移动。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="session-tree.html">会话树</a>：回退到较早的轮次、就地创建分支，或分叉为新会话。</li>
+<li><a href="context.html">上下文与压缩</a>：随着上下文逐渐占满，对长会话进行压缩、移交或精简。</li>
+<li><a href="memory.html">记忆</a>：让 omp 在不同会话之间保留事实信息。</li>
+<li><a href="session-format.html">会话格式</a>：供脚本和工具使用的磁盘 JSONL 结构。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="voice.html" rel="prev" class="prev">← 语音</a>
+    <a href="session-tree.html" rel="next" class="next">会话树 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="开启记忆，让 omp 将决策、约定和偏好从一个会话带到下一个会话。">
+<title>记忆 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html" aria-current="page">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 记忆</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html" aria-current="page">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 03</span><strong>会话与上下文</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>记忆</h1>
+    <p class="lede">开启记忆，让 omp 将决策、约定和偏好从一个会话带到下一个会话。</p>
+  </header>
+  <article class="article"><p>记忆让 omp 能够跨会话记住信息：如何构建这个仓库、你上周做了什么决定，以及你希望如何进行审查。没有记忆时，每个新会话都只从你的<a href="context-files.html">上下文文件</a>获取信息。</p>
+<p>记忆默认关闭。它与相关功能的区别在于由谁写入，以及保留多久：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>写入者</th>
+<th>保留时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="context-files.html">上下文文件</a></td>
+<td>你</td>
+<td>直到你修改它们</td>
+</tr>
+<tr>
+<td><a href="context.html">压缩</a></td>
+<td>omp，用于缩短单个长会话</td>
+<td>仅限该会话</td>
+</tr>
+<tr>
+<td>记忆</td>
+<td>omp，从你的过往会话中提取</td>
+<td>跨会话保留</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="turn-memory-on">开启记忆</h2>
+<p>选择一个后端。后端决定 omp 将记忆存在哪里以及如何记忆。</p>
+<pre><code class="language-sh">omp config set memory.backend sharpshooter
+</code></pre>
+<p>你也可以在 <code>/settings</code> 的 <strong>Memory</strong> 选项卡中选择后端。若只想在某个仓库中使用某个后端，请在该仓库的 <code>.omp/config.yml</code> 中设置同一个键。参见<a href="settings.html">设置</a>。</p>
+<p>然后照常工作。在之后的会话中运行 <code>/memory</code>，即可查看 omp 现在会向每个新会话引入哪些内容。</p>
+<h2 id="choose-a-backend">选择后端</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>使用</th>
+<th>存储位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>简短易读地记录你在项目中做出的决定</td>
+<td><code>sharpshooter</code></td>
+<td>你机器上的文件，按项目存储</td>
+</tr>
+<tr>
+<td>可搜索、可逐条添加、更正和遗忘的记忆</td>
+<td><code>mnemopi</code></td>
+<td>你机器上的数据库</td>
+</tr>
+<tr>
+<td>无需你动手即可生成的过往会话摘要</td>
+<td><code>local</code></td>
+<td>你机器上的文件，按项目存储</td>
+</tr>
+<tr>
+<td>存放在服务器上、可跨机器或与团队共享的记忆</td>
+<td><code>hindsight</code></td>
+<td>你的 Hindsight 服务器</td>
+</tr>
+<tr>
+<td>不使用记忆</td>
+<td><code>off</code>（默认）</td>
+<td>不存储任何内容</td>
+</tr>
+</tbody></table>
+</div>
+<p>一次只能启用一个后端。切换后端不会在后端之间迁移记忆，关闭后端也不会删除它已存储的内容。</p>
+<h3 id="sharpshooter">Sharpshooter</h3>
+<p>Sharpshooter 为每个项目维护三个简短的文件，分别记录架构决策、产品决策和风格决策。它读取你输入的提示词，记录其中具有长期价值的内容：一项决定、一条约束、一种你否决的方案，或一项更正。每隔几分钟，它就会将新笔记合并到这三个文件中。该项目的新会话启动时，这些文件会被纳入上下文。</p>
+<p>它适合那些关键知识在于你做了什么决定，而不在于每次会话中发生了什么的项目。它不需要服务器。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sharpshooter.model</code></td>
+<td>未设置</td>
+<td>用于提取和合并决策的模型。未设置时使用 <code>smol</code> <a href="roles.html">角色</a>。</td>
+</tr>
+<tr>
+<td><code>sharpshooter.minPromptLength</code></td>
+<td><code>16</code></td>
+<td>字符数少于此值的提示词不会被检查。调低此值可捕获“选项 2”之类的简短回答。</td>
+</tr>
+<tr>
+<td><code>sharpshooter.intervalMinutes</code></td>
+<td><code>5</code></td>
+<td>将笔记合并到文件中的最短时间间隔。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>/memory queue</code> 列出待合并的笔记。<code>/memory sync</code> 立即合并这些笔记。</p>
+<h3 id="mnemopi">Mnemopi</h3>
+<p>Mnemopi 将可搜索的记忆存储在本地数据库中。会话开始时，omp 会检索与你第一条提示词相关的记忆。工作期间，它会在后台保存已完成的轮次。你也可以用自然语言告诉 omp 要记住什么、忘记什么。</p>
+<p>默认情况下，每个项目都有自己的记忆。<code>mnemopi.scoping</code> 可更改这一行为：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>per-project</code>（默认）</td>
+<td>每个项目文件夹都有自己的记忆。不共享任何内容。</td>
+</tr>
+<tr>
+<td><code>per-project-tagged</code></td>
+<td>omp 将记忆写入项目记忆，并从项目记忆和共享的全局记忆中检索。</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td>所有项目共用同一份记忆。</td>
+</tr>
+</tbody></table>
+</div>
+<p>Mnemopi 运行本地嵌入模型，按语义进行搜索。它还使用你的 <code>memory</code> 角色所用的模型提取事实，因此会话文本会发送给该模型的服务提供商。将 <code>mnemopi.llmMode</code> 设为 <code>none</code> 可跳过此步骤。</p>
+<h3 id="local">Local</h3>
+<p>Local 后端在 omp 启动时在后台读取你的过往会话，提取值得保留的内容，并为项目编写摘要。该项目的下一次会话启动时，摘要会被纳入上下文。</p>
+<p>它按批次生成摘要，不是可搜索的存储。你无法要求它记住或忘记某一条事实。它使用你常用的模型读取过往会话，因此这些会话的文本会再次发送给你的模型服务提供商。</p>
+<p>会话需要经过一段时间才会被 Local 后端读取，因此今天工作的记忆会在之后的会话中出现，而不会立即出现。</p>
+<h3 id="hindsight">Hindsight</h3>
+<p>Hindsight 将记忆存储在由你运行或你有权访问的 <a href="https://hindsight.vectorize.io/">Hindsight</a> 服务器上。服务器将记忆分组存放在不同的记忆库中。</p>
+<pre><code class="language-yaml">memory:
+  backend: hindsight
+hindsight:
+  apiUrl: http://localhost:8888
+</code></pre>
+<p>如果服务器需要令牌，请设置 <code>hindsight.apiToken</code> 或 <code>HINDSIGHT_API_TOKEN</code> 环境变量。</p>
+<p>omp 会在会话的第一轮检索记忆，并每隔几轮将已完成的对话轮次发送给服务器。你的提示词和 omp 的回复会离开你的机器并发送到该服务器。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hindsight.apiUrl</code></td>
+<td><code>http://localhost:8888</code></td>
+<td>服务器地址。</td>
+</tr>
+<tr>
+<td><code>hindsight.apiToken</code></td>
+<td>未设置</td>
+<td>服务器需要令牌时使用的令牌。<code>HINDSIGHT_API_TOKEN</code> 也可用于设置此令牌。</td>
+</tr>
+<tr>
+<td><code>hindsight.scoping</code></td>
+<td><code>per-project-tagged</code></td>
+<td><code>per-project-tagged</code> 共享一个记忆库，并为各项目的记忆加上标签。<code>per-project</code> 为每个项目分配独立的记忆库。<code>global</code> 使用同一个记忆库，不区分项目。</td>
+</tr>
+<tr>
+<td><code>hindsight.autoRecall</code></td>
+<td><code>true</code></td>
+<td>在第一轮检索记忆。</td>
+</tr>
+<tr>
+<td><code>hindsight.autoRetain</code></td>
+<td><code>true</code></td>
+<td>将已完成的轮次发送给服务器。</td>
+</tr>
+</tbody></table>
+</div>
+<p>Hindsight 还保存心智模型，即由服务器持续维护的摘要，例如关于你的偏好的摘要。使用 <code>/memory mm</code> 管理这些模型：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/memory mm list</code></td>
+<td>列出心智模型</td>
+</tr>
+<tr>
+<td><code>/memory mm show &lt;id&gt;</code></td>
+<td>显示一个心智模型</td>
+</tr>
+<tr>
+<td><code>/memory mm refresh [id]</code></td>
+<td>刷新一个心智模型，或刷新所有会自动刷新的心智模型</td>
+</tr>
+<tr>
+<td><code>/memory mm history &lt;id&gt;</code></td>
+<td>显示一个心智模型的变更情况</td>
+</tr>
+<tr>
+<td><code>/memory mm seed</code></td>
+<td>创建缺失的内置心智模型</td>
+</tr>
+<tr>
+<td><code>/memory mm delete &lt;id&gt;</code></td>
+<td>从服务器删除一个心智模型</td>
+</tr>
+<tr>
+<td><code>/memory mm reload</code></td>
+<td>将心智模型重新加载到当前会话</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="tell-omp-what-to-remember">告诉 omp 要记住什么</h2>
+<p>使用 <code>mnemopi</code> 或 <code>hindsight</code> 时，直接用普通提示词即可：</p>
+<pre><code class="language-text">Remember that this repository uses pnpm and Node 22.
+</code></pre>
+<pre><code class="language-text">Before changing authentication, recall why we rejected session cookies.
+</code></pre>
+<pre><code class="language-text">What have you learned about how I review pull requests?
+</code></pre>
+<p>使用 <code>sharpshooter</code> 时，在提示词中陈述决定即可。无需明确要求，omp 就会将其记录下来：</p>
+<pre><code class="language-text">We will not add an ORM. Keep all queries in plain SQL under db/queries.
+</code></pre>
+<p><code>local</code> 后端无法按要求保存某一条事实。它从已结束的会话中学习。</p>
+<p>记忆是背景知识，不是指令。当记忆与当前提示词或正在处理的代码不一致时，omp 以提示词和代码为准。</p>
+<h2 id="see-what-omp-remembers">查看 omp 记住了什么</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>显示内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/memory</code> 或 <code>/memory view</code></td>
+<td>omp 添加到当前会话的记忆</td>
+</tr>
+<tr>
+<td><code>/memory stats</code></td>
+<td>当前启用的后端的统计信息（如有）</td>
+</tr>
+<tr>
+<td><code>/memory diagnose</code></td>
+<td>当前启用的后端的诊断信息（如有）</td>
+</tr>
+<tr>
+<td><code>/memory queue</code></td>
+<td>待合并的笔记（仅限 <code>sharpshooter</code>）</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果 <code>/memory</code> 返回 <strong>记忆载荷为空（记忆后端已关闭、已禁用，或无可用记忆）。</strong>，则表示后端已关闭，或它还没有此项目的记忆。</p>
+<h2 id="update-memory-now">立即更新记忆</h2>
+<p><code>/memory sync</code> 立即执行当前启用的后端的维护任务。<code>/memory enqueue</code> 执行相同的任务；<code>/memory rebuild</code> 是它的另一个名称。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>后端</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sharpshooter</code></td>
+<td>立即将等待中的记录合并到决策文件中。</td>
+</tr>
+<tr>
+<td><code>mnemopi</code></td>
+<td>保存当前会话并整理已存储的记忆。</td>
+</tr>
+<tr>
+<td><code>hindsight</code></td>
+<td>发送所有仍在等待的内容，包括当前会话。</td>
+</tr>
+<tr>
+<td><code>local</code></td>
+<td>将项目标记为需要生成新摘要。omp 下次启动时会生成摘要。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="forget-memories">忘记记忆</h2>
+<p>要忘记一件事，提出请求即可。此功能适用于 <code>mnemopi</code>：</p>
+<pre><code class="language-text">Forget the memory that says releases happen on Fridays. That policy was retired.
+</code></pre>
+<p>如果描述可能匹配多条记忆，请先让 omp 显示候选项。</p>
+<p>要忘记当前项目中活动后端持有的所有内容，请运行：</p>
+<pre><code class="language-text">/memory clear
+</code></pre>
+<blockquote>
+<p><strong>警告：</strong> <code>/memory clear</code> 会立即删除，不会请求确认。<code>/memory reset</code> 是相同的命令。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>后端</th>
+<th><code>/memory clear</code> 删除的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sharpshooter</code></td>
+<td>项目的决策文件和等待中的记录</td>
+</tr>
+<tr>
+<td><code>mnemopi</code></td>
+<td>当前作用域内存储的记忆</td>
+</tr>
+<tr>
+<td><code>local</code></td>
+<td>项目的摘要和已保存的经验</td>
+</tr>
+<tr>
+<td><code>hindsight</code></td>
+<td>仅此会话的本地副本。服务器上的记忆仍会保留。请在 Hindsight 服务器上删除它们。</td>
+</tr>
+</tbody></table>
+</div>
+<p>清除记忆永远不会删除会话历史记录。会话已回忆的记忆也会保留在该会话的记录中。</p>
+<h2 id="limits">限制</h2>
+<ul>
+<li>记忆不能替代上下文文件。请将 omp 必须始终遵守的规则写入<a href="context-files.html">上下文文件</a>。</li>
+<li>记忆可能过时。已记住的决策在保存后可能已经发生变化。</li>
+<li>子智能体使用主会话的记忆，不会建立自己的记忆。</li>
+<li>omp 在存储记忆前会过滤常见的机密信息模式，但不要让它记住机密信息。</li>
+<li>其他程序通过 RPC 或 ACP 运行 omp 时，记忆默认处于关闭状态，除非该程序将其开启。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>记忆后端已关闭——没有内容可显示。</strong></td>
+<td>设置 <code>memory.backend</code>。</td>
+</tr>
+<tr>
+<td><strong>本地后端的记忆队列不可用。</strong></td>
+<td>只有 <code>sharpshooter</code> 有队列。消息中会指出你当前使用的后端。</td>
+</tr>
+<tr>
+<td><strong>此会话未启用 Hindsight 后端。</strong></td>
+<td><code>/memory mm</code> 需要 <code>memory.backend: hindsight</code>。</td>
+</tr>
+<tr>
+<td>Sharpshooter 不会记录简短回答</td>
+<td>调低 <code>sharpshooter.minPromptLength</code>。</td>
+</tr>
+<tr>
+<td>本地后端在工作了一天后仍未显示任何内容</td>
+<td>只有会话闲置数小时后它才会读取会话，并在启动时生成摘要。稍后开始一个新会话。</td>
+</tr>
+<tr>
+<td>omp 一直使用过时信息</td>
+<td>让它忘记或更正该记忆（<code>mnemopi</code>），或运行 <code>/memory clear</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="context-files.html">上下文文件</a>：你自己编写的指令</li>
+<li><a href="context.html">上下文与压缩</a>：让一个长会话保持在其上下文窗口内</li>
+<li><a href="skills.html">技能</a>：可重复使用的操作手册，包括 omp 学会的内容</li>
+<li><a href="privacy.html">哪些内容会离开你的设备</a>：会话文本会发送到哪里</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="context.html" rel="prev" class="prev">← 上下文与压缩</a>
+    <a href="providers.html" rel="next" class="next">服务提供商 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从脚本或流水线运行 omp，将回答输出到 stdout，并控制无人监看时它可以执行的操作。">
+<title>无头与 CI — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html" aria-current="page">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 无头与 CI</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html" aria-current="page">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 09</span><strong>开发与集成</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>无头与 CI</h1>
+    <p class="lede">从脚本或流水线运行 omp，将回答输出到 stdout，并控制无人监看时它可以执行的操作。</p>
+  </header>
+  <article class="article"><p>传入 <code>-p</code> 时，omp 会在不打开终端界面的情况下运行。它接收一条提示词，执行任务直至完成，打印答案，然后退出。可将这种方式用于 shell 脚本、cron 作业、git 钩子和 CI。</p>
+<p>一次无头运行接收一条提示词，输出一条答案。如果你的程序需要保持会话开启并发送多条提示词、取消任务或回应审批请求，请使用 <a href="rpc.html">RPC</a>。如果你的程序是 Bun 应用，<a href="sdk.html">SDK</a> 会在同一进程中运行 omp。</p>
+<pre><code class="language-sh">omp -p &quot;Summarize the last commit in two sentences&quot;
+</code></pre>
+<p>答案写入 stdout。进度和诊断信息写入 stderr，从 <code>Working...</code> 开始。stdout 不会写入其他内容，因此可以直接将其通过管道传递或捕获：</p>
+<pre><code class="language-sh">summary=$(omp -p &quot;Summarize the last commit in two sentences&quot;)
+</code></pre>
+<h2 id="choose-a-way-to-run-omp-without-the-ui">选择不使用界面运行 omp 的方式</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>获取一条纯文本答案</td>
+<td><code>omp -p &quot;prompt&quot;</code></td>
+</tr>
+<tr>
+<td>记录进度、工具调用和令牌用量</td>
+<td><code>omp --mode json &quot;prompt&quot;</code></td>
+</tr>
+<tr>
+<td>保持一个会话开启，并通过你的程序控制它</td>
+<td><code>omp --mode rpc</code>；参见 <a href="rpc.html">RPC</a></td>
+</tr>
+<tr>
+<td>从 Bun 应用调用 omp</td>
+<td><a href="sdk.html">SDK</a></td>
+</tr>
+<tr>
+<td>在编辑器中使用 omp</td>
+<td><code>omp acp</code>；参见<a href="acp.html">编辑器（ACP）</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>满足以下任一条件时，omp 会以无头模式运行：传入了 <code>-p</code>（<code>--print</code>）、传入了 <code>--mode</code>，或 stdin 不是终端。在终端中仅运行 <code>omp &quot;prompt&quot;</code> 仍会打开交互式界面。</p>
+<h2 id="give-omp-its-input">向 omp 提供输入</h2>
+<p><strong>提示词参数。</strong> 用引号括起来，让 shell 将其作为一个参数传递。</p>
+<pre><code class="language-sh">omp -p &quot;List every TODO under src with its file and line&quot;
+</code></pre>
+<p><strong>通过管道传入的文本。</strong> omp 会读完 stdin，再将你的提示词放在读入的文本之后。仅通过管道传入文本就足以启用无头模式，但仍建议传入 <code>-p</code>，以便一眼看出脚本的运行方式。</p>
+<pre><code class="language-sh">git diff main...HEAD | omp -p &quot;Review this diff for bugs. Be specific.&quot;
+</code></pre>
+<p><strong>文件。</strong> 在路径前加上 <code>@</code> 即可附加文件。文本文件会加入提示词，图像则以图像形式发送。</p>
+<pre><code class="language-sh">omp -p @error.log @screenshot.png &quot;Why does the upload fail?&quot;
+</code></pre>
+<p><strong>多条提示词。</strong> 额外的参数会在同一会话中依次执行，因此后续提示词可以看到前面的答案。文本模式只打印最后一条答案。</p>
+<pre><code class="language-sh">omp -p &quot;Find the slowest test in tests/api&quot; &quot;Now explain why it is slow&quot;
+</code></pre>
+<p>如果提示词参数是 <code>/compact</code>、<code>/handoff</code>、<code>/retry</code> 或 <code>/mcp reauth &lt;name&gt;</code>，它会作为相应的命令执行，而不会发送给模型；如果提示词参数以 <code>/skill:&lt;name&gt;</code> 开头，则会运行相应的技能。来自 stdin 或通过 <code>@file</code> 传入的文本绝不会被视为命令，紧随其后的第一个提示词参数始终会发送给模型。</p>
+<h2 id="choose-an-output-mode">选择输出模式</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>--mode</code></th>
+<th>stdout 的内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text</code></td>
+<td>纯文本格式的最终答案。<code>-p</code> 提供的就是这种输出。</td>
+<td>需要获取答案的脚本</td>
+</tr>
+<tr>
+<td><code>json</code></td>
+<td>每行一个 JSON 对象：先是会话头部，随后是所有事件</td>
+<td>日志、仪表板、提取工具调用或用量</td>
+</tr>
+<tr>
+<td><code>rpc</code>、<code>rpc-ui</code></td>
+<td>双向协议，而非一次性运行</td>
+<td>参见 <a href="rpc.html">RPC</a></td>
+</tr>
+<tr>
+<td><code>acp</code></td>
+<td>智能体客户端协议</td>
+<td>参见<a href="acp.html">编辑器（ACP）</a></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="text">文本</h3>
+<p>文本模式只打印最终助手消息的文本，不包含工具调用、中间消息或思考内容。添加 <code>--print-thoughts</code> 可包含思考块。</p>
+<p>stderr 会输出作业监看者需要了解的信息：</p>
+<ul>
+<li><code>Working...</code>：第一个轮次开始时输出。</li>
+<li><code>Retrying (1/3): &lt;reason&gt;</code>：向服务提供商发出的请求失败且 omp 重试时输出。</li>
+<li><code>Warning: ...</code> 行：例如 MCP 服务器未能连接时输出。</li>
+<li>错误消息：运行失败时输出。此时 stdout 保持为空。</li>
+</ul>
+<h3 id="json-event-stream">JSON 事件流</h3>
+<p>JSON 模式会在每个事件发生时立即打印该事件。将输出重定向到文件，再用 <code>jq</code> 读取：</p>
+<pre><code class="language-sh">omp --mode json &quot;Find every TODO under src&quot; &gt; run.jsonl
+</code></pre>
+<p>事件流如下所示。此处的消息仅保留主要字段，<code>messages</code> 数组（位于 <code>agent_end</code> 中）留空。</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;session&quot;,&quot;version&quot;:3,&quot;id&quot;:&quot;019c625b-b900-7000-8000-000000000001&quot;,&quot;timestamp&quot;:&quot;2026-11-18T10:12:03.000Z&quot;,&quot;cwd&quot;:&quot;/home/me/api&quot;}
+{&quot;type&quot;:&quot;agent_start&quot;}
+{&quot;type&quot;:&quot;turn_start&quot;}
+{&quot;type&quot;:&quot;message_end&quot;,&quot;message&quot;:{&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:[{&quot;type&quot;:&quot;toolCall&quot;,&quot;id&quot;:&quot;toolu_01&quot;,&quot;name&quot;:&quot;grep&quot;,&quot;arguments&quot;:{&quot;pattern&quot;:&quot;TODO&quot;,&quot;path&quot;:&quot;src&quot;}}],&quot;stopReason&quot;:&quot;toolUse&quot;}}
+{&quot;type&quot;:&quot;tool_execution_start&quot;,&quot;toolCallId&quot;:&quot;toolu_01&quot;,&quot;toolName&quot;:&quot;grep&quot;,&quot;args&quot;:{&quot;pattern&quot;:&quot;TODO&quot;,&quot;path&quot;:&quot;src&quot;}}
+{&quot;type&quot;:&quot;tool_execution_end&quot;,&quot;toolCallId&quot;:&quot;toolu_01&quot;,&quot;toolName&quot;:&quot;grep&quot;,&quot;result&quot;:{&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;src/app.ts:14: // TODO retry&quot;}]}}
+{&quot;type&quot;:&quot;turn_start&quot;}
+{&quot;type&quot;:&quot;message_update&quot;,&quot;assistantMessageEvent&quot;:{&quot;type&quot;:&quot;text_delta&quot;,&quot;contentIndex&quot;:0,&quot;delta&quot;:&quot;There is one TODO&quot;}}
+{&quot;type&quot;:&quot;message_end&quot;,&quot;message&quot;:{&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;There is one TODO: src/app.ts:14.&quot;}],&quot;stopReason&quot;:&quot;stop&quot;}}
+{&quot;type&quot;:&quot;agent_end&quot;,&quot;messages&quot;:[],&quot;isTerminal&quot;:true,&quot;yielded&quot;:true}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>行 <code>type</code></th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session</code></td>
+<td>第一行。包含会话的 <code>id</code>、<code>cwd</code> 和格式 <code>version</code>。将 <code>id</code> 与 <code>--resume</code> 配合使用。</td>
+</tr>
+<tr>
+<td><code>agent_start</code>、<code>agent_end</code></td>
+<td>一次运行开始或停止。带有 <code>isTerminal: false</code> 的 <code>agent_end</code> 表示运行仍会继续，例如重试后或后台作业返回结果时。最后一个 <code>agent_end</code> 带有 <code>isTerminal: true</code>。</td>
+</tr>
+<tr>
+<td><code>turn_start</code>、<code>turn_end</code></td>
+<td>一次模型响应及随后的工具结果。</td>
+</tr>
+<tr>
+<td><code>message_start</code>、<code>message_end</code></td>
+<td>一条完整的用户消息、助手消息或工具结果消息。助手消息中的 <code>message_end</code> 包含 <code>usage</code> 和 <code>stopReason</code>。</td>
+</tr>
+<tr>
+<td><code>message_update</code></td>
+<td>仅包含流式增量：<code>text_delta</code>、<code>thinking_delta</code>，或一个 <code>toolcall_start</code> / <code>toolcall_delta</code> / <code>toolcall_end</code> 步骤。完整消息会在 <code>message_end</code> 中送达。</td>
+</tr>
+<tr>
+<td><code>tool_execution_start</code>、<code>tool_execution_update</code>、<code>tool_execution_end</code></td>
+<td>工具调用开始、报告进度或结束。结束事件包含 <code>result</code> 和 <code>isError</code>。</td>
+</tr>
+<tr>
+<td><code>auto_retry_start</code>、<code>auto_retry_end</code></td>
+<td>omp 正在重试发给服务提供商的失败请求。紧邻 <code>auto_retry_start</code> 之前、带有 <code>stopReason: &quot;error&quot;</code> 且没有工具调用的助手 <code>message_end</code> 已被丢弃：请丢弃从中接收的流式增量。</td>
+</tr>
+<tr>
+<td><code>auto_compaction_start</code>、<code>auto_compaction_end</code></td>
+<td>omp 正在缩减上下文，以便继续运行。</td>
+</tr>
+<tr>
+<td><code>notice</code></td>
+<td>一条信息、警告或错误消息，包含 <code>level</code> 和 <code>message</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>随着时间推移，会出现新的事件类型。忽略你未处理的类型即可。</p>
+<p>以下两种 <code>jq</code> 用法适用于大多数脚本：</p>
+<pre><code class="language-sh"># The final answer
+jq -rs &#39;[.[] | select(.type == &quot;message_end&quot; and .message.role == &quot;assistant&quot;)]
+        | last | .message.content[] | select(.type == &quot;text&quot;) | .text&#39; run.jsonl
+
+# Every tool call, in order
+jq -r &#39;select(.type == &quot;tool_execution_start&quot;) | &quot;\(.toolName) \(.args | tojson)&quot;&#39; run.jsonl
+</code></pre>
+<h2 id="check-the-exit-code">检查退出码</h2>
+<p>文本模式和 JSON 模式的退出码相同。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>退出码</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0</code></td>
+<td>运行结束，答案已打印。</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>运行失败：模型请求以错误结束、运行被中止、<code>--max-time</code> 已耗尽、没有可用的模型或凭据，或者无法保存会话。</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>用法错误：使用了未知选项、选项值无效，或既未提供提示词也没有终端。</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>运行因达到 <code>--max-cost</code> 上限而停止。</td>
+</tr>
+<tr>
+<td><code>129</code>、<code>130</code>、<code>143</code></td>
+<td>进程收到了 SIGHUP、SIGINT 或 SIGTERM。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="decide-what-omp-may-do-unattended">决定 omp 在无人值守时可以做什么</h2>
+<p>在终端界面中，omp 可以在运行工具前暂停并请求审批。无头运行时无人可询问，因此需要审批的工具调用会被拒绝。模型会看到拒绝结果，并在不使用该工具的情况下继续。</p>
+<p>默认审批模式是 <code>yolo</code>，会批准所有调用。这意味着仅使用 <code>omp -p</code> 就可以编辑文件和运行 shell 命令。对于不应执行这些操作的作业，请缩小权限范围：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>作业应该</th>
+<th>使用以下方式运行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅读取仓库</td>
+<td><code>--no-tools --tools read,grep,glob</code></td>
+</tr>
+<tr>
+<td>读取和编辑文件，但不运行命令</td>
+<td><code>--approval-mode write</code></td>
+</tr>
+<tr>
+<td>执行任何操作，包括运行 shell 命令</td>
+<td>使用默认设置，或用 <code>--auto-approve</code> 覆盖更严格的设置</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--no-tools</code> 将运行限制在你通过 <code>--tools</code> 指定的内置工具范围内。它也会跳过 MCP 服务器、扩展、语言服务器和记忆功能，因此作业无法访问未列出的任何内容。</p>
+<p><code>--approval-mode</code> 接受 <code>always-ask</code>、<code>always-ask-cached</code>、<code>write</code> 或 <code>yolo</code>。在无头运行中，“询问”意味着“拒绝”。如果要为单个工具或单条 shell 命令设置规则，请将规则放入配置文件，再用 <code>--config</code> 加载该文件：</p>
+<pre><code class="language-yaml"># ci.yml
+tools:
+  approvalMode: write
+  approval:
+    bash: deny
+</code></pre>
+<pre><code class="language-sh">omp -p --config ci.yml &quot;Update the changelog for the commits since the last tag&quot;
+</code></pre>
+<p>有关审批模式及各工具的策略，请参见<a href="approvals.html">工具审批</a>。</p>
+<blockquote>
+<p><strong>警告：</strong> 审批模式决定哪些工具调用可以执行，但它不是沙箱。允许执行 shell 命令的作业可以执行其用户账户有权执行的任何操作，因此请在容器或一次性运行器中运行不受信任的提示词。</p>
+</blockquote>
+<h2 id="limit-time-and-cost">限制运行时间和成本</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--max-time &lt;duration&gt;</code></td>
+<td>运行达到此时长后停止，例如 <code>600</code>、<code>10m</code> 或 <code>1h</code>。运行以 <code>1</code> 退出。</td>
+</tr>
+<tr>
+<td><code>--max-cost &lt;usd&gt;</code></td>
+<td>会话花费达到此美元金额后停止发送模型请求。运行以 <code>3</code> 退出。</td>
+</tr>
+<tr>
+<td><code>--warn-cost &lt;usd&gt;</code></td>
+<td>花费达到此金额时向 stderr 打印一条警告。</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果运行启动了后台作业或子智能体，omp 会在退出前等待它们完成，并将每个结果返回给模型。将 <code>async.printWake</code> 设为 <code>false</code>，即可改为在最后一个提示词后退出；<code>--wait-async</code> 会强制等待一次运行。使用 <code>--max-time</code> 时，等待会在截止时间结束，正在运行的作业会被取消。</p>
+<h2 id="continue-or-discard-the-session">继续或丢弃会话</h2>
+<p>无头运行会保存为普通会话。你可以稍后在脚本中或终端 UI 中继续使用它。</p>
+<pre><code class="language-sh">omp -p &quot;Find the flaky test in tests/api and explain the cause&quot;
+omp -p -c &quot;Now fix it and run that test&quot;
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-c</code>、<code>--continue</code></td>
+<td>继续此目录最近的会话。</td>
+</tr>
+<tr>
+<td><code>--resume &lt;id&gt;</code></td>
+<td>按 ID 前缀或文件路径恢复指定会话。</td>
+</tr>
+<tr>
+<td><code>--no-session</code></td>
+<td>不保存此次运行。</td>
+</tr>
+<tr>
+<td><code>--session-dir &lt;dir&gt;</code></td>
+<td>在此目录中存储和查找会话，而不是使用默认位置。</td>
+</tr>
+</tbody></table>
+</div>
+<p>在 CI 中，除非后续步骤需要此对话，否则请使用 <code>--no-session</code>。有关已保存会话的其他操作，请参阅 <a href="sessions.html">Sessions</a>。</p>
+<h2 id="pin-the-model-and-settings">固定模型和设置</h2>
+<p>脚本不应依赖你上次在 UI 中选择的模型。请明确指定：</p>
+<pre><code class="language-sh">omp -p --model anthropic/claude-sonnet-4-5 --thinking low &quot;Write a commit message for the staged changes&quot;
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--model &lt;name&gt;</code></td>
+<td>要使用的模型。裸名称会进行宽松匹配；<code>provider/id</code> 会进行精确匹配。</td>
+</tr>
+<tr>
+<td><code>--thinking &lt;level&gt;</code></td>
+<td>此次运行的思考级别。</td>
+</tr>
+<tr>
+<td><code>--config &lt;file&gt;</code></td>
+<td>在常规设置基础上加载额外设置文件。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--append-system-prompt &lt;text&gt;</code></td>
+<td>为此次运行添加长期指令。</td>
+</tr>
+<tr>
+<td><code>--cwd &lt;dir&gt;</code></td>
+<td>在此目录中工作，而不是当前目录。</td>
+</tr>
+<tr>
+<td><code>--no-context-files</code>、<code>--no-skills</code>、<code>--no-rules</code>、<code>--no-extensions</code></td>
+<td>跳过相应类型的项目或用户自定义项。</td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="cli.html">CLI reference</a> 列出了所有标志。</p>
+<h2 id="provide-credentials-in-ci">在 CI 中提供凭据</h2>
+<p>无头运行时，omp 绝不会打开登录提示。如果没有可用凭据，它会打印 <code>No models available.</code> 并以 <code>1</code> 退出。</p>
+<p><strong>API 密钥。</strong> 从机密中设置服务提供商的环境变量：<code>ANTHROPIC_API_KEY</code>、<code>OPENAI_API_KEY</code>、<code>GEMINI_API_KEY</code> 等。<a href="providers.html">Providers</a> 列出了每个服务提供商对应的变量。请在运行 omp 的步骤中设置该变量，而不是在整个作业中设置，这样其他步骤就无法读取它。</p>
+<p><strong>订阅登录。</strong> 你通过 <code>/login</code> 登录后，凭据会保存在本机 omp 的凭据存储中。要在运行器上使用它，请先导出一次，然后在作业中导入：</p>
+<pre><code class="language-sh"># On your machine. The output contains live credentials.
+omp auth export &gt; credentials.json
+
+# In the job, with the file&#39;s contents stored as a secret
+printf &#39;%s&#39; &quot;$OMP_CREDENTIALS&quot; | omp auth import -
+</code></pre>
+<blockquote>
+<p><strong>警告：</strong> 导出内容包含 omp 存储的所有凭据。请将其保存在机密管理器中，绝不要放入仓库；如果可以改用 API 密钥，请只向作业提供它所需的服务提供商凭据。</p>
+</blockquote>
+<p>有关 omp 如何存储和解析凭据，请参阅 <a href="secrets.html">Credentials &amp; secrets</a>。</p>
+<p><strong>MCP 服务器。</strong> 如果已配置的 MCP 服务器在第一个提示词运行时尚未就绪，omp 会打印警告，并在不使用其工具的情况下继续。设置 <code>OMP_MCP_REQUIRE_READY=1</code>，即可让运行失败并返回退出代码 <code>1</code>。</p>
+<h2 id="example-review-pull-requests-in-github-actions">示例：在 GitHub Actions 中审查拉取请求</h2>
+<p>此工作流会审查每个拉取请求，并将结果作为评论发布。omp 步骤只能读取仓库，设有时间和费用限制，而且只有该步骤能看到 API 密钥。</p>
+<pre><code class="language-yaml">name: omp review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install omp
+        run: |
+          curl -fsSL https://omp.sh/install | sh
+          echo &quot;$HOME/.local/bin&quot; &gt;&gt; &quot;$GITHUB_PATH&quot;
+
+      - name: Review the diff
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff &quot;origin/$BASE_REF...HEAD&quot; | omp -p \
+            --model anthropic/claude-sonnet-4-5 \
+            --no-tools --tools read,grep,glob \
+            --no-session \
+            --max-time 10m \
+            --max-cost 2 \
+            &quot;Review this pull request diff. Read surrounding code when you need context. Report only real bugs and risky changes, each with file and line. If you find none, say so in one line.&quot; \
+            &gt; review.md
+
+      - name: Post the review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment &quot;$PR_NUMBER&quot; --body-file review.md
+</code></pre>
+<p>此工作流中的几个做法值得借鉴：</p>
+<ul>
+<li>差异内容通过管道作为数据传入。拉取请求内容不可信，通过管道传入的文本绝不会作为 omp 命令运行。</li>
+<li><code>--no-tools --tools read,grep,glob</code> 表示通过差异内容注入的提示词无法让 omp 编辑文件或运行命令。</li>
+<li>omp 以非零状态退出时，此步骤会失败，因此服务提供商中断或达到费用限制会显示为检查失败，而不是空评论。</li>
+<li>由 fork 的 <code>pull_request</code> 触发的工作流不会收到机密。只有维护者批准后，才运行对 fork 的审查。</li>
+<li>为确保运行可重复，请固定 omp 版本：<code>curl -fsSL https://omp.sh/install | sh -s -- --binary --ref v&lt;version&gt;</code>。</li>
+</ul>
+<p>若要让 omp 在 CI 中更改代码，请移除 <code>--no-tools --tools ...</code>，向作业授予 <code>contents: write</code>，并在之后由你控制的步骤中提交更改。有关在会话中处理拉取请求，请参阅 <a href="github.html">GitHub &amp; GitLab</a>。</p>
+<h2 id="what-headless-runs-do-not-do">无头运行不会执行的操作</h2>
+<ul>
+<li>它们不会提问。工具审批、计划审查和登录提示都没有显示位置。</li>
+<li>它们不会以计划模式启动。<code>plan.defaultOnStartup</code> 会被忽略；使用 <code>--plan-yolo</code> 先规划，再在一次运行中实施。请参阅 <a href="plan.html">Plan mode</a>。</li>
+<li>它们不会运行目标。<code>--goal</code> 需要终端 UI。</li>
+<li>运行开始后，它们不会接收新输入。若要从程序中引导或取消运行，请使用 <a href="rpc.html">RPC</a>。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Error: interactive mode requires a terminal, but stdin is not a TTY.</code></td>
+<td>omp 启动时既没有终端，也没有提示词。请通过 <code>-p &quot;...&quot;</code> 传入提示词，或通过 stdin 管道传入。</td>
+</tr>
+<tr>
+<td>运行没有任何输出，也始终未启动</td>
+<td>omp 仍在读取 stdin。请确保向管道提供输入的命令已经退出；如果通过参数传入提示词，请将 stdin 重定向自 <code>/dev/null</code>。</td>
+</tr>
+<tr>
+<td><code>No models available.</code></td>
+<td>进程没有收到凭据。请在运行 omp 的步骤中设置服务提供商的 API 密钥变量，或导入凭据导出文件。</td>
+</tr>
+<tr>
+<td><code>Tool &quot;bash&quot; requires approval but no interactive UI available.</code></td>
+<td>审批模式或单个工具策略要求确认。可使用 <code>--approval-mode</code>、<code>tools.approval.&lt;tool&gt;: allow</code> 条目或 <code>--auto-approve</code>，允许此作业使用该工具；也可以保持拒绝。</td>
+</tr>
+<tr>
+<td><code>Could not restore model &lt;provider/id&gt;</code>，且带有 <code>-c</code> 或 <code>--resume</code></td>
+<td>已保存会话所用的模型在此机器上不可用。请传入 <code>--model</code> 以选择模型。</td>
+</tr>
+<tr>
+<td><code>Error: --max-time reached before the run ended; any running jobs were cancelled.</code></td>
+<td>后台作业仍在运行时已超过截止时间。请延长 <code>--max-time</code>，或减少作业要完成的工作。</td>
+</tr>
+<tr>
+<td><code>Note: plan.defaultOnStartup is ignored in print mode ...</code></td>
+<td>仅供参考。如果需要规划步骤，请使用 <code>--plan-yolo</code>。</td>
+</tr>
+<tr>
+<td><code>--goal requires an interactive terminal (not --print or --mode).</code></td>
+<td>目标需要终端 UI。请改为将目标写入提示词。</td>
+</tr>
+<tr>
+<td>stdout 为空且退出代码为 <code>1</code></td>
+<td>运行失败。原因位于 stderr；请使用 <code>2&gt; omp.log</code> 捕获。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="cli.html">CLI reference</a>：所有启动标志和子命令</li>
+<li><a href="approvals.html">Tool approvals</a>：审批模式和单个工具策略</li>
+<li><a href="rpc.html">RPC</a>：通过 JSON 行驱动的长时间运行会话</li>
+<li><a href="session-format.html">Session format</a>：会话标头和已保存消息中的字段</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="mcp-authoring.html" rel="prev" class="prev">← 编写 MCP 服务器</a>
+    <a href="sdk.html" rel="next" class="next">SDK →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

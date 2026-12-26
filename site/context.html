@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="查看哪些内容占用了上下文窗口，让自动压缩保持长会话持续进行，并有意识地使用 /compact、/handoff 和 /shake。">
+<title>上下文与压缩 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html" aria-current="page">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 上下文与压缩</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html" aria-current="page">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 03</span><strong>会话与上下文</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>上下文与压缩</h1>
+    <p class="lede">查看哪些内容占用了上下文窗口，让自动压缩保持长会话持续进行，并有意识地使用 /compact、/handoff 和 /shake。</p>
+  </header>
+  <article class="article"><p>每个模型的上下文窗口都是有限的。在长会话中，读取的文件、命令输出和对话轮次最终会填满窗口。默认启用自动压缩，因此 omp 无需手动干预即可继续工作。</p>
+<p>你可以随时查看当前用量和生效的压缩阈值：</p>
+<pre><code class="language-text">/context
+</code></pre>
+<p>如果会话已经进行过压缩，状态栏中的上下文用量指示器也会显示压缩次数。</p>
+<h2 id="what-fills-the-context">哪些内容会占用上下文</h2>
+<p>当前上下文窗口包含：</p>
+<ul>
+<li>系统提示词、已加载的上下文文件（<code>AGENTS.md</code>、<code>CLAUDE.md</code>），以及已启用的工具和技能列表。</li>
+<li>对话消息、工具调用和推理块。</li>
+<li>工具输出——文件内容、命令日志和搜索结果。</li>
+<li>附加的图像（如果运行过 <code>snapcompact</code>，还包括位图归档帧）。</li>
+</ul>
+<p>如果服务提供商提供了更大的标称上下文窗口（可能需要支付更高费用），可切换 <code>/extended-context [on|off|status]</code> 或设置 <code>extendedContext: true</code>（默认值为 <code>false</code>）来启用。</p>
+<h2 id="how-automatic-compaction-works">自动压缩的工作原理</h2>
+<p>在调用压缩方法前，omp 会自动裁剪重复读取的文件的旧副本（<code>compaction.supersedeReads</code>，默认值为 <code>true</code>），并省略已处理且没有有用内容的结果，例如空搜索结果或等待超时的结果（<code>compaction.dropUseless</code>，默认值为 <code>true</code>）。</p>
+<p>如果用量仍超过触发阈值，omp 会按顺序尝试 <code>compaction.methodOrder</code> 中的方法；如果某个方法不可用或执行失败，就尝试下一个。默认顺序为：</p>
+<ol>
+<li><code>remote</code>：当前路由支持时，使用服务提供商原生的服务端压缩。</li>
+<li><code>handoff</code>：在后台利用已预热的提示词缓存，生成结构化的续接简报，涵盖目标、决策、进展和后续步骤。</li>
+<li><code>snapcompact</code>：在本地将较早的历史记录归档为高密度位图，供支持视觉的模型使用，无需发起摘要请求。</li>
+<li><code>shake</code>：不调用模型，将符合条件的大体积工具输出和大型内容块替换为简短、可恢复的 <code>local://N.log</code> 转存引用。</li>
+<li><code>soft</code>：在本地使用模型总结较早的历史记录。</li>
+</ol>
+<p>无论哪种方法成功，omp 都会原样保留最近的轮次（目标保留量由 <code>compaction.keepRecentTokens</code> 指定，默认值为 <code>20000</code>），仅替换模型当前上下文窗口中较早的历史记录。常规压缩绝不会删除已保存的会话历史记录——仍可在<a href="session-tree.html">会话树</a>中浏览较早的轮次。</p>
+<h3 id="current-trigger-rules">当前触发规则</h3>
+<ul>
+<li><strong>默认规则（<code>thresholdPercent: -1</code>、<code>thresholdTokens: -1</code>）</strong>：omp 在用量达到**当前模型的上下文窗口容量减去预留量所得的阈值（上限为 690,000 个 token）**时进行压缩。因此，对于上下文窗口容量为 100 万个 token 的模型，默认在 69 万个 token 时就会压缩，而不会等到 100 万。</li>
+<li><strong>预留量</strong>：未设置 <code>compaction.reserveTokens</code> 时，omp 按 16,384 个 token 和窗口容量的 15% 中较大的一项预留空间（较小的窗口按比例预留）。</li>
+<li><strong>显式覆盖</strong>：<code>compaction.thresholdTokens</code>（固定 token 数）优先于 <code>compaction.thresholdPercent</code>。<code>compaction.modelThresholds</code> 中的模型专属条目（也可在 <code>/models</code> 中编辑）在精确匹配 <code>provider/model-id</code> 或匹配 <code>provider/*</code> 前缀时覆盖全局阈值。</li>
+<li><strong>检查时机</strong>：某个轮次使用量超过阈值后、长时间工具循环中的安全轮次内边界处（<code>compaction.midTurnEnabled: true</code>）、从上下文溢出或输出不完整中恢复时（随后自动重试），也可选择在空闲时检查（<code>compaction.idleEnabled: false</code>）。</li>
+</ul>
+<p>默认情况下，<code>compaction.asyncEnabled: true</code> 会在用量即将达到阈值时提前准备符合条件的摘要，以缩短暂停时间；<code>compaction.autoContinue: true</code> 则会在轮次结束后因达到阈值而执行的压缩完成时自动继续。</p>
+<h3 id="what-you-see-on-screen">屏幕上会显示什么</h3>
+<p>压缩期间，omp 会显示状态指示器；按 <code>Escape</code> 可取消压缩。完成后，对话记录中会出现一条细分隔线（例如 <code>soft-compacted</code>、<code>remote-compacted</code> 或 <code>handed-off</code>），并显示减少的 token 数。压缩前的轮次默认折叠在分隔线后（<code>display.collapseCompacted: true</code>）；按 <code>Ctrl+O</code> 可展开并阅读摘要。</p>
+<h2 id="manual-recovery-compact-handoff-and-shake">手动恢复：<code>/compact</code>、<code>/handoff</code> 和 <code>/shake</code></h2>
+<p>根据遇到的问题，选择影响最小的命令：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>命令</th>
+<th>执行结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>你想腾出更多空间，或想引导压缩保留哪些内容</td>
+<td><code>/compact [focus]</code></td>
+<td>使用 <code>compaction.methodOrder</code> 压缩较早的上下文（必要时回退到 <code>soft</code>），插入分隔线，并等待你的下一条提示词。</td>
+</tr>
+<tr>
+<td>你想为本次压缩指定一种方法</td>
+<td><code>/compact &lt;soft|remote|snapcompact|handoff&gt; [focus]</code></td>
+<td>运行该方法一次，不更改已保存的设置（<code>snapcompact</code> 不接受重点说明）。</td>
+</tr>
+<tr>
+<td>你即将进入新阶段，需要一份结构化简报</td>
+<td><code>/handoff [focus]</code></td>
+<td><code>/compact handoff</code> 的别名：在后台生成结构化的续接简报，并<strong>就地压缩当前会话</strong>。</td>
+</tr>
+<tr>
+<td>体积过大的命令日志、图像或推理内容挤占了窗口空间</td>
+<td><code>/shake [elide|images|thinking]</code></td>
+<td>就地移除选定的大体积内容，不总结对话。</td>
+</tr>
+<tr>
+<td>你想在同一会话中从空白上下文重新开始</td>
+<td><code>/clear</code></td>
+<td>就地清除当前对话上下文，同时保留会话 ID 和会话文件。</td>
+</tr>
+</tbody></table>
+</div>
+<p>轮次正在流式输出时，可以用后续消息快捷键（<code>Ctrl+Q</code> 或 <code>Ctrl+Enter</code>）将 <code>/compact</code> 加入队列，以便在智能体交还控制权后立即运行压缩。即使 <code>compaction.enabled</code> 为 <code>false</code>，也可以手动使用 <code>/compact</code>、<code>/handoff</code> 和 <code>/shake</code>。</p>
+<h3 id="direct-a-compaction-with-focus-text">用重点说明引导压缩</h3>
+<p>如果某条线索比其他内容更重要，可在 <code>/compact</code> 或 <code>/handoff</code> 后添加自然语言说明：</p>
+<pre><code class="language-text">/compact Preserve the API decisions, unresolved test failure, and exact next steps. Treat benchmark runs as disposable.
+</code></pre>
+<h3 id="structured-checkpoints-with-handoff">使用 <code>/handoff</code> 创建结构化检查点</h3>
+<p>如果你需要一份面向任务的简报（目标、已完成的工作、关键决策、约束和后续步骤），可在自然的阶段交界处使用 <code>/handoff</code>，例如从调查转入实现时，或暂停后回来继续时：</p>
+<pre><code class="language-text">/handoff Preserve the failing test output, hypotheses ruled out, and the next two files to update.
+</code></pre>
+<blockquote>
+<p><strong>注意：</strong> 尽管名称如此，<code>/handoff</code> 实际上会<strong>就地压缩当前会话</strong>。会话 ID、标题和分支保持不变；它不会打开新会话，默认也不会保存 Markdown 文件（<code>compaction.handoffSaveToDisk: true</code> 仅在<em>自动</em>交接时保存 Markdown 产物）。如需启动独立会话，请使用 <code>/fork</code>，或在<a href="sessions.html">会话</a>中使用 <code>/new</code>。</p>
+</blockquote>
+<p>由于 <code>/handoff</code> 在后台准备摘要，因此不会突然中断正在进行的轮次。生成期间按 <code>Escape</code> 可取消操作，而不修改上下文。</p>
+<h3 id="drop-bulk-without-summarizing-shake">移除大体积内容而不生成摘要（<code>/shake</code>）</h3>
+<p>清理操作只会改变模型收到的内容，不会改变你在对话中看到的内容。会话会将删减记录追加到当前分支，并显示一条压缩分隔线。恢复该分支时会沿用这些删减；从清理前的节点创建分支时则不会继承这些删减。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>从模型上下文中排除的内容</th>
+<th>原始内容保留在何处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/shake</code> 或 <code>/shake elide</code></td>
+<td>符合条件的工具输出、大型围栏块或 XML 块，以及较早轮次中的推理块</td>
+<td>在持久化会话中保存到可恢复的 <code>local://N.log</code> 转存文件。</td>
+</tr>
+<tr>
+<td><code>/shake images</code></td>
+<td>当前上下文中的图像块</td>
+<td>保留在原始会话消息中；无转存文件。</td>
+</tr>
+<tr>
+<td><code>/shake thinking</code></td>
+<td>服务提供商原生重放不需要的推理块</td>
+<td>保留在原始会话消息中；无转存文件。</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果 <code>/shake elide</code> 移除的结果后来变得重要，请让 omp 从其占位符处读取 <code>local://N.log</code> 引用。</p>
+<h2 id="configure-compaction">配置压缩</h2>
+<p>大多数会话使用默认设置效果良好。要调整阈值或启用空闲压缩，请使用 <strong>Context → Compaction</strong> 下的 <code>/settings</code>、<code>omp config set</code> 或 <code>config.yml</code>：</p>
+<pre><code class="language-yaml">compaction:
+  enabled: true
+  idleEnabled: true
+  idleThresholdTokens: 200000
+  idleTimeoutSeconds: 300
+  modelThresholds:
+    anthropic/claude-opus-*: 500000
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>compaction.enabled</code></td>
+<td><code>true</code></td>
+<td>启用自动上下文维护。即使 <code>false</code>，手动命令仍然有效。</td>
+</tr>
+<tr>
+<td><code>compaction.methodOrder</code></td>
+<td><code>[remote, handoff, snapcompact, shake, soft]</code></td>
+<td>自动维护的有序回退列表。</td>
+</tr>
+<tr>
+<td><code>compaction.thresholdPercent</code></td>
+<td><code>-1</code></td>
+<td>以百分比触发（1–99）。<code>-1</code> 使用窗口减去预留量后的值，最高为 690K 个 token。</td>
+</tr>
+<tr>
+<td><code>compaction.thresholdTokens</code></td>
+<td><code>-1</code></td>
+<td>大于 0 时使用固定 token 触发阈值；覆盖 <code>thresholdPercent</code>。</td>
+</tr>
+<tr>
+<td><code>compaction.modelThresholds</code></td>
+<td><code>{}</code></td>
+<td>按模型映射 <code>provider/model-id</code> 或 <code>provider/*</code> 到 token 基数（<code>500000</code>）、固定触发阈值（<code>&quot;f500000&quot;</code>）或百分比（<code>&quot;80%&quot;</code>）。</td>
+</tr>
+<tr>
+<td><code>compaction.reserveTokens</code></td>
+<td>未设置</td>
+<td>基于预留量计算大小时使用的余量（默认值：16,384 与窗口的 15% 中较大者）。</td>
+</tr>
+<tr>
+<td><code>compaction.summaryMaxTokens</code></td>
+<td>未设置</td>
+<td>生成摘要的输出 token 上限（未设置时上限为 <code>min(0.8 * reserve, 16384)</code>）。</td>
+</tr>
+<tr>
+<td><code>compaction.keepRecentTokens</code></td>
+<td><code>20000</code></td>
+<td>压缩后原样保留的近期对话的大致长度。</td>
+</tr>
+<tr>
+<td><code>compaction.midTurnEnabled</code></td>
+<td><code>true</code></td>
+<td>在长工具循环期间，于安全边界处检查阈值。</td>
+</tr>
+<tr>
+<td><code>compaction.asyncEnabled</code></td>
+<td><code>true</code></td>
+<td>在达到阈值前不久，推测性地准备符合条件的摘要。</td>
+</tr>
+<tr>
+<td><code>compaction.autoContinue</code></td>
+<td><code>true</code></td>
+<td>轮次结束后的阈值维护完成后自动继续。</td>
+</tr>
+<tr>
+<td><code>compaction.idleEnabled</code></td>
+<td><code>false</code></td>
+<td>空闲时在上下文超过 <code>idleThresholdTokens</code> 后进行压缩。</td>
+</tr>
+<tr>
+<td><code>compaction.idleThresholdTokens</code></td>
+<td><code>200000</code></td>
+<td>空闲压缩的最小上下文大小。</td>
+</tr>
+<tr>
+<td><code>compaction.idleTimeoutSeconds</code></td>
+<td><code>300</code></td>
+<td>压缩前的空闲延迟（对于 1 小时的提示词缓存，会在缓存到期前立即压缩）。</td>
+</tr>
+<tr>
+<td><code>compaction.supersedeReads</code></td>
+<td><code>true</code></td>
+<td>文件再次读取后，清除该文件较早的副本。</td>
+</tr>
+<tr>
+<td><code>compaction.dropUseless</code></td>
+<td><code>true</code></td>
+<td>省略已消费且标记为无事件的工具结果（空搜索、超时等待）。</td>
+</tr>
+<tr>
+<td><code>compaction.handoffSaveToDisk</code></td>
+<td><code>false</code></td>
+<td>将 Markdown 交接文件保存到会话产物中，用于<em>自动</em>交接。</td>
+</tr>
+<tr>
+<td><code>compaction.handoffTimeoutSeconds</code></td>
+<td><code>0</code></td>
+<td>生成交接内容的墙钟超时时间（秒）（<code>0</code> 表示禁用）。</td>
+</tr>
+<tr>
+<td><code>contextPromotion.enabled</code></td>
+<td><code>false</code></td>
+<td>溢出时先提升到模型更大的上下文目标，再进行压缩。</td>
+</tr>
+<tr>
+<td><code>extendedContext</code></td>
+<td><code>false</code></td>
+<td>在支持的情况下使用宣传的更大上下文窗口（可能产生额外费用）。</td>
+</tr>
+<tr>
+<td><code>display.collapseCompacted</code></td>
+<td><code>true</code></td>
+<td>在实时记录中，将压缩前的历史记录折叠到分隔线后。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="keep-sessions-lean">保持会话精简</h2>
+<ul>
+<li><strong>为无关工作启动 <code>/new</code> 或 <code>/clear</code>。</strong> 与其压缩无关的历史记录，不如使用全新上下文；这样更快、更省，也更精准。</li>
+<li><strong>不要让旁支话题占据主线程。</strong> 快速的旁支问题使用 <code>?</code>（<code>/btw</code>），离题的修复工作使用 <code>/tan</code>。</li>
+<li><strong>避免向模型展示本地检查结果。</strong> 仅为自己查看而运行命令时，使用 <code>!!</code> 和 <code>$$</code>。</li>
+<li><strong>委派冗杂的调查工作。</strong> 子智能体会处理大量搜索和测试日志，只返回简洁摘要。</li>
+<li><strong>压缩前先摇一摇。</strong> 当唯一的问题是一份巨大的构建日志时，<code>/shake</code> 可以释放空间，而不会总结对话。</li>
+<li><strong>在阶段边界进行交接。</strong> 在探索和实现之间运行 <code>/handoff &lt;focus&gt;</code>，让决策保持清晰。</li>
+<li><strong>保持常驻指令简短。</strong> 将偶尔使用的工作流程放入 <a href="skills.html">技能</a>，而不是把所有内容都塞进 <code>AGENTS.md</code>。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未触发自动压缩</td>
+<td>运行 <code>/context</code>，将估算用量与解析后的阈值进行比较，并确认 <code>compaction.enabled</code> 为 <code>true</code>。请记住，<code>compaction.idleEnabled</code> 的默认值为 <code>false</code>。</td>
+</tr>
+<tr>
+<td><code>/compact</code> 提示会话太小或已压缩</td>
+<td>最新边界之后没有足够的较早历史记录。继续工作，之后再压缩。</td>
+</tr>
+<tr>
+<td><code>snapcompact</code> 失败</td>
+<td>Snapcompact 需要支持视觉的模型和包含相关文本字形的字体。改为运行 <code>/compact soft</code> 或 <code>/compact remote</code>。</td>
+</tr>
+<tr>
+<td>压缩后上下文仍几乎已满</td>
+<td>运行 <code>/shake</code> 清除臃肿的输出或图像，调低 <code>compaction.keepRecentTokens</code>，或围绕明确的重点运行 <code>/compact soft</code>。</td>
+</tr>
+<tr>
+<td>之前的重要细节丢失了</td>
+<td>按 <code>Ctrl+O</code> 查看压缩分隔线上的摘要，或打开 <code>/tree</code> 查看完整的压缩前历史记录。</td>
+</tr>
+<tr>
+<td><code>/handoff</code> 失败或超时</td>
+<td>阅读报告的服务提供商错误；原始上下文仍然完好。凭据或网络恢复后重试一次，或增大 <code>compaction.handoffTimeoutSeconds</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="sessions.html">会话</a>：开始新会话、分叉、导出并清理已保存的历史记录。</li>
+<li><a href="session-tree.html">会话树</a>：查看压缩边界之前的轮次或切换分支。</li>
+<li><a href="memory.html">记忆</a>：在不同会话之间存储持久信息。</li>
+<li><a href="context-files.html">上下文文件</a>：保持 <code>AGENTS.md</code> 和常驻指令精简。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="session-tree.html" rel="prev" class="prev">← 会话树</a>
+    <a href="memory.html" rel="next" class="next">记忆 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

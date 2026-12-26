@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在 Tern 中运行 omp，即可在会话旁边获得实时智能体卡片、计划评论、麦克风按钮和浏览器标签页。">
+<title>Tern — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html" aria-current="page">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · Tern</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html" aria-current="page">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 02</span><strong>使用 omp</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>Tern</h1>
+    <p class="lede">在 Tern 中运行 omp，即可在会话旁边获得实时智能体卡片、计划评论、麦克风按钮和浏览器标签页。</p>
+  </header>
+  <article class="article"><p>Tern 是 Stencil 的原生终端。在大多数终端中，omp 用文本绘制界面。在 Tern 中，omp 将界面交给终端，由 Tern 使用原生控件绘制：可点击的卡片、带按钮的编辑框、带搜索栏的选择器，以及窗口内的网页。</p>
+<p>omp 本身不会改变。会话、斜杠命令、设置和快捷键绑定在 Tern 和任何其他终端中都以相同方式运行。你可以在任一终端中恢复会话。</p>
+<h2 id="get-started">开始使用</h2>
+<ol>
+<li>获取 Tern：它目前处于早期访问阶段，因此请在 <a href="https://stencil.so/tern">stencil.so/tern</a> 加入候补名单。</li>
+<li>打开一个窗格。窗格是 Tern 窗口内的一个终端视图。</li>
+<li>运行 <code>omp</code>。</li>
+</ol>
+<p>无需进行任何配置。omp 启动时会检测到 Tern，并切换到原生界面。</p>
+<p>如果 Tern 为你安装了 omp，Tern 也会持续为其更新。<code>omp update</code> 和 <code>update.auto</code> 设置不会影响该安装。</p>
+<h2 id="what-tern-adds">Tern 新增的功能</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>在 Tern 中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>子智能体</td>
+<td>托盘中的实时卡片，显示进度并提供控件</td>
+</tr>
+<tr>
+<td>计划审阅</td>
+<td>就地编辑计划，并为选中的文本添加评论</td>
+</tr>
+<tr>
+<td>语音</td>
+<td>编辑框中的麦克风按钮，以及用于 <code>/live</code> 的通话面板</td>
+</tr>
+<tr>
+<td>浏览器</td>
+<td>omp 打开的标签页会以画中画形式浮在其窗格上方</td>
+</tr>
+<tr>
+<td>分叉</td>
+<td><code>/fork</code> 会在当前窗格旁的新窗格中打开分叉会话</td>
+</tr>
+<tr>
+<td>回复</td>
+<td>图片显示为卡片，文件显示为标签。回复中嵌入的网页可以交互：点击即可访问，点击 <code>Esc</code> 即可返回。</td>
+</tr>
+<tr>
+<td>选择器</td>
+<td>模型切换器和 <code>@</code> 提及会在编辑框上方打开，并提供搜索和筛选功能</td>
+</tr>
+<tr>
+<td>状态栏</td>
+<td>各区段均可点击：用量区段会打开 <code>/usage</code>，工作树区段会打开 <code>/tree</code></td>
+</tr>
+<tr>
+<td>重启</td>
+<td>Tern 重启或崩溃后，会话会重新打开</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="watch-agents-and-jobs">监看智能体和任务</h2>
+<p>当 omp 启动一个<a href="subagents.html">子智能体</a>时，托盘中会出现一张卡片。每张卡片都会显示智能体正在做什么、进度和状态。卡片按紧急程度排序，失败的卡片会显示失败原因。</p>
+<p>后台命令不会显示为卡片。和任何终端一样，它会在工作行下方显示为一行，其中包含最新输出和已运行时长。点击该行会在任务面板中打开命令，你也可以在那里取消它。这些行需要由能绘制它们的 Tern 显示：较旧版本的 Tern，或连接到同一会话且版本较旧的 Tern 的较新版本（例如尚未更新的手机），都不会显示这些行；<code>/jobs</code> 会在相应位置列出这些命令。</p>
+<p>点击卡片即可打开该智能体的聊天。卡片及其菜单提供以下操作：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>引导…</strong></td>
+<td>在智能体工作时向它发送消息</td>
+</tr>
+<tr>
+<td><strong>停止轮次</strong></td>
+<td>停止智能体当前的轮次</td>
+</tr>
+<tr>
+<td><strong>终止</strong></td>
+<td>结束智能体</td>
+</tr>
+<tr>
+<td><strong>重试</strong></td>
+<td>重新运行失败的智能体</td>
+</tr>
+</tbody></table>
+</div>
+<p>后台智能体完成后，会在对话中留下回执，显示耗时、成本和更改的行数。后台命令完成后，会留下带有 <strong>显示</strong> 和 <strong>重新运行</strong> 的回执。</p>
+<p><code>/hub</code> 会打开 Tape，这是会话中每个智能体和任务的时间线。</p>
+<p>要向特定智能体发送一条消息，请在草稿开头输入一个 <code>@agent</code> 提及。编辑框会显示你正在与哪个智能体交流，以及它的状态。按 <code>Esc</code> 可清除该地址。</p>
+<h2 id="review-a-plan-with-comments">使用评论审阅计划</h2>
+<p>在<a href="plan.html">计划模式</a>下，计划审阅会以文档形式打开。</p>
+<ul>
+<li>双击计划即可编辑。</li>
+<li>选中文本即可为其添加评论。</li>
+<li>添加评论后，主按钮会显示为 <strong>优化</strong>，并将评论发回模型。没有评论时，按钮显示为 <strong>批准</strong>。</li>
+<li><strong>保存</strong> 会将计划写入磁盘，并保持审阅界面打开。</li>
+</ul>
+<p>审阅界面还允许你在批准前选择模型。</p>
+<h2 id="dictate-and-talk">听写和通话</h2>
+<p>启用 <code>stt.enabled</code> 后，编辑框中的发送按钮旁会显示麦克风。点击它即可听写，无需按住按键。</p>
+<ol>
+<li>点击麦克风。语音模型加载时会显示 <strong>正在启动…</strong>。</li>
+<li>显示 <strong>正在录音 · 停止</strong> 时即可说话。</li>
+<li>再次点击即可停止，然后等待 <strong>正在转录…</strong> 完成。</li>
+</ol>
+<p>通过按钮听写的文本会保留在草稿中供你审阅，不会自动发送。</p>
+<p><code>/live</code> 会打开通话面板，替代编辑框。面板中会实时显示你的语音波形、转录文本字幕、语音模型（点击即可切换），以及 <strong>静音</strong> 和 <strong>结束通话</strong> 按钮。有关设置，请参阅<a href="voice.html">语音</a>。</p>
+<h2 id="keep-browser-tabs-in-view">让浏览器标签页保持可见</h2>
+<p>当 omp 在 Tern 中<a href="web.html">操控浏览器</a>时，每个标签页都会以画中画形式显示在 omp 窗格上方，而不是隐藏在浏览器中。你可以看到 omp 的操作过程。标签页不会抢占焦点或接收你的键盘输入；当你查看另一个 Tern 标签页时，它会缩小为角落中的卡片。</p>
+<p>omp 也可以在你已于 Tern 中打开的浏览器区块中工作。通过标题或 URL 指定它。该页面属于你，使用的是你的登录状态，因此只有在你提出要求时，omp 才会在其中导航。omp 完成后会释放该区块，并让它保持打开状态。</p>
+<p><code>/stats</code> 会在 omp 窗格旁的浏览器区块中打开用量仪表板。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>browser.tern</code></td>
+<td><code>true</code></td>
+<td>在 Tern 中以画中画形式打开浏览器标签页。关闭此项即可使用 omp 自带的隐藏浏览器。</td>
+</tr>
+<tr>
+<td><code>browser.idleCloseSec</code></td>
+<td><code>1800</code></td>
+<td>在此处设置的空闲秒数后关闭画中画标签页。<code>0</code> 表示永不关闭。</td>
+</tr>
+</tbody></table>
+</div>
+<p>你自己的 Chrome 和已配置的 <code>browser.cdpUrl</code> 优先于 Tern。除非任务要求使用 Tern 标签页，否则子智能体会使用 omp 自带的浏览器。</p>
+<h2 id="fork-into-a-pane">分叉到窗格</h2>
+<p><code>/fork</code> 会将会话复制到当前窗格旁的新窗格中，omp 随后会确认 <strong>会话已分叉到新窗格</strong>。当前会话保持原样，因此你可以在响应仍在生成时进行分叉。正在生成的响应只会在原始窗格中继续。</p>
+<p><code>/fork window</code> 或 <code>/fork tab</code> 会在新的 Tern 标签页中打开分叉会话。</p>
+<h2 id="come-back-after-a-restart">重启后返回</h2>
+<p>omp 会告知 Tern 每个窗格中打开的是哪个会话。Tern 重启或从崩溃中恢复时，会使用启动时传入的标志重新打开这些会话。</p>
+<p>omp 还会报告它当前正在工作、正在等待你、已完成还是失败，以便 Tern 在标签页上显示该状态，并在会话需要答复时提醒你。<code>terminal.programStatus</code> 设置会关闭此状态报告功能。</p>
+<h2 id="settings-that-behave-differently">行为不同的设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>在 Tern 中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tui.screen</code></td>
+<td>忽略。Tern 会自行绘制对话记录和编辑框。</td>
+</tr>
+<tr>
+<td><code>update.auto</code></td>
+<td>当 Tern 管理你的 omp 安装时忽略。</td>
+</tr>
+<tr>
+<td><code>composer.providerIcon</code></td>
+<td>在编辑框中的模型名称旁显示服务提供商的图标。</td>
+</tr>
+<tr>
+<td><code>composer.bar</code></td>
+<td>选择并排列编辑框栏中模型和发送按钮旁显示的内容：文件夹、分支、拉取请求、费用、计划或目标，以及其他状态信息。状态行的各部分不适用于此处。</td>
+</tr>
+<tr>
+<td><code>stt.submitTrigger</code></td>
+<td>仅适用于键盘听写，不适用于麦克风按钮。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="use-the-plain-interface-in-tern">在 Tern 中使用纯文本界面</h2>
+<p>将 <code>TERN_TSP=0</code> 设置为让 omp 在 Tern 窗格中绘制其文本界面：</p>
+<pre><code class="language-sh">TERN_TSP=0 omp
+</code></pre>
+<p><code>TERN_TSP=0</code> 是 Tern 自带的开关，因此相同的前缀会以各自的界面而非 Tern 的聊天界面运行 <code>claude</code>、<code>codex</code>、<code>copilot</code> 或 <code>agy</code>。<code>PI_TUI_NATIVE=0</code> 会仅为 omp 关闭原生界面。</p>
+<p>在 zellij 或 screen 等终端复用器中，omp 会自行使用文本界面，因为复用器不会透传原生界面。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>omp 看起来和在任何终端中一样</td>
+<td>你处于终端复用器中，或者已设置 <code>TERN_TSP=0</code> 或 <code>PI_TUI_NATIVE=0</code>。请直接在 Tern 窗格中运行 omp。</td>
+</tr>
+<tr>
+<td>编辑框中没有麦克风</td>
+<td>开启 <code>stt.enabled</code>。</td>
+</tr>
+<tr>
+<td>浏览器标签页没有显示在窗格上方</td>
+<td>检查 <code>browser.tern</code>。如果开启了 <code>browser.relay</code>，omp 会改用你的 Chrome。</td>
+</tr>
+<tr>
+<td><strong>Tern 无法打开分叉</strong></td>
+<td>消息中会说明原因。再次使用 <code>/fork</code>，或自行在新窗格中恢复会话。</td>
+</tr>
+<tr>
+<td>系统托盘显示计数器而非卡片</td>
+<td>Tern 自带的 Agents 托盘设置决定显示卡片还是计数器。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="using.html">使用 omp</a>：编辑框、对话记录和引导，它们在每个终端中的工作方式都相同</li>
+<li><a href="subagents.html">子智能体</a>：托盘中的卡片代表什么</li>
+<li><a href="voice.html">语音</a>：设置听写和实时语音</li>
+<li><a href="web.html">Web 和浏览器</a>：omp 如何选择浏览器</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="goal.html" rel="prev" class="prev">← 目标与循环</a>
+    <a href="voice.html" rel="next" class="next">语音 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

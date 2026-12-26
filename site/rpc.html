@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="将 omp 作为子进程启动，并通过每行交换一个 JSON 对象，从任意语言驱动完整会话。">
+<title>RPC — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html" aria-current="page">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · RPC</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html" aria-current="page">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 09</span><strong>开发与集成</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>RPC</h1>
+    <p class="lede">将 omp 作为子进程启动，并通过每行交换一个 JSON 对象，从任意语言驱动完整会话。</p>
+  </header>
+  <article class="article"><p>RPC 模式将 omp 作为一个长期运行的进程启动，不提供终端界面。你的程序向其 stdin 写入命令，并从其 stdout 读取响应和事件，每行一个 JSON 对象。只要能启动进程并解析 JSON，就能使用 RPC 模式。</p>
+<p>如果你的程序需要保持会话开启，以便发送多个提示词、流式接收输出、引导、取消、切换模型或回应审批请求，请使用 RPC。最接近的其他方式适用范围更窄：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>运行一个提示词并读取回答</td>
+<td><a href="headless.html">无头模式与 CI</a>：<code>omp -p</code> 或 <code>omp --mode json</code></td>
+</tr>
+<tr>
+<td>在同一个进程中从 Bun 应用调用 omp</td>
+<td><a href="sdk.html">SDK</a></td>
+</tr>
+<tr>
+<td>连接支持 Agent Client Protocol 的编辑器</td>
+<td><a href="acp.html">编辑器（ACP）</a></td>
+</tr>
+<tr>
+<td>用任意语言驱动会话</td>
+<td>RPC，也就是本页介绍的方式</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="start-omp-in-rpc-mode">以 RPC 模式启动 omp</h2>
+<pre><code class="language-sh">omp --mode rpc --no-session
+</code></pre>
+<p><code>--no-session</code> 会让对话不写入会话存储。如果想像保存其他会话一样保存此会话，就不要加这个标志。常用的启动标志在这里也适用：<code>--model</code>、<code>--cwd</code>、<code>--config</code>、<code>--approval-mode</code>，以及 <a href="cli.html">CLI 参考</a> 中的其他标志。</p>
+<p>启动进程时，使用三条独立的管道：</p>
+<ul>
+<li><strong>stdin</strong>：你向这里写入命令，每行一个 JSON 对象，每行都以换行符结尾。</li>
+<li><strong>stdout</strong>：omp 向这里写入响应、事件和请求，不会写入其他内容。</li>
+<li><strong>stderr</strong>：用于日志和诊断信息。不要将其传给 JSON 解析器。</li>
+</ul>
+<p>omp 写出的第一行是一个 <code>ready</code> 帧。收到这个帧后再发送任何内容。</p>
+<h2 id="send-a-prompt-and-read-the-answer">发送提示词并读取回答</h2>
+<p>一次完整的交互如下所示。<code>→</code> 行是你发送的内容，其余是 omp 写出的内容。</p>
+<pre><code class="language-text">  {&quot;type&quot;:&quot;ready&quot;,&quot;protocolVersion&quot;:1,&quot;supportedProtocolVersions&quot;:[1,2],&quot;maxFrameBytes&quot;:1048576,&quot;maxReassembledFrameBytes&quot;:67108864,&quot;supportsBashExcludeFromContext&quot;:true}
+→ {&quot;id&quot;:&quot;p1&quot;,&quot;type&quot;:&quot;prompt&quot;,&quot;message&quot;:&quot;Reply with only the word ok&quot;}
+  {&quot;id&quot;:&quot;p1&quot;,&quot;type&quot;:&quot;response&quot;,&quot;command&quot;:&quot;prompt&quot;,&quot;success&quot;:true}
+  {&quot;type&quot;:&quot;agent_start&quot;}
+  {&quot;type&quot;:&quot;message_update&quot;,&quot;messageId&quot;:&quot;msg-2&quot;,&quot;assistantMessageEvent&quot;:{&quot;type&quot;:&quot;text_delta&quot;,&quot;contentIndex&quot;:0,&quot;delta&quot;:&quot;ok&quot;},&quot;message&quot;:{&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:[]}}
+  {&quot;type&quot;:&quot;agent_end&quot;,&quot;messages&quot;:[],&quot;isTerminal&quot;:true,&quot;yielded&quot;:true}
+  {&quot;type&quot;:&quot;prompt_result&quot;,&quot;id&quot;:&quot;p1&quot;,&quot;agentInvoked&quot;:true,&quot;status&quot;:&quot;completed&quot;,&quot;sessionSettled&quot;:true}
+  {&quot;type&quot;:&quot;session_settled&quot;}
+</code></pre>
+<p>每个提示词都会触发以下三件事：</p>
+<ol>
+<li><strong>一个 <code>response</code></strong> 带有你的 <code>id</code>，表示提示词已被接受，但不代表工作已经完成。</li>
+<li><strong>事件</strong>会在智能体工作期间持续发送。</li>
+<li><strong>一个 <code>prompt_result</code></strong> 带有你的 <code>id</code>，说明提示词是如何结束的。</li>
+</ol>
+<p>下面是仅使用 Python 标准库实现同一交互的客户端：</p>
+<pre><code class="language-python">import json
+import subprocess
+
+proc = subprocess.Popen(
+    [&quot;omp&quot;, &quot;--mode&quot;, &quot;rpc&quot;, &quot;--no-session&quot;],
+    stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE,
+    text=True,
+    bufsize=1,
+)
+
+def send(frame):
+    proc.stdin.write(json.dumps(frame) + &quot;\n&quot;)
+    proc.stdin.flush()
+
+frames = (json.loads(line) for line in proc.stdout)
+
+ready = next(frames)
+if ready.get(&quot;type&quot;) != &quot;ready&quot;:
+    raise RuntimeError(f&quot;expected ready, got {ready!r}&quot;)
+
+send({&quot;id&quot;: &quot;p1&quot;, &quot;type&quot;: &quot;prompt&quot;, &quot;message&quot;: &quot;Reply with only the word ok&quot;})
+
+text = []
+for frame in frames:
+    kind = frame.get(&quot;type&quot;)
+
+    if kind == &quot;response&quot; and frame.get(&quot;id&quot;) == &quot;p1&quot;:
+        if not frame[&quot;success&quot;]:
+            raise RuntimeError(frame[&quot;error&quot;])
+        if frame.get(&quot;data&quot;, {}).get(&quot;agentInvoked&quot;) is False:
+            break  # a slash command handled it; no agent turn follows
+
+    elif kind == &quot;message_update&quot;:
+        event = frame[&quot;assistantMessageEvent&quot;]
+        if event[&quot;type&quot;] == &quot;text_delta&quot;:
+            text.append(event[&quot;delta&quot;])
+
+    elif kind == &quot;prompt_result&quot; and frame.get(&quot;id&quot;) == &quot;p1&quot;:
+        if frame[&quot;status&quot;] != &quot;completed&quot;:
+            detail = frame.get(&quot;error&quot;, {}).get(&quot;message&quot;, frame[&quot;status&quot;])
+            raise RuntimeError(f&quot;prompt failed: {detail}&quot;)
+        break
+
+proc.stdin.close()      # tells omp to shut down
+for _ in frames:        # keep reading until omp closes stdout
+    pass
+proc.wait()
+
+print(&quot;&quot;.join(text))
+</code></pre>
+<p>这是一个最简客户端。它跳过了 omp 可能向你发送的请求，而实际的宿主程序必须回应这些请求；参见<a href="#answer-requests-from-omp">回应来自 omp 的请求</a>。</p>
+<h2 id="know-when-a-prompt-is-done">判断提示词何时结束</h2>
+<p>给每条命令都指定一个 <code>id</code>。omp 会在 <code>response</code> 和 <code>prompt_result</code> 中原样返回它，这是将回答与问题对应起来的唯一可靠方式。不要依赖帧的到达顺序。</p>
+<p>提示词会以下列两种方式之一结束：</p>
+<ul>
+<li><code>response</code> 携带 <code>&quot;data&quot;: {&quot;agentInvoked&quot;: false}</code>。斜杠命令当场处理了该提示词，之后不会再有 <code>prompt_result</code>。</li>
+<li>收到一个带有相同 <code>id</code> 的 <code>prompt_result</code> 帧。</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>prompt_result</code> 字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>status</code></td>
+<td><code>completed</code>、<code>aborted</code> 或 <code>error</code>。</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>随 <code>status: &quot;error&quot;</code> 一同出现：<code>message</code>、<code>retryable</code>，以及在已知时提供的 <code>provider</code>、<code>model</code>、<code>httpStatus</code>。<code>code: &quot;cost_cap&quot;</code> 表示会话已达到支出上限。</td>
+</tr>
+<tr>
+<td><code>agentInvoked</code></td>
+<td>提示词结束且未触发智能体轮次时为 <code>false</code>。</td>
+</tr>
+<tr>
+<td><code>sessionSettled</code></td>
+<td>没有任何内容仍在运行时为 <code>true</code>。后台任务或子智能体仍可唤醒智能体时为 <code>false</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>服务提供商请求失败不等于命令失败。<code>response</code> 仍会显示 <code>success: true</code>；失败会以 <code>prompt_result.status: &quot;error&quot;</code> 的形式呈现。</p>
+<p><strong>已回答与已结束的区别。</strong> <code>prompt_result</code> 表示智能体已经给出回答。如果智能体启动了后台任务或子智能体，它们的结果之后仍可能触发新的轮次。当没有任何内容能再次唤醒会话时，omp 会写出一个 <code>session_settled</code> 帧。收到 <code>prompt_result</code> 时显示回答；等到收到 <code>session_settled</code> 后再关闭或回收进程。</p>
+<h2 id="follow-the-work-as-it-happens">实时跟踪工作进度</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>message_update</code></td>
+<td>流式接收输出。<code>assistantMessageEvent.type</code> 是 <code>text_delta</code>、<code>thinking_delta</code> 或工具调用步骤。</td>
+</tr>
+<tr>
+<td><code>message_start</code>、<code>message_end</code></td>
+<td>获取每条完整消息。以 <code>message_end</code> 为准。</td>
+</tr>
+<tr>
+<td><code>tool_execution_start</code>、<code>tool_execution_update</code>、<code>tool_execution_end</code></td>
+<td>显示正在运行的工具及其进度和结果。</td>
+</tr>
+<tr>
+<td><code>agent_start</code>、<code>agent_end</code></td>
+<td>标记一次运行。带有 <code>isTerminal: false</code> 的 <code>agent_end</code> 表示运行仍在继续。</td>
+</tr>
+<tr>
+<td><code>auto_retry_start</code>、<code>auto_compaction_start</code></td>
+<td>说明暂停原因：omp 正在重试请求或压缩上下文。</td>
+</tr>
+<tr>
+<td><code>queue_update</code></td>
+<td>显示等待投递的消息。</td>
+</tr>
+<tr>
+<td><code>notice</code></td>
+<td>显示提示、警告或错误消息。</td>
+</tr>
+</tbody></table>
+</div>
+<p>每个 <code>message_start</code>、<code>message_update</code> 和 <code>message_end</code> 都带有一个 <code>messageId</code>，对同一条消息而言，其值保持不变。</p>
+<p>保留你在 <code>message_end</code> 中收到的消息。不要把 <code>agent_end.messages</code> 当作完整的对话记录：一次运行的规模较大时，omp 会省略已经发给你的消息。</p>
+<p>忽略无法识别的事件类型。新的事件类型会陆续加入。要只接收你能处理的事件，请发送 <code>set_event_filter</code>，并附上事件名称列表。</p>
+<h2 id="send-more-input-while-the-agent-works">在智能体工作时发送更多输入</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>steer</code></td>
+<td>在当前轮次到达下一个安全时机时，将消息投递给它。</td>
+</tr>
+<tr>
+<td><code>follow_up</code></td>
+<td>将消息加入队列，等到智能体原本要停止时再投递。</td>
+</tr>
+<tr>
+<td>带有 <code>streamingBehavior</code> 的 <code>prompt</code></td>
+<td>与上述方式相同，但可以为每个提示词单独选择：<code>&quot;steer&quot;</code> 或 <code>&quot;followUp&quot;</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<pre><code class="language-json">{&quot;id&quot;:&quot;s1&quot;,&quot;type&quot;:&quot;steer&quot;,&quot;message&quot;:&quot;Skip the migration files.&quot;}
+</code></pre>
+<p>如果先前的提示词仍在运行，此时发送普通的 <code>prompt</code> 会失败，除非它带有 <code>streamingBehavior</code>。</p>
+<p><code>queue_update</code> 事件会列出等待投递的消息。要撤回一条排队中的消息，请发送 <code>remove_queued_message</code>，并附上该消息的文本和所在队列（<code>&quot;steering&quot;</code> 或 <code>&quot;followUp&quot;</code>）。</p>
+<h2 id="cancel-work">取消工作</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>停止的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>abort</code></td>
+<td>正在运行的轮次。尚未结束的提示词会以 <code>status: &quot;aborted&quot;</code> 结束。</td>
+</tr>
+<tr>
+<td><code>abort_and_prompt</code></td>
+<td>正在运行的轮次，并在同一步操作中启动一个新提示词。</td>
+</tr>
+<tr>
+<td><code>abort_and_restore_queue</code></td>
+<td>正在运行的轮次，并返回你排队中的消息，以便你将它们放回输入框。</td>
+</tr>
+<tr>
+<td><code>abort_retry</code></td>
+<td>等待执行的自动重试。</td>
+</tr>
+<tr>
+<td><code>abort_bash</code></td>
+<td>你用 <code>bash</code> 命令启动的 shell 命令。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="answer-requests-from-omp">回应来自 omp 的请求</h2>
+<p>stdout 上的一些帧是发给宿主程序的问题。每个问题都有一个 <code>id</code>，omp 会等待你在回复中带上该 <code>id</code>。等待自己的命令完成时，也要继续读取 stdout，否则轮次可能会因一个你没看到的问题而停滞。</p>
+<h3 id="approvals-and-dialogs">审批和对话框</h3>
+<p>当工具调用需要审批，或扩展打开对话框时，omp 会发送一个 <code>extension_ui_request</code>：</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;extension_ui_request&quot;,&quot;id&quot;:&quot;ui_7&quot;,&quot;method&quot;:&quot;confirm&quot;,&quot;title&quot;:&quot;Confirm&quot;,&quot;message&quot;:&quot;Continue?&quot;,&quot;timeout&quot;:30000}
+</code></pre>
+<p>通过 stdin 回复：</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;extension_ui_response&quot;,&quot;id&quot;:&quot;ui_7&quot;,&quot;confirmed&quot;:true}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>method</code></th>
+<th>回复内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>select</code></td>
+<td><code>value</code>：所选选项的标签。工具审批以 <code>select</code> 的形式发出，其中的选项就是可选的审批决定。</td>
+</tr>
+<tr>
+<td><code>confirm</code></td>
+<td><code>confirmed</code>：<code>true</code> 或 <code>false</code>。</td>
+</tr>
+<tr>
+<td><code>input</code>、<code>editor</code></td>
+<td><code>value</code>：文本内容。</td>
+</tr>
+<tr>
+<td><code>form</code></td>
+<td><code>data</code>：按字段名称提供提交的值。请求在 <code>html</code> 中携带完整的 HTML 表单。</td>
+</tr>
+<tr>
+<td><code>notify</code>、<code>setStatus</code>、<code>setWidget</code>、<code>set_editor_text</code>、<code>open_url</code></td>
+<td>无需回复。这些仅用于通知。</td>
+</tr>
+<tr>
+<td><code>cancel</code></td>
+<td>无需回复。关闭由 <code>targetId</code> 指定的对话框。</td>
+</tr>
+</tbody></table>
+</div>
+<p>要关闭任何问题，请回复 <code>&quot;cancelled&quot;: true</code>。</p>
+<p>默认情况下，omp 会批准所有工具调用，因此只有用户设置或你传入的 <code>--approval-mode</code> 标志要求审批时，才会出现审批请求。参见<a href="approvals.html">工具审批</a>。</p>
+<p>omp 会发出多少请求，取决于你如何启动它：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>从此项开始</th>
+<th>你会收到的对话框</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--mode rpc</code></td>
+<td>工具审批和扩展对话框。</td>
+</tr>
+<tr>
+<td><code>--mode rpc-ui</code></td>
+<td>除上述内容外，还会收到智能体使用其 <code>ask</code> 工具向用户提出的问题，这些问题以 <code>form</code> 请求发送。</td>
+</tr>
+<tr>
+<td><code>--mode rpc --no-ui</code></td>
+<td>不会收到任何对话框，但由你启动的 <code>login</code> 的登录步骤除外。扩展对话框采用默认答案，需要审批的工具调用会被拒绝。</td>
+</tr>
+</tbody></table>
+</div>
+<p>仅当你的宿主能呈现表单时，才选择 <code>rpc-ui</code>。未应答的 <code>form</code> 会阻塞当前轮次。</p>
+<h3 id="your-own-tools">你自己的工具</h3>
+<p>注册由你的宿主实现的工具后，智能体就能像调用其他工具一样调用它们：</p>
+<pre><code class="language-json">{&quot;id&quot;:&quot;t1&quot;,&quot;type&quot;:&quot;set_host_tools&quot;,&quot;tools&quot;:[{&quot;name&quot;:&quot;lookup_ticket&quot;,&quot;description&quot;:&quot;Fetch a support ticket by ID.&quot;,&quot;parameters&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;ticketId&quot;:{&quot;type&quot;:&quot;string&quot;}},&quot;required&quot;:[&quot;ticketId&quot;],&quot;additionalProperties&quot;:false}}]}
+</code></pre>
+<p>当智能体调用其中一个工具时，omp 会发送：</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;host_tool_call&quot;,&quot;id&quot;:&quot;host_1&quot;,&quot;toolCallId&quot;:&quot;toolu_123&quot;,&quot;toolName&quot;:&quot;lookup_ticket&quot;,&quot;arguments&quot;:{&quot;ticketId&quot;:&quot;T-42&quot;}}
+</code></pre>
+<p>运行该工具，并使用相同的 <code>id</code> 回复：</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;host_tool_result&quot;,&quot;id&quot;:&quot;host_1&quot;,&quot;result&quot;:{&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;T-42 is open.&quot;}]}}
+</code></pre>
+<p>要报告失败，请在顶层添加 <code>&quot;isError&quot;: true</code>。要先以流式方式报告进度，请发送带有 <code>partialResult</code> 的 <code>host_tool_update</code> 帧。如果 omp 发送 <code>host_tool_cancel</code>，请停止 <code>targetId</code> 指定的调用。</p>
+<p>再次发送 <code>set_host_tools</code> 会替换整组工具。</p>
+<h3 id="your-own-url-schemes">你自己的 URL 方案</h3>
+<p><code>set_host_uri_schemes</code> 让你的宿主能够提供虚拟文件。注册 <code>db</code> 之类的方案后，对 <code>db://users/42</code> 的读取会以 <code>host_uri_request</code> 的形式到达，你需要用携带 <code>content</code> 的 <code>host_uri_result</code> 回复。将方案标记为 <code>writable</code>，也可接收写入请求。帧的结构见<a href="#requests-from-omp-and-their-replies">参考文档</a>。</p>
+<h2 id="read-and-change-session-state">读取和更改会话状态</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>发送</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查看模型、思考级别、会话文件、队列和上下文用量</td>
+<td><code>get_state</code></td>
+</tr>
+<tr>
+<td>列出模型并切换</td>
+<td><code>get_available_models</code>，然后发送带有 <code>provider</code> 和 <code>modelId</code> 的 <code>set_model</code></td>
+</tr>
+<tr>
+<td>更改思考级别</td>
+<td>带有 <code>level</code> 的 <code>set_thinking_level</code></td>
+</tr>
+<tr>
+<td>在同一进程中开始新对话</td>
+<td><code>new_session</code></td>
+</tr>
+<tr>
+<td>打开已保存的会话</td>
+<td>带有 <code>sessionPath</code> 的 <code>switch_session</code></td>
+</tr>
+<tr>
+<td>将进程绑定到会话目录并继续最新的会话</td>
+<td>带有 <code>sessionDir</code> 的 <code>open_session</code></td>
+</tr>
+<tr>
+<td>读取对话记录</td>
+<td><code>get_messages_page</code>，依照 <code>nextCursor</code> 继续读取，直到该字段不再出现</td>
+</tr>
+<tr>
+<td>立即压缩上下文</td>
+<td><code>compact</code></td>
+</tr>
+<tr>
+<td>列出用户可输入的斜杠命令</td>
+<td><code>get_available_commands</code></td>
+</tr>
+<tr>
+<td>在不调用模型的情况下运行 shell 命令</td>
+<td>带有 <code>command</code> 的 <code>bash</code></td>
+</tr>
+<tr>
+<td>登录服务提供商</td>
+<td><code>get_login_providers</code>，然后发送带有 <code>providerId</code> 的 <code>login</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>bash</code> 与其他命令并行运行，因此它的响应可能晚于你随后发送的命令的响应到达。</p>
+<p>通过 <code>set_model</code>、<code>set_thinking_level</code> 以及队列和重试命令所做的更改仅适用于当前会话。这些更改不会修改用户的设置文件。</p>
+<h2 id="handle-errors">处理错误</h2>
+<p>命令失败时会返回普通响应，进程会继续运行：</p>
+<pre><code class="language-json">{&quot;id&quot;:&quot;m1&quot;,&quot;type&quot;:&quot;response&quot;,&quot;command&quot;:&quot;set_model&quot;,&quot;success&quot;:false,&quot;error&quot;:&quot;Model not found: provider/model&quot;}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>你会看到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>某一行不是有效的 JSON</td>
+<td>一条带有 <code>&quot;command&quot;:&quot;parse&quot;</code> 但不含 <code>id</code> 的失败响应。下一行会正常读取。</td>
+</tr>
+<tr>
+<td>向服务提供商发出的请求失败</td>
+<td>带有 <code>status: &quot;error&quot;</code> 的 <code>prompt_result</code>。</td>
+</tr>
+<tr>
+<td>扩展抛出异常</td>
+<td>一个 <code>extension_error</code> 帧，而不是响应。</td>
+</tr>
+<tr>
+<td>启动时恢复的会话所用的模型已不可用</td>
+<td>先收到带有 <code>source: &quot;session-model-restore&quot;</code> 的 <code>notice</code> 帧，随后 omp 会在 <code>ready</code> 之前以退出码 <code>1</code> 退出。传入 <code>--model</code>，或者启动时不传入 <code>--resume</code>，再使用 <code>open_session</code>。</td>
+</tr>
+<tr>
+<td>无法将会话写入磁盘</td>
+<td>一个带有 <code>source: &quot;session-persistence&quot;</code> 的 <code>notice</code> 帧。</td>
+</tr>
+<tr>
+<td>omp 意外退出</td>
+<td>stdout 关闭。将所有尚未完成的请求视为结果未知。</td>
+</tr>
+</tbody></table>
+</div>
+<p>某些失败会在 <code>error</code> 旁附带机器可读的 <code>code</code>，例如来自 <code>get_messages_page</code> 的 <code>session_busy</code> 和 <code>stale_cursor</code>。如果存在 <code>code</code>，请根据它选择处理分支，而非匹配消息文本。</p>
+<h2 id="shut-down">关闭</h2>
+<p>关闭 omp 的 stdin。omp 会完成已接受的命令，拒绝所有仍在等待回答的问题，保存会话，并以退出码 <code>0</code> 退出。请持续读取 stdout，直到它关闭；omp 会等你读完最后的帧。</p>
+<h2 id="use-a-client-library">使用客户端库</h2>
+<p>你不必自行编写传输层。这些客户端会启动进程、将响应与请求一一对应、处理大帧，并将每个命令公开为一个方法。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>语言</th>
+<th>包</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在 Bun 上运行的 TypeScript</td>
+<td><code>@oh-my-pi/pi-coding-agent</code> 中的 <code>RpcClient</code></td>
+<td><code>bun add @oh-my-pi/pi-coding-agent</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>omp-rpc</code>，以 <code>omp_rpc</code> 导入</td>
+<td><a href="https://github.com/can1357/oh-my-pi">omp 仓库</a>中的 <code>sdk/python/omp-rpc</code></td>
+</tr>
+<tr>
+<td>Rust</td>
+<td><code>omp-rpc</code> crate</td>
+<td>仓库中的 <code>sdk/rust/omp-rpc</code></td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>github.com/can1357/oh-my-pi/sdk/go/omp-rpc</code></td>
+<td>仓库中的 <code>sdk/go/omp-rpc</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>在 TypeScript 中，告诉客户端要运行哪个命令来启动进程：</p>
+<pre><code class="language-ts">import { RpcClient } from &quot;@oh-my-pi/pi-coding-agent&quot;;
+
+const client = new RpcClient({ command: [&quot;omp&quot;], args: [&quot;--no-session&quot;] });
+await client.start();
+try {
+  await client.promptAndWait(&quot;Reply with just the word hello&quot;);
+  console.log(await client.getLastAssistantText());
+} finally {
+  await client.stop();
+}
+</code></pre>
+<p>在 Python 中：</p>
+<pre><code class="language-python">from omp_rpc import RpcClient
+
+with RpcClient(provider=&quot;anthropic&quot;, model=&quot;claude-sonnet-4-5&quot;) as client:
+    turn = client.prompt_and_wait(&quot;Reply with just the word hello&quot;)
+    print(turn.require_assistant_text())
+</code></pre>
+<p>仓库还提供了描述整个协议的 JSON Schema 文件 <code>rpc-wire.schema.json</code>，用于生成其他语言的客户端。该文件列出了所有命令和帧，包括本页未介绍的语音、听写和词语预测命令。</p>
+<h2 id="limits">限制</h2>
+<ul>
+<li>一个进程一次只服务一个会话。要并发运行多个会话，请启动多个进程。</li>
+<li><code>@file</code> 启动参数会被拒绝。请将文件引用放在提示词文本中，或用 <code>images</code> 字段附加图片。</li>
+<li>omp 在 RPC 模式下不会生成会话标题。请使用 <code>set_session_name</code> 设置标题。</li>
+<li>除非 <code>goal.continuationModes</code> 设置包含 <code>rpc</code>，否则目标不会通过 RPC 自动继续执行。</li>
+<li>在终端中绘制界面的扩展功能（例如自定义组件和编辑器）在 RPC 中没有对应功能。</li>
+</ul>
+<h2 id="protocol-reference">协议参考</h2>
+<p>以下内容面向编写或调试客户端的读者。如果你使用其中一个客户端库，读到这里即可。</p>
+<h3 id="framing-and-large-frames">帧格式和大帧</h3>
+<p>每个帧都是单独占一行的 JSON 对象。启动时使用协议版本 1：omp 写出的任何一行都不会超过 <code>maxFrameBytes</code>（1 MiB）。如果响应将超过此限制，就会以 <code>RPC response exceeded the transport limit</code> 失败；如果事件超出此限制，则会省略部分字段。</p>
+<p>要完整接收大帧，请在 <code>ready</code> 之后立即切换到版本 2：</p>
+<pre><code class="language-json">{&quot;id&quot;:&quot;protocol-1&quot;,&quot;type&quot;:&quot;negotiate_protocol&quot;,&quot;protocolVersion&quot;:2}
+</code></pre>
+<p>返回成功响应后，omp 会将任何超出大小限制的帧拆成一连串 <code>rpc_chunk</code> 帧：</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;rpc_chunk&quot;,&quot;chunkId&quot;:&quot;rpc-1&quot;,&quot;index&quot;:0,&quot;count&quot;:7,&quot;byteLength&quot;:1600042,&quot;data&quot;:&quot;eyJ0eXBlIjoicmVzcG9uc2UiLC4uLn0=&quot;}
+</code></pre>
+<p>要重新组装一个帧：</p>
+<ol>
+<li>收集具有相同 <code>chunkId</code> 的分块，直到收齐 <code>count</code> 个。<code>index</code> 从 <code>0</code> 开始连续编号。此序列中不会插入其他帧。</li>
+<li>对每个 <code>data</code> 进行 Base64 解码，然后按顺序拼接。总字节数必须等于 <code>byteLength</code>，且不得超过 <code>maxReassembledFrameBytes</code>（64 MiB）。</li>
+<li>将这些字节按 UTF-8 解码，并解析为一个 JSON 对象。将该对象视为在单独一行中收到的对象来处理。</li>
+</ol>
+<p>你发送的帧不会分块。请将每个帧的大小控制在 <code>maxFrameBytes</code> 以下。</p>
+<p>对于较长的历史记录，请使用 <code>get_messages_page</code> 分页读取，而不是使用 <code>get_messages</code>。它默认最多返回 100 条消息（<code>limit</code> 可取 1 到 256）。如果读取某一页时因 <code>code: &quot;stale_cursor&quot;</code> 而失败，请从头开始，不带游标。如果因 <code>code: &quot;session_busy&quot;</code> 而失败，请等到会话停止流式输出。</p>
+<h3 id="envelope">消息封装</h3>
+<p>每条命令都接受一个可选的字符串 <code>id</code>。每条命令都恰好收到一条响应：</p>
+<pre><code class="language-text">Success: { &quot;id&quot;?, &quot;type&quot;: &quot;response&quot;, &quot;command&quot;: &quot;&lt;type&gt;&quot;, &quot;success&quot;: true, &quot;data&quot;? }
+Failure: { &quot;id&quot;?, &quot;type&quot;: &quot;response&quot;, &quot;command&quot;: &quot;&lt;type&gt;&quot;, &quot;success&quot;: false, &quot;error&quot;: &quot;&lt;text&gt;&quot;, &quot;code&quot;? }
+</code></pre>
+<p>命令按接收顺序逐条运行，但有三类操作可与其他命令并行处理：<code>bash</code>、对 omp 所发请求的回复，以及接收 <code>prompt</code> 和 <code>steer_subagent</code>。</p>
+<h3 id="commands">命令</h3>
+<p><code>?</code> 表示可选字段。</p>
+<p><strong>提示词与队列</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>字段</th>
+<th>响应 <code>data</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prompt</code></td>
+<td><code>message</code>, <code>images?</code>, <code>streamingBehavior?</code></td>
+<td>在本地处理时为 <code>agentInvoked: false</code></td>
+</tr>
+<tr>
+<td><code>steer</code></td>
+<td><code>message</code>, <code>images?</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>follow_up</code></td>
+<td><code>message</code>, <code>images?</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>abort</code></td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>abort_and_prompt</code></td>
+<td><code>message</code>, <code>images?</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>abort_and_restore_queue</code></td>
+<td>无</td>
+<td><code>steering</code>, <code>followUp</code>：已撤回的消息</td>
+</tr>
+<tr>
+<td><code>abort_and_deliver_queue</code></td>
+<td>无</td>
+<td><code>aborted</code></td>
+</tr>
+<tr>
+<td><code>resume</code></td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>remove_queued_message</code></td>
+<td><code>message</code>, <code>queue</code></td>
+<td><code>removed</code></td>
+</tr>
+<tr>
+<td><code>promote_queued_message</code></td>
+<td><code>message</code></td>
+<td><code>promoted</code></td>
+</tr>
+<tr>
+<td><code>set_steering_mode</code>, <code>set_follow_up_mode</code></td>
+<td><code>mode</code>：<code>&quot;all&quot;</code> 或 <code>&quot;one-at-a-time&quot;</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>set_interrupt_mode</code></td>
+<td><code>mode</code>：<code>&quot;immediate&quot;</code> 或 <code>&quot;wait&quot;</code></td>
+<td>无</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>会话</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>字段</th>
+<th>响应 <code>data</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>get_state</code></td>
+<td>无</td>
+<td>会话状态对象</td>
+</tr>
+<tr>
+<td><code>get_session_stats</code></td>
+<td>无</td>
+<td>消息数量、令牌总数和费用</td>
+</tr>
+<tr>
+<td><code>new_session</code></td>
+<td><code>parentSession?</code></td>
+<td><code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>clear_context</code></td>
+<td>无</td>
+<td><code>droppedCount</code></td>
+</tr>
+<tr>
+<td><code>open_session</code></td>
+<td><code>sessionDir</code>, <code>provider?</code>, <code>modelId?</code></td>
+<td><code>cancelled</code>, <code>resumed</code>, <code>sessionId</code>, <code>sessionFile</code></td>
+</tr>
+<tr>
+<td><code>switch_session</code></td>
+<td><code>sessionPath</code>, <code>provider?</code>, <code>modelId?</code></td>
+<td><code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>fork</code></td>
+<td><code>entryId?</code></td>
+<td><code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>branch</code></td>
+<td><code>entryId</code></td>
+<td><code>text</code>, <code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>navigate_tree</code></td>
+<td><code>entryId</code>, <code>summarize?</code>, <code>customInstructions?</code></td>
+<td><code>cancelled</code>, <code>editorText?</code></td>
+</tr>
+<tr>
+<td><code>set_label</code></td>
+<td><code>entryId</code>, <code>label?</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>set_session_name</code></td>
+<td><code>name</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>get_messages</code></td>
+<td>无</td>
+<td><code>messages</code></td>
+</tr>
+<tr>
+<td><code>get_messages_page</code></td>
+<td><code>cursor?</code>, <code>limit?</code></td>
+<td><code>messages</code>, <code>nextCursor?</code>, <code>totalMessages</code></td>
+</tr>
+<tr>
+<td><code>get_entries</code></td>
+<td><code>since?</code></td>
+<td><code>entries</code>, <code>leafId</code></td>
+</tr>
+<tr>
+<td><code>get_tree</code></td>
+<td>无</td>
+<td><code>tree</code>, <code>leafId</code></td>
+</tr>
+<tr>
+<td><code>get_branch_messages</code></td>
+<td>无</td>
+<td><code>messages</code></td>
+</tr>
+<tr>
+<td><code>get_last_assistant_text</code></td>
+<td>无</td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>export_html</code></td>
+<td><code>outputPath?</code></td>
+<td><code>path</code></td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td><code>customInstructions?</code></td>
+<td>压缩结果</td>
+</tr>
+<tr>
+<td><code>handoff</code></td>
+<td><code>customInstructions?</code>, <code>local?</code></td>
+<td><code>savedPath?</code> 或 <code>null</code></td>
+</tr>
+<tr>
+<td><code>set_auto_compaction</code>, <code>set_auto_retry</code></td>
+<td><code>enabled</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>abort_retry</code></td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>set_todos</code></td>
+<td><code>phases</code></td>
+<td><code>todoPhases</code></td>
+</tr>
+<tr>
+<td><code>goal</code></td>
+<td><code>op</code>：<code>get</code>、<code>create</code>、<code>resume</code>、<code>pause</code> 或 <code>drop</code>；<code>objective?</code>；<code>token_budget?</code></td>
+<td><code>goal</code>, <code>state</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>模型</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>字段</th>
+<th>响应 <code>data</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>get_available_models</code></td>
+<td>无</td>
+<td><code>models</code></td>
+</tr>
+<tr>
+<td><code>set_model</code></td>
+<td><code>provider</code>, <code>modelId</code>, <code>thinkingLevel?</code>, <code>role?</code></td>
+<td>所选模型</td>
+</tr>
+<tr>
+<td><code>cycle_model</code></td>
+<td>无</td>
+<td><code>model</code>、<code>thinkingLevel</code>、<code>isScoped</code> 或 <code>null</code></td>
+</tr>
+<tr>
+<td><code>get_available_thinking_levels</code></td>
+<td>无</td>
+<td><code>levels</code></td>
+</tr>
+<tr>
+<td><code>set_thinking_level</code></td>
+<td><code>level</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>cycle_thinking_level</code></td>
+<td>无</td>
+<td><code>level</code> 或 <code>null</code></td>
+</tr>
+<tr>
+<td><code>set_fast_mode</code>, <code>set_slow_mode</code></td>
+<td><code>enabled</code></td>
+<td><code>enabled</code>（快速模式下还有 <code>active</code>）</td>
+</tr>
+<tr>
+<td><code>set_cache_warming</code></td>
+<td><code>mode</code>：<code>&quot;off&quot;</code>、<code>&quot;streaming&quot;</code> 或 <code>&quot;idle&quot;</code></td>
+<td><code>mode</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>宿主集成</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>字段</th>
+<th>响应 <code>data</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>negotiate_protocol</code></td>
+<td><code>protocolVersion: 2</code></td>
+<td><code>protocolVersion</code></td>
+</tr>
+<tr>
+<td><code>set_event_filter</code></td>
+<td><code>events</code>（事件名称列表，或用 <code>null</code> 表示全部事件）, <code>messageUpdates?</code></td>
+<td><code>events</code>, <code>messageUpdates</code></td>
+</tr>
+<tr>
+<td><code>set_host_tools</code></td>
+<td><code>tools</code></td>
+<td><code>toolNames</code></td>
+</tr>
+<tr>
+<td><code>set_host_uri_schemes</code></td>
+<td><code>schemes</code></td>
+<td><code>schemes</code></td>
+</tr>
+<tr>
+<td><code>set_ask_dialog</code></td>
+<td><code>enabled</code></td>
+<td><code>enabled</code></td>
+</tr>
+<tr>
+<td><code>get_available_commands</code></td>
+<td>无</td>
+<td><code>commands</code></td>
+</tr>
+<tr>
+<td><code>bash</code></td>
+<td><code>command</code>, <code>excludeFromContext?</code></td>
+<td>输出、退出码和截断详情</td>
+</tr>
+<tr>
+<td><code>abort_bash</code></td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>get_login_providers</code></td>
+<td>无</td>
+<td><code>providers</code></td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td><code>providerId</code></td>
+<td><code>providerId</code></td>
+</tr>
+<tr>
+<td><code>get_logout_accounts</code></td>
+<td><code>providerId</code></td>
+<td><code>accounts</code></td>
+</tr>
+<tr>
+<td><code>logout</code></td>
+<td><code>providerId</code>, <code>credentialId</code></td>
+<td><code>remainingSource?</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>子智能体和附带问题</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>字段</th>
+<th>响应 <code>data</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>set_subagent_subscription</code></td>
+<td><code>level</code>：<code>&quot;off&quot;</code>、<code>&quot;progress&quot;</code> 或 <code>&quot;events&quot;</code></td>
+<td><code>level</code></td>
+</tr>
+<tr>
+<td><code>get_subagents</code></td>
+<td>无</td>
+<td><code>subagents</code></td>
+</tr>
+<tr>
+<td><code>get_subagent_messages</code></td>
+<td><code>subagentId?</code>, <code>sessionFile?</code>, <code>fromByte?</code></td>
+<td><code>entries</code>, <code>messages</code>, <code>nextByte</code>, <code>reset</code></td>
+</tr>
+<tr>
+<td><code>steer_subagent</code></td>
+<td><code>subagentId</code>, <code>message</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>cancel_subagent</code></td>
+<td><code>subagentId</code></td>
+<td><code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>btw</code></td>
+<td><code>question</code>, <code>recordId?</code></td>
+<td><code>record</code></td>
+</tr>
+<tr>
+<td><code>btw_cancel</code></td>
+<td><code>recordId?</code></td>
+<td><code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>get_btw_history</code></td>
+<td>无</td>
+<td><code>records</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>images</code> 是一个对象列表，每个对象都包含 <code>type: &quot;image&quot;</code>、以 base64 编码的 <code>data</code>，以及一个 <code>mimeType</code>（例如 <code>image/png</code>）。</p>
+<p>子智能体帧默认关闭。使用 <code>&quot;progress&quot;</code> 时，omp 会发送 <code>subagent_lifecycle</code> 和 <code>subagent_progress</code> 帧；使用 <code>&quot;events&quot;</code> 时，它还会将各子智能体自身的事件作为 <code>subagent_event</code> 转发。</p>
+<h3 id="frames-omp-writes">omp 写入的帧</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>发送时机</th>
+<th>主要字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ready</code></td>
+<td>最先发送，仅一次</td>
+<td><code>protocolVersion</code>, <code>supportedProtocolVersions</code>, <code>maxFrameBytes</code>, <code>maxReassembledFrameBytes</code></td>
+</tr>
+<tr>
+<td><code>response</code></td>
+<td>每条命令一次</td>
+<td>参见<a href="#envelope">信封</a></td>
+</tr>
+<tr>
+<td><code>prompt_result</code></td>
+<td>每条提示词一次，除非其响应已注明 <code>agentInvoked: false</code></td>
+<td><code>id</code>, <code>status</code>, <code>agentInvoked</code>, <code>sessionSettled</code>, <code>error?</code></td>
+</tr>
+<tr>
+<td><code>session_settled</code></td>
+<td>会话无法再被唤醒时</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>agent_start</code>, <code>agent_end</code></td>
+<td>一次运行开始或模型循环停止时</td>
+<td><code>agent_end</code>：<code>messages</code>, <code>isTerminal</code>, <code>yielded</code>, <code>awaitingAsyncWork?</code></td>
+</tr>
+<tr>
+<td><code>turn_start</code>, <code>turn_end</code></td>
+<td>一次模型响应前后</td>
+<td><code>turn_end</code>：<code>message</code>, <code>toolResults</code></td>
+</tr>
+<tr>
+<td><code>message_start</code>, <code>message_update</code>, <code>message_end</code></td>
+<td>单条消息的处理过程中及前后</td>
+<td><code>messageId</code>, <code>message</code>；更新时另有 <code>assistantMessageEvent</code></td>
+</tr>
+<tr>
+<td><code>tool_execution_start</code>, <code>tool_execution_update</code>, <code>tool_execution_end</code></td>
+<td>一次工具调用期间及前后</td>
+<td><code>toolCallId</code>, <code>toolName</code>，随后是 <code>args</code>、<code>partialResult</code>，或 <code>result</code> 和 <code>isError</code></td>
+</tr>
+<tr>
+<td><code>auto_compaction_start</code>, <code>auto_compaction_end</code>, <code>manual_compaction_start</code>, <code>manual_compaction_end</code></td>
+<td>一次压缩期间及前后</td>
+<td><code>reason</code>, <code>action</code>, <code>result?</code>, <code>aborted</code></td>
+</tr>
+<tr>
+<td><code>auto_retry_start</code>, <code>auto_retry_end</code></td>
+<td>一次重试前后</td>
+<td><code>attempt</code>, <code>maxAttempts</code>, <code>delayMs</code>, <code>errorMessage</code></td>
+</tr>
+<tr>
+<td><code>retry_fallback_applied</code>, <code>retry_fallback_succeeded</code></td>
+<td>重试时切换了模型</td>
+<td><code>from</code>, <code>to</code>, <code>role</code></td>
+</tr>
+<tr>
+<td><code>model_changed</code>, <code>thinking_level_changed</code></td>
+<td>模型或思考级别发生变化时</td>
+<td>使用 <code>get_state</code> 读取新值</td>
+</tr>
+<tr>
+<td><code>queue_update</code></td>
+<td>等待处理的消息发生变化时</td>
+<td><code>steering</code>, <code>followUp</code></td>
+</tr>
+<tr>
+<td><code>goal_updated</code></td>
+<td>目标状态发生变化时</td>
+<td><code>goal</code>, <code>state?</code></td>
+</tr>
+<tr>
+<td><code>notice</code></td>
+<td>会话有内容要传达时</td>
+<td><code>level</code>, <code>message</code>, <code>source?</code></td>
+</tr>
+<tr>
+<td><code>available_commands_update</code></td>
+<td>启动时以及斜杠命令发生变化时</td>
+<td><code>commands</code></td>
+</tr>
+<tr>
+<td><code>command_output</code></td>
+<td>在本地处理的斜杠命令输出了文本</td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>session_info_update</code>, <code>config_update</code></td>
+<td>斜杠命令更改了标题、模型或思考级别</td>
+<td><code>title?</code>, <code>sessionId</code>；<code>model?</code>, <code>thinkingLevel?</code></td>
+</tr>
+<tr>
+<td><code>extension_error</code></td>
+<td>扩展抛出异常时</td>
+<td><code>extensionPath</code>, <code>event</code>, <code>error</code></td>
+</tr>
+<tr>
+<td><code>rpc_chunk</code></td>
+<td>第 2 版中，用于超出大小限制的帧</td>
+<td>参见<a href="#framing-and-large-frames">分帧与大型帧</a></td>
+</tr>
+<tr>
+<td><code>rpc_frame_error</code></td>
+<td>帧即使分块也无法满足大小限制时</td>
+<td><code>error</code>, <code>originalType?</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>assistantMessageEvent.type</code> 是以下值之一：<code>start</code>、<code>text_start</code>、<code>text_delta</code>、<code>text_end</code>、<code>thinking_start</code>、<code>thinking_delta</code>、<code>thinking_end</code>、<code>image_end</code>、<code>toolcall_start</code>、<code>toolcall_delta</code>、<code>toolcall_end</code>、<code>done</code> 或 <code>error</code>。注意 <code>toolcall</code> 的拼写不含下划线。</p>
+<p>消息包含一个 <code>role</code>，其值为 <code>user</code>、<code>developer</code>、<code>assistant</code>、<code>toolResult</code>、<code>bashExecution</code>、<code>pythonExecution</code>、<code>custom</code>、<code>fileMention</code>、<code>branchSummary</code> 或 <code>compactionSummary</code>。助手消息包含一个由块组成的 <code>content</code> 列表，每个块都带有一个 <code>type</code>，例如 <code>text</code>、<code>thinking</code>、<code>toolCall</code> 或 <code>image</code>；消息还包含 <code>usage</code> 和 <code>stopReason</code>。如果要存储消息，请保留无法识别的字段和块类型。<a href="session-format.html#message-entries">会话格式</a>描述了相同的消息结构。</p>
+<h3 id="requests-from-omp-and-their-replies">omp 发出的请求及其回复</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>omp 写入</th>
+<th>你的回复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>extension_ui_request</code>，带有 <code>id</code>、<code>method</code> 和该方法所需的字段</td>
+<td><code>extension_ui_response</code>，带有相同的 <code>id</code>，以及 <code>value</code>、<code>confirmed</code>、<code>data</code>、<code>answers</code> 或 <code>cancelled: true</code> 中的一项</td>
+</tr>
+<tr>
+<td><code>host_tool_call</code>，带有 <code>id</code>、<code>toolCallId</code>、<code>toolName</code>、<code>arguments</code></td>
+<td>可选的 <code>host_tool_update</code> 帧，带有 <code>id</code> 和 <code>partialResult</code>；随后发送带有 <code>id</code> 和 <code>result</code> 的 <code>host_tool_result</code> 帧</td>
+</tr>
+<tr>
+<td><code>host_tool_cancel</code>，带有 <code>targetId</code></td>
+<td>无需回复。停止该调用。</td>
+</tr>
+<tr>
+<td><code>host_uri_request</code>，带有 <code>id</code>、<code>operation</code>（<code>read</code> 或 <code>write</code>）、<code>url</code>，写入时还带有 <code>content</code></td>
+<td><code>host_uri_result</code>，带有 <code>id</code>，读取时还带有 <code>content</code>；或 <code>isError: true</code>，带有 <code>error</code></td>
+</tr>
+<tr>
+<td><code>host_uri_cancel</code>，带有 <code>targetId</code></td>
+<td>无需回复。停止处理该请求。</td>
+</tr>
+</tbody></table>
+</div>
+<p>按 <code>method</code> 划分的对话框字段：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>method</code></th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>select</code></td>
+<td><code>title</code>, <code>options</code>（标签）, <code>optionDetails?</code>, <code>timeout?</code></td>
+</tr>
+<tr>
+<td><code>confirm</code></td>
+<td><code>title</code>, <code>message</code>, <code>timeout?</code></td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td><code>title</code>, <code>placeholder?</code>, <code>timeout?</code>, <code>secret?</code></td>
+</tr>
+<tr>
+<td><code>editor</code></td>
+<td><code>title</code>, <code>prefill?</code></td>
+</tr>
+<tr>
+<td><code>form</code></td>
+<td><code>html</code>, <code>timeout?</code></td>
+</tr>
+<tr>
+<td><code>ask</code></td>
+<td><code>questions</code>, <code>timeout?</code>。仅在 <code>set_ask_dialog</code> 启用后发送；用 <code>answers</code> 回复。</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td><code>message</code>, <code>notifyType?</code></td>
+</tr>
+<tr>
+<td><code>setStatus</code></td>
+<td><code>statusKey</code>, <code>statusText?</code></td>
+</tr>
+<tr>
+<td><code>setWidget</code></td>
+<td><code>widgetKey</code>, <code>widgetLines?</code>, <code>widgetPlacement?</code></td>
+</tr>
+<tr>
+<td><code>set_editor_text</code></td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>open_url</code></td>
+<td><code>url</code>, <code>launchUrl?</code>, <code>instructions?</code>。在 <code>login</code> 期间发送；如果存在 <code>launchUrl</code>，则将其打开。</td>
+</tr>
+<tr>
+<td><code>cancel</code></td>
+<td><code>targetId</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>如果请求带有 <code>timeout</code>，omp 会在经过该值指定的毫秒数后以默认值回复，并发送 <code>cancel</code>，以便你关闭对话框。之后收到的任何回复都会被忽略。</p>
+<p>A <code>form</code> 回复必须满足表单自身的约束，例如 <code>required</code> 和 <code>pattern</code>。无效回复会导致发起该工具调用失败。</p>
+<p><code>set_host_tools</code> 的工具定义包含 <code>name</code>、<code>description</code>、<code>parameters</code>（一个 JSON Schema 对象），以及可选的 <code>label</code> 和 <code>hidden</code>。<code>set_host_uri_schemes</code> 的方案定义包含 <code>scheme</code>（没有 <code>://</code>），以及可选的 <code>description</code>、<code>writable</code> 和 <code>immutable</code>。不能注册内置方案，例如 <code>local</code> 和 <code>skill</code>。</p>
+<h3 id="client-checklist">客户端检查清单</h3>
+<ol>
+<li>每个会话启动一个进程，并等待 <code>ready</code>。</li>
+<li>每行写入一个 JSON 对象，并在每次写入后刷新缓冲区。</li>
+<li>持续读取 stdout，包括命令处于等待状态时。</li>
+<li>为每条命令指定唯一的 <code>id</code>，并根据它进行匹配。</li>
+<li>将 <code>prompt_result</code> 视为“已应答”，将 <code>session_settled</code> 视为“已完成”。</li>
+<li>协商版本 2；如果可能出现较大的消息，则重新组装分块。</li>
+<li>回复每个需要回复的 <code>extension_ui_request</code>、每个 <code>host_tool_call</code> 和每个 <code>host_uri_request</code>。</li>
+<li>忽略你不认识的帧类型和字段。</li>
+<li>要停止时，关闭 stdin，读取 stdout 直至结束，并等待进程退出。</li>
+</ol>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="sdk.html">SDK</a>：同一个智能体，在 Bun 进程内运行，无需协议</li>
+<li><a href="headless.html">无头模式与 CI</a>：提供一个提示词和一个退出代码，供脚本使用</li>
+<li><a href="approvals.html">工具审批</a>：omp 在运行工具前询问时</li>
+<li><a href="session-format.html">会话格式</a>：RPC 会话写入的已保存会话文件</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="sdk.html" rel="prev" class="prev">← SDK</a>
+    <a href="acp.html" rel="next" class="next">编辑器 (ACP) →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

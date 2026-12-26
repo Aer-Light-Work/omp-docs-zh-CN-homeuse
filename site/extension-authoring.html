@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="编写一个 TypeScript 扩展，使其接入会话、添加工具和命令、绘制自己的 UI，并作为插件发布。">
+<title>扩展编写 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html" aria-current="page">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 扩展编写</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html" aria-current="page">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 09</span><strong>开发与集成</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>扩展编写</h1>
+    <p class="lede">编写一个 TypeScript 扩展，使其接入会话、添加工具和命令、绘制自己的 UI，并作为插件发布。</p>
+  </header>
+  <article class="article"><p>扩展是在 omp 内部运行的 TypeScript 或 JavaScript 模块。一个模块可以响应会话事件（钩子）、添加模型可调用的工具、添加斜杠命令，以及绘制自定义界面。</p>
+<p>当配置无法满足需求时，就编写扩展。如果要提供可复用的指令，请编写<a href="skills.html">技能</a>。如果要接入现有服务，请连接 <a href="mcp.html">MCP 服务器</a>。扩展用于改变行为，例如阻止某条命令、添加需要运行你的代码的工具，或改变会话在特定时刻的行为。</p>
+<h2 id="write-your-first-extension">编写你的第一个扩展</h2>
+<p>将以下内容保存为 <code>~/.omp/agent/extensions/hello.ts</code>：</p>
+<pre><code class="language-ts">import type { ExtensionAPI } from &quot;@oh-my-pi/pi-coding-agent&quot;;
+
+export default function (pi: ExtensionAPI) {
+	const z = pi.zod;
+
+	// Hook: block a dangerous shell command before it runs.
+	pi.on(&quot;tool_call&quot;, async event =&gt; {
+		const command = event.input.command;
+		if (event.toolName === &quot;bash&quot; &amp;&amp; typeof command === &quot;string&quot; &amp;&amp; command.includes(&quot;rm -rf&quot;)) {
+			return { block: true, reason: &quot;Blocked by extension policy&quot; };
+		}
+	});
+
+	// Tool: the model can call this.
+	pi.registerTool({
+		name: &quot;word_count&quot;,
+		label: &quot;Word Count&quot;,
+		description: &quot;Count the words in a string&quot;,
+		parameters: z.object({ text: z.string().describe(&quot;Text to count&quot;) }),
+		async execute(_toolCallId, params) {
+			const count = params.text.split(/\s+/).filter(Boolean).length;
+			return { content: [{ type: &quot;text&quot;, text: String(count) }], details: { count } };
+		},
+	});
+
+	// Command: you can type /hello.
+	pi.registerCommand(&quot;hello&quot;, {
+		description: &quot;Show a greeting&quot;,
+		handler: async (args, ctx) =&gt; {
+			ctx.ui.notify(`Hello, ${args.trim() || &quot;world&quot;}!`, &quot;info&quot;);
+		},
+	});
+}
+</code></pre>
+<p>重启 omp。输入 <code>/hello</code>，然后让 omp 统计一个句子中的单词数。</p>
+<p>模块的默认导出是一个工厂函数。omp 调用它一次，并传入扩展 API，这里将该参数命名为 <code>pi</code>。工厂函数可以是 <code>async</code>。在工厂函数中完成所有注册，实际工作则留到处理函数中执行。</p>
+<p><code>@oh-my-pi/pi-coding-agent</code> 解析到当前正在运行的 omp 实例。无需另外安装。</p>
+<h2 id="where-omp-loads-extensions-from">omp 从哪里加载扩展</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户目录</td>
+<td><code>~/.omp/agent/extensions/</code></td>
+</tr>
+<tr>
+<td>项目</td>
+<td>启动 omp 的目录中的 <code>.omp/extensions/</code></td>
+</tr>
+<tr>
+<td>配置项</td>
+<td><code>extensions</code> 列表（位于 <code>config.yml</code> 中）：文件或包目录</td>
+</tr>
+<tr>
+<td>命令行</td>
+<td><code>omp --extension ./my-ext.ts</code> 或 <code>-e ./my-ext.ts</code>，可重复指定</td>
+</tr>
+<tr>
+<td>已安装的插件</td>
+<td>插件在其 <code>package.json</code> 中声明的条目</td>
+</tr>
+</tbody></table>
+</div>
+<p>在扩展目录中，omp 会加载每个 <code>.ts</code> 或 <code>.js</code> 文件，以及每个包含 <code>index.ts</code>、<code>index.js</code> 或 <code>package.json</code> 清单的子目录。</p>
+<p>开发时，可以只加载一个文件，不加载其他扩展：</p>
+<pre><code class="language-sh">omp --no-extensions -e ./my-ext.ts
+</code></pre>
+<p><code>--no-extensions</code> 会跳过所有自动发现的扩展，但仍会加载你指定的路径。要禁用某个扩展而不删除它，请将其添加到 <code>disabledExtensions</code>，或在 <code>/extensions</code> 中关闭它：</p>
+<pre><code class="language-yaml">disabledExtensions:
+  - extension-module:hello
+</code></pre>
+<p>冒号后面是去掉扩展名的文件名；如果是 <code>index.ts</code>，则使用目录名。</p>
+<p>修改扩展代码后，重启 omp 使更改生效。</p>
+<h2 id="react-to-events">响应事件</h2>
+<p><code>pi.on(event, handler)</code> 用于注册钩子。处理函数接收事件和一个上下文对象 <code>ctx</code>。对于部分事件，处理函数可以通过返回值改变后续行为。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>触发时机</th>
+<th>处理函数可返回</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session_start</code></td>
+<td>会话打开时。</td>
+<td>无。</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>提交提示词后、展开命令和模板前。</td>
+<td>返回 <code>{ text }</code> 或 <code>{ images }</code> 可改写提示词，返回 <code>{ handled: true }</code> 可截留提示词。</td>
+</tr>
+<tr>
+<td><code>before_agent_start</code></td>
+<td>模型看到提示词前。</td>
+<td>返回 <code>{ systemPrompt }</code> 可替换系统提示词，返回 <code>{ message }</code> 可添加消息。</td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td>每次请求前。</td>
+<td>返回 <code>{ messages }</code> 可更改模型看到的内容，不影响已保存的历史记录。</td>
+</tr>
+<tr>
+<td><code>tool_call</code></td>
+<td>工具运行前。</td>
+<td><code>{ block: true, reason }</code>、修改后的 <code>{ input }</code>，或 <code>{ additionalContext }</code>。</td>
+</tr>
+<tr>
+<td><code>tool_result</code></td>
+<td>工具运行后。</td>
+<td>用于替换的 <code>content</code>、<code>details</code> 或 <code>isError</code>，或 <code>{ additionalContext }</code>。</td>
+</tr>
+<tr>
+<td><code>assistant_message</code></td>
+<td>助手消息定稿时。</td>
+<td>包含已编辑文本块的 <code>{ content }</code>。</td>
+</tr>
+<tr>
+<td><code>turn_start</code>、<code>turn_end</code></td>
+<td>每个模型轮次开始和结束时。</td>
+<td>无。</td>
+</tr>
+<tr>
+<td><code>agent_start</code>、<code>agent_end</code></td>
+<td>一次完整运行开始和结束时。</td>
+<td>无。</td>
+</tr>
+<tr>
+<td><code>session_stop</code></td>
+<td>主会话即将结束本次运行时。</td>
+<td>返回 <code>{ continue: true, additionalContext }</code> 或 <code>{ decision: &quot;block&quot;, reason }</code> 可让主会话继续运行。</td>
+</tr>
+<tr>
+<td><code>session_before_compact</code></td>
+<td>压缩前。</td>
+<td><code>{ cancel: true }</code> 或自定义的 <code>compaction</code> 结果。</td>
+</tr>
+<tr>
+<td><code>session_before_switch</code>、<code>session_before_branch</code>、<code>session_before_tree</code></td>
+<td>会话发生变更前。</td>
+<td><code>{ cancel: true }</code>。</td>
+</tr>
+<tr>
+<td><code>session_before_shutdown</code></td>
+<td>尝试退出时。</td>
+<td>返回 <code>{ cancel: true }</code> 可阻止退出。</td>
+</tr>
+<tr>
+<td><code>before_subagent_spawn</code></td>
+<td>子智能体启动前。</td>
+<td>返回 <code>{ model }</code> 可重新路由，返回 <code>{ block: true, reason }</code> 可拒绝启动。</td>
+</tr>
+<tr>
+<td><code>session_shutdown</code></td>
+<td>会话关闭时。</td>
+<td>无。请在此处执行清理。</td>
+</tr>
+</tbody></table>
+</div>
+<p>此外，还有重试、压缩、计划审查、模式变更、MCP 通知以及用户 <code>!</code> 命令相关的事件。<code>ExtensionEvent</code> 类型列出了所有事件。</p>
+<h3 id="rewrite-a-tool-result">改写工具结果</h3>
+<p><code>tool_result</code> 处理函数按加载顺序运行，每个处理函数都能看到前一个处理函数所做的更改：</p>
+<pre><code class="language-ts">pi.on(&quot;tool_result&quot;, async event =&gt; {
+	if (event.toolName !== &quot;bash&quot; || event.isError) return;
+	const content = event.content.map(part =&gt;
+		part.type === &quot;text&quot; ? { ...part, text: part.text.replaceAll(process.env.HOME ?? &quot;&quot;, &quot;~&quot;) } : part,
+	);
+	return { content };
+});
+</code></pre>
+<h3 id="add-standing-instructions">添加常驻指令</h3>
+<pre><code class="language-ts">pi.on(&quot;before_agent_start&quot;, async event =&gt; {
+	if (event.reason !== &quot;prompt&quot;) return;
+	return { systemPrompt: [...event.systemPrompt, &quot;Always run the linter before you finish.&quot;] };
+});
+</code></pre>
+<h3 id="rules-for-handlers">处理函数规则</h3>
+<ul>
+<li>如果 <code>tool_call</code> 处理函数抛出异常或超时，工具将被阻止运行。超时上限由 <code>extensionHandlers.toolCallTimeoutMs</code> 指定，默认为 30 秒。</li>
+<li>其他处理函数的时限为 30 秒。<code>session_shutdown</code> 处理函数的时限为 2 秒。</li>
+<li>用户在你打开的对话框中花费的时间不计入时限。</li>
+<li>对于同一个提示词，处理函数可能运行多次。不要假定副作用只会发生一次。</li>
+<li>扩展也会在子智能体中加载。检查 <code>ctx.agent.kind === &quot;sub&quot;</code> 可仅在子智能体中执行操作，检查 <code>&quot;main&quot;</code> 则可跳过子智能体。</li>
+</ul>
+<h2 id="add-a-tool">添加工具</h2>
+<p><code>pi.registerTool</code> 用于添加模型可调用的工具。</p>
+<pre><code class="language-ts">pi.registerTool({
+	name: &quot;repo_stats&quot;,
+	label: &quot;Repo Stats&quot;,
+	description: &quot;Count tracked files that match a glob&quot;,
+	approval: &quot;read&quot;,
+	parameters: pi.zod.object({
+		glob: pi.zod.string().optional().describe(&quot;Glob, default **/*.ts&quot;),
+	}),
+	async execute(_toolCallId, params, signal, onUpdate, ctx) {
+		onUpdate?.({ content: [{ type: &quot;text&quot;, text: &quot;Scanning...&quot; }], details: { count: 0 } });
+		const result = await pi.exec(&quot;git&quot;, [&quot;ls-files&quot;, params.glob ?? &quot;**/*.ts&quot;], { signal, cwd: ctx.cwd });
+		if (result.code !== 0) throw new Error(result.stderr || &quot;git ls-files failed&quot;);
+		const count = result.stdout.split(&quot;\n&quot;).filter(Boolean).length;
+		return { content: [{ type: &quot;text&quot;, text: `Found ${count} files` }], details: { count } };
+	},
+});
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>默认值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>必填</td>
+<td>模型调用工具时使用的名称。请使用 <code>snake_case</code>。名称必须唯一。</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>必填</td>
+<td>界面中显示的名称。</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>必填</td>
+<td>告诉模型何时使用该工具。</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>必填</td>
+<td>输入架构。使用 <code>pi.zod</code> 构建。</td>
+</tr>
+<tr>
+<td><code>execute</code></td>
+<td>必填</td>
+<td>运行工具。参数：<code>toolCallId</code>、<code>params</code>、<code>signal</code>、<code>onUpdate</code>、<code>ctx</code>。</td>
+</tr>
+<tr>
+<td><code>approval</code></td>
+<td><code>exec</code></td>
+<td><a href="approvals.html">审批</a>级别：<code>read</code>、<code>write</code> 或 <code>exec</code>。</td>
+</tr>
+<tr>
+<td><code>loadMode</code></td>
+<td><code>discoverable</code></td>
+<td><code>essential</code> 让工具保留在模型的顶层工具列表中。</td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td><code>false</code></td>
+<td>不列出该工具，除非在 <code>--tools</code> 或子智能体的 <code>tools</code> 中指定了它。</td>
+</tr>
+<tr>
+<td><code>defaultInactive</code></td>
+<td><code>false</code></td>
+<td>注册工具，但在调用 <code>pi.setActiveTools()</code> 前不启用。</td>
+</tr>
+<tr>
+<td><code>renderCall</code>、<code>renderResult</code></td>
+<td>无</td>
+<td>绘制工具调用和结果。参见<a href="#draw-custom-ui">绘制自定义界面</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>execute</code> 的规则：</p>
+<ul>
+<li>返回 <code>{ content, details }</code>。<code>content</code> 会传给模型。<code>details</code> 是供渲染器使用和重建状态的结构化数据。</li>
+<li>抛出异常来报告失败。omp 会将该异常转换为失败的工具结果。</li>
+<li>调用 <code>onUpdate</code> 以流式传送部分结果。</li>
+<li>将 <code>signal</code> 传给任何耗时较长的操作，以便 <code>Esc</code> 可以取消该操作。</li>
+<li>调用 <code>ctx.addAdditionalContext?.(&quot;...&quot;)</code> 可在返回结果的同时向模型提供一条指令。</li>
+</ul>
+<p>要封装内置工具，请注册一个同名工具，并通过 <code>ctx.invokeTool</code> 调用原工具。</p>
+<h2 id="add-a-command">添加命令</h2>
+<pre><code class="language-ts">pi.registerCommand(&quot;checkpoint&quot;, {
+	description: &quot;Start a fresh session after the current run&quot;,
+	handler: async (args, ctx) =&gt; {
+		await ctx.waitForIdle();
+		if (await ctx.ui.confirm(&quot;New session?&quot;, &quot;The current one stays in history.&quot;)) {
+			await ctx.newSession();
+		}
+	},
+});
+</code></pre>
+<p><code>args</code> 是在命令名之后输入的所有内容。命令处理函数可通过 <code>ctx</code> 使用额外的会话控制功能：<code>waitForIdle()</code>、<code>newSession()</code>、<code>switchSession()</code>、<code>branch()</code>、<code>navigateTree()</code> 和 <code>reload()</code>。</p>
+<p>与内置命令同名的命令会被跳过。</p>
+<p>你还可以注册键盘快捷键和命令行标志：</p>
+<pre><code class="language-ts">pi.registerShortcut(&quot;ctrl+alt+h&quot;, {
+	description: &quot;Say hello&quot;,
+	handler: ctx =&gt; ctx.ui.notify(&quot;Hello&quot;, &quot;info&quot;),
+});
+
+pi.registerFlag(&quot;strict&quot;, { description: &quot;Enable strict policy&quot;, type: &quot;boolean&quot;, default: false });
+// later, in a handler: pi.getFlag(&quot;strict&quot;)
+</code></pre>
+<p>omp 保留了某些组合键供自身使用，例如 <code>ctrl+c</code>、<code>escape</code> 和 <code>enter</code>。使用保留组合键的快捷键不会被绑定。可在处理函数中调用 <code>pi.getShortcutConflict(chord)</code> 进行检查。</p>
+<h2 id="talk-to-the-user">与用户交互</h2>
+<p><code>ctx.ui</code> 可在所有处理函数中使用：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>notify(message, type)</code></td>
+<td>显示通知。<code>type</code> 为 <code>info</code>、<code>warning</code> 或 <code>error</code>。</td>
+</tr>
+<tr>
+<td><code>confirm(title, message)</code></td>
+<td>询问是或否。解析为布尔值。</td>
+</tr>
+<tr>
+<td><code>select(title, options)</code></td>
+<td>让用户选择一个选项。解析为该选项的标签或 <code>undefined</code>。</td>
+</tr>
+<tr>
+<td><code>input(title, placeholder)</code></td>
+<td>请求输入一行文本。</td>
+</tr>
+<tr>
+<td><code>editor(...)</code></td>
+<td>请求输入较长的文本。</td>
+</tr>
+<tr>
+<td><code>setStatus(key, text)</code></td>
+<td>在状态行中显示简短的状态信息。传入 <code>undefined</code> 可清除该信息。</td>
+</tr>
+<tr>
+<td><code>setWidget(key, content, options)</code></td>
+<td>在提示词输入区的上方或下方显示若干行内容。</td>
+</tr>
+<tr>
+<td><code>setEditorText(text)</code></td>
+<td>将文本填入提示词输入区。</td>
+</tr>
+<tr>
+<td><code>custom(factory, options)</code></td>
+<td>显示自定义视图并让其保持键盘焦点，直到该视图调用 <code>done</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>并非所有模式都有屏幕。<code>ctx.mode</code> 的值可以是 <code>tui</code>、<code>rpc</code>、<code>json</code> 或 <code>print</code>。当 <code>ctx.hasUI</code> 为 <code>false</code> 时，对话框会返回默认值，其余操作不会执行任何动作。在 RPC 模式下，对话框会转发给客户端，且 <code>custom</code> 不可用。执行任何需要终端的操作前，请先检查终端是否可用：</p>
+<pre><code class="language-ts">if (ctx.mode !== &quot;tui&quot;) return;
+</code></pre>
+<h2 id="send-messages-and-keep-state">发送消息并保存状态</h2>
+<p>在处理程序中调用这些方法，不要在工厂函数中调用。扩展仍在加载时，调用这些方法会抛出异常。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>调用</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pi.sendUserMessage(text, { deliverAs })</code></td>
+<td>提交提示词，效果与用户手动输入相同。</td>
+</tr>
+<tr>
+<td><code>pi.sendMessage(message, options)</code></td>
+<td>添加自定义消息。omp 空闲时，<code>{ triggerTurn: true }</code> 会启动一个轮次。</td>
+</tr>
+<tr>
+<td><code>pi.appendEntry(customType, data)</code></td>
+<td>在会话中保存模型不可见的数据。</td>
+</tr>
+<tr>
+<td><code>pi.exec(command, args, options)</code></td>
+<td>运行程序。返回的 Promise 解析为包含 <code>stdout</code>、<code>stderr</code>、<code>code</code> 和 <code>killed</code> 的结果。</td>
+</tr>
+<tr>
+<td><code>pi.setActiveTools(names)</code></td>
+<td>更改启用的工具。</td>
+</tr>
+<tr>
+<td><code>pi.setModel(...)</code>、<code>pi.setThinkingLevel(...)</code></td>
+<td>更改模型或思考级别。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>deliverAs</code> 控制轮次运行期间的投递时机：<code>steer</code> 将消息投递到当前运行中，<code>followUp</code> 等待当前运行结束，<code>nextTurn</code> 等待下一个轮次。</p>
+<p>要在重启后保留状态，请使用 <code>appendEntry</code> 保存，并在会话启动或切换分支时重建状态：</p>
+<pre><code class="language-ts">const KEY = &quot;com.example.hello.state&quot;;
+
+pi.on(&quot;session_start&quot;, async (_event, ctx) =&gt; {
+	let latest: unknown;
+	for (const entry of ctx.sessionManager.getBranch()) {
+		if (entry.type === &quot;custom&quot; &amp;&amp; entry.customType === KEY) latest = entry.data;
+	}
+	// restore from `latest`
+});
+</code></pre>
+<p>为 <code>customType</code> 使用带有包名限定的名称。模块级变量会与子智能体会话共享，因此请将各会话独有的状态保存在工厂函数内部。</p>
+<p>对于后台任务，请使用 <code>ctx.setInterval</code> 和 <code>ctx.setTimeout</code>。它们会捕获错误，并在会话关闭时停止。普通的 <code>setInterval</code> 回调抛出错误会导致会话崩溃。</p>
+<h2 id="draw-custom-ui">绘制自定义界面</h2>
+<p>渲染器决定工具调用、工具结果和自定义消息的显示方式。渲染器返回以下三种值之一：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>返回值</th>
+<th>omp 绘制的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>节点</td>
+<td>来自 <code>@oh-my-pi/pi-tui</code>、以 JSX 编写的界面元素。它们可以在任何终端中绘制，也可以在 <a href="tern.html">Tern</a> 中原生绘制。</td>
+</tr>
+<tr>
+<td>行对象 <code>{ render(width): string[] }</code></td>
+<td>返回的字符串，每个字符串占一行。宽度超过 <code>width</code> 的行会被截断。</td>
+</tr>
+<tr>
+<td><code>undefined</code></td>
+<td>不绘制任何内容；如果 omp 有默认显示方式，则使用默认方式。</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果渲染器抛出异常，omp 会报告错误并回退到通用卡片。</p>
+<p>使用行对象不需要导入任何内容：</p>
+<pre><code class="language-ts">pi.registerTool({
+	// name, label, description, parameters, execute as above
+	renderResult: (result, { expanded }, theme) =&gt; ({
+		render: width =&gt; {
+			const lines = result.content.map(part =&gt; (part.type === &quot;text&quot; ? part.text : &quot;&quot;));
+			return expanded ? lines : [theme.fg(&quot;muted&quot;, `${lines.length} lines`)];
+		},
+	}),
+});
+</code></pre>
+<p>如果使用节点，请将渲染器放在以 JSX pragma 开头的 <code>.tsx</code> 文件中，并在扩展中导入它：</p>
+<pre><code class="language-tsx">/** @jsxImportSource @oh-my-pi/pi-tui */
+import type { ExtensionAPI } from &quot;@oh-my-pi/pi-coding-agent&quot;;
+
+export function registerSearch(pi: ExtensionAPI) {
+	pi.registerTool({
+		name: &quot;search_notes&quot;,
+		label: &quot;Search Notes&quot;,
+		description: &quot;Search project notes&quot;,
+		parameters: pi.zod.object({ query: pi.zod.string() }),
+		async execute(_id, params) {
+			return { content: [{ type: &quot;text&quot;, text: `No notes match ${params.query}` }], details: {} };
+		},
+		renderCall: args =&gt; &lt;text spans={[{ t: &quot;search &quot;, s: &quot;toolTitle strong&quot; }, { t: args.query }]} /&gt;,
+		renderResult: (result, { expanded }) =&gt; (
+			&lt;md text={expanded ? result.content.map(part =&gt; (&quot;text&quot; in part ? part.text : &quot;&quot;)).join(&quot;\n&quot;) : &quot;done&quot;} /&gt;
+		),
+	});
+}
+</code></pre>
+<p>小写标签表示节点类型，例如 <code>col</code>、<code>row</code>、<code>text</code>、<code>md</code>、<code>code</code>、<code>card</code> 和 <code>spinner</code>。<code>text</code> 节点接受 <code>spans</code>，也就是带有主题样式标记的文本片段。当节点读取的某个 <code>signal</code> 发生变化时，节点会重绘。</p>
+<p>每个渲染器都会收到当前主题：<code>theme.fg(color, text)</code>、<code>theme.bg(color, text)</code>、<code>theme.style(tokens, text)</code>、<code>theme.symbols</code>，以及 <code>bold</code>、<code>italic</code>、<code>underline</code>、<code>strikethrough</code> 和 <code>inverse</code>。请使用主题颜色而非固定颜色，让界面与用户的<a href="themes.html">主题</a>保持一致。</p>
+<p>还可以在以下位置绘制：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>绘制的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pi.registerMessageRenderer(customType, renderer)</code></td>
+<td>使用 <code>pi.sendMessage</code> 发送的消息。</td>
+</tr>
+<tr>
+<td><code>ctx.ui.setWidget(key, factory)</code></td>
+<td>提示词上方或下方的小组件。</td>
+</tr>
+<tr>
+<td><code>ctx.ui.custom(factory, options)</code></td>
+<td>获得焦点的视图。<code>{ overlay: true }</code> 覆盖在会话记录上方绘制，<code>{ fullscreen: true }</code> 占据整个屏幕。</td>
+</tr>
+<tr>
+<td><code>ctx.ui.composer</code></td>
+<td>提示词上的钩子：<code>addKeyHandler</code>、<code>addDecorator</code>、<code>setSubmitTransform</code>、<code>setShape</code>。</td>
+</tr>
+<tr>
+<td><code>pi.registerComposerShape(shape)</code></td>
+<td><code>/settings</code> 中 <strong>Composer Shape</strong> 下的新布局。</td>
+</tr>
+<tr>
+<td><code>pi.registerAssistantThinkingRenderer(renderer)</code></td>
+<td>每个思考块下方的额外界面元素。</td>
+</tr>
+<tr>
+<td><code>pi.registerAssistantTextRenderer(renderer)</code></td>
+<td>仅用于显示的助手文本改写。用户必须启用 <code>extensionRenderers.assistantText</code>。</td>
+</tr>
+<tr>
+<td><code>pi.registerTranscriptPresenter(presenter)</code></td>
+<td>将会话记录中的一个块显示为 <code>full</code>、<code>compact</code> 或 <code>hidden</code>。用户必须启用 <code>extensionRenderers.transcriptPresenters</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="migrate-an-older-extension">迁移旧版扩展</h3>
+<p>omp 已将基于组件的界面库替换为基于节点的 <code>@oh-my-pi/pi-tui</code>。导入 <code>@mariozechner/pi-tui</code>、<code>@earendil-works/pi-tui</code> 或旧 API 中已移除部分的扩展无法加载。错误消息会指出有问题的导入项。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>以前</th>
+<th>现在</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Text</code>、<code>Container</code>、<code>Box</code>、<code>Spacer</code>、<code>Markdown</code> 组件</td>
+<td><code>&lt;text&gt;</code>、<code>&lt;col&gt;</code>、<code>&lt;row&gt;</code>、<code>&lt;md&gt;</code> 等 JSX 节点，或行对象。</td>
+</tr>
+<tr>
+<td>带有 <code>render(width)</code> 和 <code>handleInput(data)</code> 的 <code>Component</code> 类</td>
+<td>保留为行对象。移除 <code>implements Component</code> 和对应的导入。</td>
+</tr>
+<tr>
+<td><code>tui.requestRender()</code></td>
+<td>行对象使用 <code>ui.requestRender()</code>。节点会根据响应式信号重绘。</td>
+</tr>
+<tr>
+<td><code>tui.terminal.columns</code> 和 <code>rows</code></td>
+<td><code>ui.size()</code></td>
+</tr>
+<tr>
+<td>在外部程序运行前后使用的 <code>tui.stop()</code> 和 <code>tui.start()</code></td>
+<td><code>await ui.suspend(() =&gt; run())</code></td>
+</tr>
+<tr>
+<td><code>ctx.ui.custom(..., { overlayOptions })</code></td>
+<td><code>{ overlay: true }</code> 和 <code>{ fullscreen: true }</code>。定位选项已移除。</td>
+</tr>
+<tr>
+<td><code>ctx.ui.setEditorComponent(factory)</code></td>
+<td><code>ctx.ui.composer</code> 钩子。</td>
+</tr>
+<tr>
+<td>工具上的 <code>describeCall</code>、<code>describeResult</code></td>
+<td>从 <code>renderCall</code> 和 <code>renderResult</code> 返回节点。</td>
+</tr>
+<tr>
+<td><code>matchesKey(data, &quot;ctrl+c&quot;)</code></td>
+<td>比较按键 ID：<code>key.id === &quot;ctrl+c&quot;</code>。</td>
+</tr>
+<tr>
+<td><code>truncateToWidth</code>、<code>wrapTextWithAnsi</code></td>
+<td>来自 <code>@oh-my-pi/pi-tui/text/width</code> 的 <code>truncate</code> 和 <code>wrap</code>。</td>
+</tr>
+<tr>
+<td>全局导入的 <code>theme</code></td>
+<td><code>theme</code> 参数，或 <code>ctx.ui.theme</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="standalone-hook-and-tool-files">独立的钩子文件和工具文件</h2>
+<p>两种旧版文件布局仍可加载。如果只有一个小文件，可以使用这两种布局；规模更大时，请使用扩展。</p>
+<p><strong>钩子文件。</strong> 如果仅对当前项目生效，请将模块放在项目中的 <code>.omp/hooks/pre/</code> 或 <code>.omp/hooks/post/</code>；如果要对所有项目生效，请将其放在 <code>~/.omp/agent/hooks/pre/</code> 或 <code>post/</code>。模块会作为扩展加载，并获得相同的 API。直接放在 <code>hooks/</code> 中的文件不会被发现。文件夹名称不会注册任何内容，因此模块仍需调用 <code>pi.on(...)</code>。</p>
+<p><strong>工具文件。</strong> 将模块放在 <code>.omp/tools/</code> 或 <code>~/.omp/agent/tools/</code> 中。模块导出一个工厂函数，该函数返回一个工具或一个工具数组：</p>
+<pre><code class="language-ts">import type { CustomToolFactory } from &quot;@oh-my-pi/pi-coding-agent&quot;;
+
+const factory: CustomToolFactory = pi =&gt; ({
+	name: &quot;today&quot;,
+	label: &quot;Today&quot;,
+	description: &quot;Return today&#39;s date&quot;,
+	parameters: pi.zod.object({}),
+	async execute(_toolCallId, _params, _onUpdate, _ctx, _signal) {
+		return { content: [{ type: &quot;text&quot;, text: new Date().toDateString() }], details: {} };
+	},
+});
+
+export default factory;
+</code></pre>
+<blockquote>
+<p><strong>警告：</strong> 参数顺序不同。工具文件的 <code>execute</code> 接收 <code>(toolCallId, params, onUpdate, ctx, signal)</code>。通过 <code>pi.registerTool</code> 注册的工具接收 <code>(toolCallId, params, signal, onUpdate, ctx)</code>。</p>
+</blockquote>
+<h2 id="package-an-extension-as-a-plugin">将扩展打包为插件</h2>
+<p>插件是带有 <code>package.json</code> 的文件夹，其中指定了扩展入口点：</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;my-omp-plugin&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;omp&quot;: {
+    &quot;extensions&quot;: [&quot;./src/main.ts&quot;]
+  }
+}
+</code></pre>
+<p>同一文件夹也可以随代码一起分发其他内容。omp 会识别 <code>skills/</code>、<code>commands/</code>、<code>agents/</code>、<code>rules/</code>、<code>prompts/</code>、<code>tools/</code>、<code>hooks/pre/</code> 和 <code>hooks/post/</code>，以及包含 MCP 服务器配置的 <code>.mcp.json</code>。</p>
+<p>按用户实际安装的方式测试软件包：</p>
+<pre><code class="language-sh">omp plugin link ./my-omp-plugin
+omp plugin list
+</code></pre>
+<p><code>link</code> 会将文件夹安装为符号链接，因此你的修改会在下次重启时生效。</p>
+<h2 id="publish-it">发布插件</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>用户运行的命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>npm</td>
+<td><code>omp plugin install my-omp-plugin</code></td>
+</tr>
+<tr>
+<td>Git 仓库</td>
+<td><code>omp plugin install github:you/my-omp-plugin</code></td>
+</tr>
+<tr>
+<td>插件市场</td>
+<td><code>/marketplace add you/my-marketplace</code>，然后运行 <code>/marketplace install my-omp-plugin@my-marketplace</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>插件市场是一个 Git 仓库，包含一个目录文件，通常也包含插件本身：</p>
+<pre><code class="language-text">my-marketplace/
+  .omp-plugin/
+    marketplace.json
+  plugins/
+    my-omp-plugin/
+      package.json
+      src/main.ts
+</code></pre>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;my-marketplace&quot;,
+  &quot;owner&quot;: { &quot;name&quot;: &quot;Your Name&quot; },
+  &quot;plugins&quot;: [
+    {
+      &quot;name&quot;: &quot;my-omp-plugin&quot;,
+      &quot;description&quot;: &quot;What this plugin adds&quot;,
+      &quot;version&quot;: &quot;1.0.0&quot;,
+      &quot;source&quot;: &quot;./plugins/my-omp-plugin&quot;
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>name</code>、<code>owner.name</code> 和 <code>plugins</code> 为必填项。每个插件都需要 <code>name</code> 和 <code>source</code>。</li>
+<li>名称由字母、数字、<code>-</code> 和 <code>.</code> 组成，必须以字母或数字开头和结尾，且最多包含 64 个字符。</li>
+<li><code>source</code> 字符串以 <code>./</code> 开头，且指向的位置不能超出仓库范围。</li>
+<li>要指向另一个仓库，请使用对象：<code>{ &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;org/repo&quot;, &quot;ref&quot;: &quot;v1.0.0&quot;, &quot;sha&quot;: &quot;...&quot; }</code>。<code>url</code> 和 <code>git-subdir</code> 来源的用法相同。请固定 <code>sha</code>，以确保安装可复现。</li>
+<li>设置 <code>version</code>。<code>/marketplace upgrade</code> 会比较该值，以确定插件是否已过时。</li>
+<li>若要通过同一个仓库向 Claude Code 用户提供插件，请将目录文件放在 <code>.claude-plugin/marketplace.json</code>。当 <code>.omp-plugin/marketplace.json</code> 不存在时，omp 会读取该文件。</li>
+</ul>
+<p>推送之前，请在本地测试目录文件：</p>
+<pre><code class="language-text">/marketplace add ./my-marketplace
+/marketplace discover my-marketplace
+/marketplace install --scope project my-omp-plugin@my-marketplace
+</code></pre>
+<p>然后推送仓库并分享其 <code>owner/repo</code> 名称。</p>
+<h2 id="limits">限制</h2>
+<ul>
+<li>扩展以你的权限在 omp 进程中运行，没有沙盒隔离。</li>
+<li><code>omp --no-tools</code> 完全不加载扩展，且不能与 <code>-e</code> 一起使用。</li>
+<li><code>ctx.ui.setHeader</code> 和 <code>ctx.ui.setFooter</code> 在终端界面中不起作用。</li>
+</ul>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>修复方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>扩展无法加载</td>
+<td>查看 <code>~/.omp/logs/</code> 中的日志。加载失败时会记录路径和错误。</td>
+</tr>
+<tr>
+<td>错误提示不再提供 <code>pi-tui</code> 的导入项</td>
+<td>移植 UI 代码。请参阅<a href="#migrate-an-older-extension">迁移旧版扩展</a>。</td>
+</tr>
+<tr>
+<td><strong>ExtensionRuntimeNotInitializedError</strong></td>
+<td>你在工厂函数中调用了 <code>pi.sendMessage()</code> 之类的操作。将其移到处理程序中。</td>
+</tr>
+<tr>
+<td>命令未显示</td>
+<td>其名称与内置命令匹配。请重命名。</td>
+</tr>
+<tr>
+<td>快捷键没有任何反应</td>
+<td>该组合键已被保留或占用。使用 <code>pi.getShortcutConflict(chord)</code> 检查。</td>
+</tr>
+<tr>
+<td>所有工具调用都被阻止</td>
+<td><code>tool_call</code> 处理程序抛出异常或超时。请检查日志。</td>
+</tr>
+<tr>
+<td>在终端中可用，但在 <code>omp -p</code> 或 RPC 中不可用</td>
+<td>使用对话框或自定义视图之前，请检查 <code>ctx.hasUI</code> 和 <code>ctx.mode</code>。</td>
+</tr>
+<tr>
+<td>放在 <code>hooks/</code> 中的钩子文件从未运行</td>
+<td>将文件移到 <code>hooks/pre/</code> 或 <code>hooks/post/</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="extend.html">扩展 omp 的方式</a>：确认扩展是否是合适的工具。</li>
+<li><a href="plugins.html">插件与市场</a>：了解用户如何安装你发布的内容。</li>
+<li><a href="sdk.html">SDK</a>：将 omp 嵌入自己的程序，而不是扩展它。</li>
+<li><a href="approvals.html">工具审批</a>：了解如何强制执行工具的 <code>approval</code> 层级。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="themes.html" rel="prev" class="prev">← 主题和状态栏</a>
+    <a href="subagent-authoring.html" rel="next" class="next">编写子智能体 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

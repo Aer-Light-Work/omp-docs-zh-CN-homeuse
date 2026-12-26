@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="构建 MCP 服务器，将其连接到 omp，并调整其工具、结果和错误，使 omp 能够有效地使用它们。">
+<title>编写 MCP 服务器 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html" aria-current="page">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 编写 MCP 服务器</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html" aria-current="page">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 09</span><strong>开发与集成</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>编写 MCP 服务器</h1>
+    <p class="lede">构建 MCP 服务器，将其连接到 omp，并调整其工具、结果和错误，使 omp 能够有效地使用它们。</p>
+  </header>
+  <article class="article"><p>MCP 服务器通过模型上下文协议提供工具。如果集成需要在 omp 进程之外运行、需要使用任意语言编写，或者需要作为托管服务供团队共享，就构建一个 MCP 服务器。如果工具只供 omp 使用，而且一个 TypeScript 文件就能实现，那么用<a href="extension-authoring.html">扩展</a>更轻量。</p>
+<p>本页介绍 omp 对服务器的要求。有关用户如何连接服务器，请参阅 <a href="mcp.html">MCP 服务器</a>。</p>
+<h2 id="build-a-minimal-server">构建最简服务器</h2>
+<p>官方 SDK 负责处理协议。在项目中安装它：</p>
+<pre><code class="language-sh">npm install @modelcontextprotocol/server zod
+</code></pre>
+<p>将以下内容保存为 <code>mcp/hello.mjs</code>：</p>
+<pre><code class="language-js">import { McpServer } from &quot;@modelcontextprotocol/server&quot;;
+import { serveStdio } from &quot;@modelcontextprotocol/server/stdio&quot;;
+import * as z from &quot;zod/v4&quot;;
+
+function createServer() {
+  const server = new McpServer({ name: &quot;hello&quot;, version: &quot;1.0.0&quot; });
+
+  server.registerTool(
+    &quot;greet&quot;,
+    {
+      description: &quot;Greet one person by name.&quot;,
+      inputSchema: z.object({ name: z.string().min(1).describe(&quot;The person&#39;s name&quot;) }),
+    },
+    async ({ name }) =&gt; ({ content: [{ type: &quot;text&quot;, text: `Hello, ${name}!` }] }),
+  );
+
+  return server;
+}
+
+void serveStdio(createServer);
+console.error(&quot;hello server running&quot;);
+</code></pre>
+<p>从同一项目中的会话连接服务器，然后进行测试：</p>
+<pre><code class="language-text">/mcp add hello --scope project -- node ./mcp/hello.mjs
+/mcp test hello
+</code></pre>
+<p><code>/mcp test</code> 会连接服务器并列出其工具，但不会调用任何工具。要运行处理程序，请提出具体请求：</p>
+<blockquote>
+<p>用 hello 服务器向 Ada 打招呼。</p>
+</blockquote>
+<p>修改服务器代码后，运行 <code>/mcp reconnect hello</code>。</p>
+<h2 id="how-omp-presents-your-tools">omp 如何呈现你的工具</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你定义的内容</th>
+<th>omp 的处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工具名称</td>
+<td>转换为 <code>mcp__&lt;server&gt;_&lt;tool&gt;</code>，并转为小写；不属于 <code>a-z</code>、<code>0-9</code> 和 <code>_</code> 的每个字符都会替换为 <code>_</code>。如果工具名称以 <code>&lt;server&gt;_</code> 开头，则只移除一次该前缀。超过 64 个字符的名称会被截断，并加上哈希后缀。</td>
+</tr>
+<tr>
+<td>工具描述</td>
+<td>展示给模型。模型在查阅工具详情之前通常只能看到第一行，因此应在第一行说明工具的用途。</td>
+</tr>
+<tr>
+<td>输入架构</td>
+<td>用于在调用到达服务器之前验证参数。</td>
+</tr>
+<tr>
+<td>服务器指令</td>
+<td>添加到系统提示词中，每台服务器最多 4,000 个字符。用户可以针对单台服务器关闭这些指令。</td>
+</tr>
+<tr>
+<td>注解，例如 <code>readOnlyHint</code></td>
+<td>随工具一起记录。注解不会改变审批规则：每个 MCP 工具都被视为写入操作。参阅<a href="approvals.html">工具审批</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果两个工具的名称规范化后得到相同的字符串，就会发生冲突，omp 只保留其中一个。请使用简短、互不相同的小写名称，例如 <code>search_issues</code> 和 <code>create_invoice</code>。</p>
+<h2 id="write-schemas-that-survive-the-trip">编写能适应传输过程的输入架构</h2>
+<p>omp 会在发送参数前对其进行清理：</p>
+<ul>
+<li>值为空字符串或空对象的可选字段会被省略。必填字段、<code>0</code>、<code>false</code>、<code>null</code> 和数组会原样发送。</li>
+<li>可选字段中的 <code>null</code> 会被移除，除非输入架构允许该字段使用 <code>null</code>。</li>
+<li>omp 自身的文件地址（例如 <code>local://</code> 路径）会替换为实际的文件系统路径。</li>
+</ul>
+<p>因此，请验证实际收到的参数，不要指望模型留空的字段会带有占位值。</p>
+<p>良好的输入架构也能帮助模型正确调用工具：</p>
+<ul>
+<li>描述每个属性，并在适用时使用枚举和范围限制。</li>
+<li>只有在缺少某字段就无法执行调用时，才将其标记为 <code>required</code>。</li>
+<li>在处理程序中检查权限。输入架构不能代替授权。</li>
+<li>一旦有人依赖这些名称，就保持名称不变。</li>
+</ul>
+<h2 id="return-results-and-errors">返回结果和错误</h2>
+<p>每次调用都要返回 <code>content</code>。文本的兼容性最好：</p>
+<pre><code class="language-js">return { content: [{ type: &quot;text&quot;, text: &quot;Created invoice INV-1042.&quot; }] };
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你返回的内容</th>
+<th>omp 的处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文本内容</td>
+<td>传给模型，并在会话记录中渲染为 Markdown。</td>
+</tr>
+<tr>
+<td>图像内容</td>
+<td>将图像传给模型。</td>
+</tr>
+<tr>
+<td>嵌入式资源内容</td>
+<td>与文本合并。</td>
+</tr>
+<tr>
+<td><code>structuredContent</code></td>
+<td>保留该内容，并将其以 JSON 块的形式加入结果，除非你的文本已经包含相同的 JSON。</td>
+</tr>
+<tr>
+<td><code>isError: true</code></td>
+<td>将调用标记为失败，并向模型展示你的文本。</td>
+</tr>
+</tbody></table>
+</div>
+<p>对于模型能够采取措施应对的失败，请使用 <code>isError: true</code>：</p>
+<pre><code class="language-js">return { content: [{ type: &quot;text&quot;, text: &quot;Customer C-17 does not exist.&quot; }], isError: true };
+</code></pre>
+<p>仅在确实出现故障时才使用协议错误，例如依赖项不可用或存在程序缺陷。两种错误都不要包含机密信息或堆栈跟踪。</p>
+<h2 id="handle-long-calls">处理耗时较长的调用</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>omp 的处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工具调用耗时较长</td>
+<td>默认最多等待 10 分钟。用户可以使用 <code>timeout</code> 为每台服务器单独调整这一时限。</td>
+</tr>
+<tr>
+<td>你发送进度通知</td>
+<td>在工具调用中实时显示进度。每条通知都会重置超时计时，但总时长最多为一小时。</td>
+</tr>
+<tr>
+<td>用户按下 <code>Esc</code></td>
+<td>发送 <code>notifications/cancelled</code>。请停止当前工作。</td>
+</tr>
+<tr>
+<td>其他请求，例如列出工具</td>
+<td>在 30 秒后超时。</td>
+</tr>
+</tbody></table>
+</div>
+<p>凡是需要几秒钟以上的操作，都应发送进度通知。</p>
+<h2 id="support-stateless-requests">支持无状态请求</h2>
+<p>omp 支持 MCP 修订版 <code>2026-07-28</code>，也可回退到 <code>2025-11-25</code> 及更早版本的 <code>initialize</code> 握手方式。它会检测并记住你的服务器使用哪种方式。</p>
+<p>这一区别会影响用户：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你的服务器</th>
+<th>omp 的运行方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无状态，<code>2026-07-28</code></td>
+<td>由一个进程或一个远程端点为所有配置匹配的 omp 会话提供服务。首次使用时启动，空闲时停止。</td>
+</tr>
+<tr>
+<td>需要 <code>initialize</code> 握手</td>
+<td>每个 omp 会话使用一个独立进程，在整个会话期间持续运行。</td>
+</tr>
+</tbody></table>
+</div>
+<p>新版 SDK 支持无状态修订版。应尽量避免在内存中保存每个连接的状态。共享服务器可以在空闲时停止，并在下次调用时重新启动。</p>
+<p>omp 会缓存你的工具、提示词和资源列表，因此无需启动服务器即可显示这些列表。如果列表发生变化，请声明 <code>listChanged</code> 并发送对应的 <code>notifications/tools/list_changed</code>、<code>notifications/prompts/list_changed</code> 或 <code>notifications/resources/list_changed</code>。这样，omp 无需重启即可刷新列表。</p>
+<h2 id="ask-the-user-for-input">请求用户输入</h2>
+<p>使用 <code>2026-07-28</code> 修订版的服务器可以在工具调用、提示词请求或资源读取过程中向用户提问。omp 会将你请求的输入架构显示为表单。用户可以提交、拒绝或取消。</p>
+<ul>
+<li>omp 仅支持表单请求，不支持 URL 请求。</li>
+<li>omp 仅在有人可以回答时才会声明此能力。在打印模式和其他无头运行中，它不会声明此能力。发出请求前，请检查请求中的能力声明，并准备后备方案。</li>
+<li>使用简单的字段：字符串、数值、布尔值和选项。为每个必填字段提供定义。</li>
+</ul>
+<p>omp 还会用会话的项目目录响应 <code>roots/list</code>。</p>
+<h2 id="offer-prompts-and-resources">提供提示词和资源</h2>
+<ul>
+<li><strong>提示词</strong>会成为名为 <code>/&lt;server&gt;:&lt;prompt&gt;</code> 的斜杠命令。已声明的参数根据用户在命令后输入的内容填充。</li>
+<li><strong>资源</strong>列在 <code>/mcp resources</code> 中。用户开启 <code>mcp.notifications</code> 后，omp 会订阅资源更新并将其加入对话。</li>
+</ul>
+<h2 id="run-over-http">通过 HTTP 运行</h2>
+<p>本地 stdio 服务器适合在单台机器上使用。对于托管或共享服务，请使用 Streamable HTTP 提供服务，并让用户通过 <code>&quot;type&quot;: &quot;http&quot;</code> 和你的 URL 添加服务器。</p>
+<ul>
+<li>对每个请求进行身份验证。如果使用 OAuth，请用标准的 <code>WWW-Authenticate</code> 质询响应 <code>401</code>，以便 omp 找到你的授权服务器。用户使用 <code>/mcp reauth &lt;name&gt;</code> 登录。</li>
+<li>如果工具所需的权限超出当前会话的权限，请返回带有 <code>_meta[&quot;mcp/www_authenticate&quot;]</code> 的错误结果。omp 会重新授权，并重试一次调用。</li>
+<li>omp 会自行设置 <code>MCP-Protocol-Version</code> 请求头。在 <code>2026-07-28</code> 修订版中，它还会发送 <code>Mcp-Method</code> 和 <code>Mcp-Name</code>。</li>
+<li>新服务器不应使用较旧的 HTTP+SSE 传输方式。omp 仅为现有服务器提供这项支持。</li>
+</ul>
+<h2 id="local-server-details">本地服务器细节</h2>
+<ul>
+<li>除非用户设置了 <code>cwd</code>，否则 omp 会在项目目录中启动 stdio 服务器。参数中的相对路径以该目录为基准解析。</li>
+<li>每行向 stdout 写入一条 JSON-RPC 消息。将日志发送到 stderr。</li>
+<li>当进程退出或启动失败时，omp 会在错误消息中显示 stderr 输出的最后一部分。退出前，请向 stderr 输出清晰的说明。</li>
+<li>关闭时，omp 会先关闭 stdin，再发送 <code>SIGTERM</code>，然后发送 <code>SIGKILL</code>。stdin 关闭时应退出。</li>
+<li>同时接受数字和字符串类型的请求 ID。omp 默认发送数字。</li>
+</ul>
+<h2 id="ship-it">发布</h2>
+<p>提供一条供用户运行的命令：</p>
+<pre><code class="language-text">/mcp add hello -- npx -y @you/hello-mcp
+</code></pre>
+<p>或者将定义以 <code>.omp/mcp.json</code> 提交到仓库，这样项目中的每个人都能使用该服务器：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;hello&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@you/hello-mcp&quot;]
+    }
+  }
+}
+</code></pre>
+<p>要将服务器与技能和命令一起打包，请在<a href="extension-authoring.html#package-an-extension-as-a-plugin">插件</a>中放入一个 <code>.mcp.json</code>。</p>
+<h2 id="debug-a-server">调试服务器</h2>
+<ol>
+<li>不通过 omp 运行服务器。MCP Inspector 可以列出并调用你的工具：<code>npx @modelcontextprotocol/inspector node ./mcp/hello.mjs</code>。</li>
+<li>运行 <code>/mcp test hello</code>，检查 omp 能否连接并列出工具。</li>
+<li>让 omp 执行任务，然后在会话记录中查看工具返回的结果。</li>
+<li>每次修改代码后运行 <code>/mcp reconnect hello</code>，修改配置后运行 <code>/mcp reload</code>。</li>
+</ol>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ENOENT</code>，或找不到命令</td>
+<td>检查 <code>command</code>、<code>args</code> 中的路径以及 <code>cwd</code>。</td>
+</tr>
+<tr>
+<td>测试卡住或超时</td>
+<td>服务器必须响应第一个请求。查看它向 stderr 输出了什么。</td>
+</tr>
+<tr>
+<td>服务器立即断开连接</td>
+<td>它在启动时崩溃了。错误消息包含它最后的 stderr 输出。</td>
+</tr>
+<tr>
+<td>测试通过，但实际调用失败</td>
+<td><code>/mcp test</code> 不会调用工具。请在 Inspector 中复现该调用。</td>
+</tr>
+<tr>
+<td>找不到某个工具</td>
+<td>两个名称经过规范化后变成了同一个字符串，或者另一个同名服务器定义优先生效。运行 <code>/mcp list</code>。</td>
+</tr>
+<tr>
+<td>新工具没有显示</td>
+<td>运行 <code>/mcp reconnect &lt;name&gt;</code>，或发送 <code>notifications/tools/list_changed</code>。</td>
+</tr>
+<tr>
+<td>服务器返回 401 或 403</td>
+<td>检查令牌，或运行 <code>/mcp reauth &lt;name&gt;</code>。</td>
+</tr>
+<tr>
+<td>你的问题始终没有传达给用户</td>
+<td>会话没有表单界面，或者服务器使用的是较旧的版本。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="mcp.html">MCP 服务器</a>：用户如何添加服务器、进行身份验证和管理服务器。</li>
+<li><a href="extension-authoring.html">编写扩展</a>：改为编写进程内工具，或将服务器打包到插件中。</li>
+<li><a href="approvals.html">工具审批</a>：用户如何控制工具何时运行。</li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP 规范</a>：服务器实现的协议。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="subagent-authoring.html" rel="prev" class="prev">← 编写子智能体</a>
+    <a href="headless.html" rel="next" class="next">无头与 CI →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

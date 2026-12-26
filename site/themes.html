@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="选择一种配色主题、编写自己的调色板、替换单个符号，并选择状态栏显示的内容。">
+<title>主题和状态栏 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html" aria-current="page">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 主题和状态栏</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html" aria-current="page">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 08</span><strong>自定义</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>主题和状态栏</h1>
+    <p class="lede">选择一种配色主题、编写自己的调色板、替换单个符号，并选择状态栏显示的内容。</p>
+  </header>
+  <article class="article"><p>主题决定 omp 绘制的所有内容的颜色：文本、边框、Markdown、语法高亮、差异和状态栏。它还可以更改 omp 用于图标和按键提示的符号。状态栏是提示词旁边的一排区段，显示模型、路径、Git 状态、上下文用量和费用。</p>
+<h2 id="choose-a-theme">选择主题</h2>
+<p>运行 <code>/settings</code>，打开 <strong>Appearance</strong>，然后选择 <strong>Dark Theme</strong> 或 <strong>Light Theme</strong>。在列表中移动时会预览各个主题。按 <code>Enter</code> 保留当前预览的主题，或按 <code>Esc</code> 返回之前的主题。</p>
+<p>omp 保留两个主题槽位，并使用与终端背景匹配的那个。终端在深色和浅色之间切换时，omp 也会随之切换。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>theme.dark</code></td>
+<td><code>titanium</code></td>
+<td>用于深色终端背景的主题。</td>
+</tr>
+<tr>
+<td><code>theme.light</code></td>
+<td><code>light</code></td>
+<td>用于浅色终端背景的主题。</td>
+</tr>
+<tr>
+<td><code>symbolPreset</code></td>
+<td><code>unicode</code></td>
+<td>符号集：<code>unicode</code>、<code>nerd</code>（需要 Nerd Font）或 <code>ascii</code>。</td>
+</tr>
+<tr>
+<td><code>colorBlindMode</code></td>
+<td><code>false</code></td>
+<td>用蓝色而非绿色显示差异中的新增内容。</td>
+</tr>
+<tr>
+<td><code>tui.colorfulMarkdown</code></td>
+<td><code>true</code></td>
+<td>使用终端调色板中的颜色为标题、粗体、斜体和行内代码着色。</td>
+</tr>
+</tbody></table>
+</div>
+<p>也可以在 <code>~/.omp/agent/config.yml</code> 中设置这些选项：</p>
+<pre><code class="language-yaml">theme:
+  dark: dark-catppuccin
+  light: light-solarized
+</code></pre>
+<p>omp 随附约一百个主题，包括 <code>dark-dracula</code>、<code>dark-nord</code>、<code>dark-gruvbox</code>、<code>dark-tokyo-night</code>、<code>light-github</code> 和 <code>dark-terminal</code>，其中最后一个使用终端自身的配色。<code>/settings</code> 中的列表是完整目录。</p>
+<p>如果 omp 无法判断终端背景是深色还是浅色，就会使用深色主题槽位。</p>
+<h2 id="write-your-own-theme">编写自己的主题</h2>
+<p>自定义主题是 <code>~/.omp/agent/themes/</code> 中的一个 JSON 文件。去掉 <code>.json</code> 后的文件名就是主题名称。如果使用命名配置档案，文件夹为 <code>~/.omp/profiles/&lt;name&gt;/agent/themes/</code>。</p>
+<p>将以下内容保存为 <code>~/.omp/agent/themes/ink.json</code>：</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;ink&quot;,
+  &quot;vars&quot;: {
+    &quot;fg&quot;: &quot;#e6edf3&quot;,
+    &quot;muted&quot;: &quot;#8b949e&quot;,
+    &quot;dim&quot;: &quot;#6e7681&quot;,
+    &quot;accent&quot;: &quot;#79c0ff&quot;,
+    &quot;green&quot;: &quot;#56d364&quot;,
+    &quot;red&quot;: &quot;#ff7b72&quot;,
+    &quot;yellow&quot;: &quot;#e3b341&quot;,
+    &quot;purple&quot;: &quot;#d2a8ff&quot;,
+    &quot;panel&quot;: &quot;#161b22&quot;,
+    &quot;selected&quot;: &quot;#26364a&quot;,
+    &quot;border&quot;: &quot;#30363d&quot;
+  },
+  &quot;colors&quot;: {
+    &quot;accent&quot;: &quot;accent&quot;,
+    &quot;border&quot;: &quot;border&quot;,
+    &quot;borderAccent&quot;: &quot;accent&quot;,
+    &quot;borderMuted&quot;: &quot;border&quot;,
+    &quot;success&quot;: &quot;green&quot;,
+    &quot;error&quot;: &quot;red&quot;,
+    &quot;warning&quot;: &quot;yellow&quot;,
+    &quot;muted&quot;: &quot;muted&quot;,
+    &quot;dim&quot;: &quot;dim&quot;,
+    &quot;text&quot;: &quot;fg&quot;,
+    &quot;thinkingText&quot;: &quot;muted&quot;,
+
+    &quot;selectedBg&quot;: &quot;selected&quot;,
+    &quot;userMessageBg&quot;: &quot;panel&quot;,
+    &quot;customMessageBg&quot;: &quot;panel&quot;,
+    &quot;toolPendingBg&quot;: &quot;panel&quot;,
+    &quot;toolSuccessBg&quot;: &quot;#14251a&quot;,
+    &quot;toolErrorBg&quot;: &quot;#2d1719&quot;,
+    &quot;statusLineBg&quot;: &quot;panel&quot;,
+
+    &quot;userMessageText&quot;: &quot;fg&quot;,
+    &quot;customMessageText&quot;: &quot;fg&quot;,
+    &quot;customMessageLabel&quot;: &quot;accent&quot;,
+    &quot;toolTitle&quot;: &quot;fg&quot;,
+    &quot;toolOutput&quot;: &quot;muted&quot;,
+
+    &quot;mdHeading&quot;: &quot;accent&quot;,
+    &quot;mdLink&quot;: &quot;accent&quot;,
+    &quot;mdLinkUrl&quot;: &quot;muted&quot;,
+    &quot;mdCode&quot;: &quot;yellow&quot;,
+    &quot;mdCodeBlock&quot;: &quot;fg&quot;,
+    &quot;mdCodeBlockBorder&quot;: &quot;border&quot;,
+    &quot;mdQuote&quot;: &quot;muted&quot;,
+    &quot;mdQuoteBorder&quot;: &quot;border&quot;,
+    &quot;mdHr&quot;: &quot;border&quot;,
+    &quot;mdListBullet&quot;: &quot;accent&quot;,
+
+    &quot;toolDiffAdded&quot;: &quot;green&quot;,
+    &quot;toolDiffRemoved&quot;: &quot;red&quot;,
+    &quot;toolDiffContext&quot;: &quot;muted&quot;,
+
+    &quot;syntaxComment&quot;: &quot;muted&quot;,
+    &quot;syntaxKeyword&quot;: &quot;purple&quot;,
+    &quot;syntaxFunction&quot;: &quot;accent&quot;,
+    &quot;syntaxVariable&quot;: &quot;fg&quot;,
+    &quot;syntaxString&quot;: &quot;green&quot;,
+    &quot;syntaxNumber&quot;: &quot;yellow&quot;,
+    &quot;syntaxType&quot;: &quot;accent&quot;,
+    &quot;syntaxOperator&quot;: &quot;red&quot;,
+    &quot;syntaxPunctuation&quot;: &quot;muted&quot;,
+
+    &quot;thinkingOff&quot;: &quot;dim&quot;,
+    &quot;thinkingMinimal&quot;: &quot;muted&quot;,
+    &quot;thinkingLow&quot;: &quot;accent&quot;,
+    &quot;thinkingMedium&quot;: &quot;green&quot;,
+    &quot;thinkingHigh&quot;: &quot;yellow&quot;,
+    &quot;thinkingXhigh&quot;: &quot;purple&quot;,
+    &quot;bashMode&quot;: &quot;green&quot;,
+    &quot;pythonMode&quot;: &quot;yellow&quot;,
+
+    &quot;statusLineSep&quot;: &quot;dim&quot;,
+    &quot;statusLineModel&quot;: &quot;purple&quot;,
+    &quot;statusLinePath&quot;: &quot;accent&quot;,
+    &quot;statusLineGitClean&quot;: &quot;green&quot;,
+    &quot;statusLineGitDirty&quot;: &quot;yellow&quot;,
+    &quot;statusLineContext&quot;: &quot;accent&quot;,
+    &quot;statusLineSpend&quot;: &quot;muted&quot;,
+    &quot;statusLineStaged&quot;: &quot;green&quot;,
+    &quot;statusLineDirty&quot;: &quot;yellow&quot;,
+    &quot;statusLineUntracked&quot;: &quot;red&quot;,
+    &quot;statusLineOutput&quot;: &quot;fg&quot;,
+    &quot;statusLineCost&quot;: &quot;yellow&quot;,
+    &quot;statusLineSubagents&quot;: &quot;purple&quot;
+  }
+}
+</code></pre>
+<p>然后打开 <code>/settings</code>，在 <strong>Dark Theme</strong> 下选择 <code>ink</code>。</p>
+<p>自定义主题处于启用状态时，omp 会监视其文件。保存有效的更改后，屏幕会重绘。如果保存的文件无效，omp 会保留上一次成功加载的版本。</p>
+<h3 id="color-values">颜色值</h3>
+<p>上面 <code>colors</code> 中的每个键都是必需的。每个值都可以是以下之一：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;#RRGGBB&quot;</code></td>
+<td>RGB 颜色。</td>
+</tr>
+<tr>
+<td><code>0</code> 到 <code>255</code> 之间的数字</td>
+<td>终端 256 色调色板中的颜色。</td>
+</tr>
+<tr>
+<td><code>vars</code> 中的名称</td>
+<td>该变量的值。变量可以引用其他变量。</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td>终端的默认前景色或背景色。</td>
+</tr>
+</tbody></table>
+</div>
+<p>以下键是可选的：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>键</th>
+<th>省略时的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assistantMessageText</code></td>
+<td>助手的正文使用终端的默认文本颜色。</td>
+</tr>
+<tr>
+<td><code>mdExtensionLink</code></td>
+<td>omp 会根据 <code>mdLink</code> 生成一个较柔和的颜色。</td>
+</tr>
+<tr>
+<td><code>thinkingMax</code></td>
+<td>使用 <code>thinkingXhigh</code>。</td>
+</tr>
+<tr>
+<td><code>btwMode</code></td>
+<td>使用 <code>accent</code>。</td>
+</tr>
+<tr>
+<td><code>subagent1</code> 到 <code>subagent6</code></td>
+<td>omp 会为子智能体名称选用与主题有对比度的颜色。</td>
+</tr>
+</tbody></table>
+</div>
+<p>自定义主题不能与随附主题同名。如果同名，以随附主题为准。</p>
+<h2 id="override-symbols">覆盖符号</h2>
+<p>主题可以选择一套符号预设，也可以替换单个符号。在 <code>colors</code> 旁添加一个 <code>symbols</code> 块：</p>
+<pre><code class="language-json">{
+  &quot;symbols&quot;: {
+    &quot;preset&quot;: &quot;unicode&quot;,
+    &quot;overrides&quot;: {
+      &quot;key.esc&quot;: &quot;esc&quot;,
+      &quot;key.enter&quot;: &quot;↵&quot;,
+      &quot;mention.file&quot;: &quot;▪&quot;,
+      &quot;status.success&quot;: &quot;ok&quot;
+    },
+    &quot;spinnerFrames&quot;: [&quot;.&quot;, &quot;o&quot;, &quot;O&quot;, &quot;o&quot;]
+  }
+}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>键组</th>
+<th>更改的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>key.*</code></td>
+<td>按键提示中的字形：<code>key.esc</code>、<code>key.enter</code>、<code>key.tab</code>、<code>key.space</code>、<code>key.backspace</code>、<code>key.delete</code>、<code>key.up</code>、<code>key.down</code>、<code>key.left</code>、<code>key.right</code>、<code>key.ctrl</code>、<code>key.alt</code>、<code>key.shift</code>、<code>key.super</code>，以及按键之间的 <code>key.joiner</code>。</td>
+</tr>
+<tr>
+<td><code>mention.*</code></td>
+<td><code>@</code> 提及菜单和提及标签中的图标：<code>mention.file</code>、<code>mention.folder</code>、<code>mention.model</code>、<code>mention.agent</code>、<code>mention.session</code>、<code>mention.git</code>、<code>mention.diff</code>、<code>mention.branch</code>、<code>mention.commit</code>、<code>mention.tag</code>、<code>mention.issue</code>、<code>mention.pr</code>、<code>mention.integration</code>、<code>mention.ssh</code>、<code>mention.peer</code>。</td>
+</tr>
+<tr>
+<td><code>status.*</code>、<code>nav.*</code>、<code>tree.*</code>、<code>icon.*</code>、<code>tool.*</code></td>
+<td>状态标记、光标、树形连线和图标。</td>
+</tr>
+<tr>
+<td><code>boxRound.*</code>、<code>boxSharp.*</code></td>
+<td>边框的角、边和交接点。</td>
+</tr>
+</tbody></table>
+</div>
+<p>omp 会忽略无法识别的键。如果设置了 <code>symbolPreset</code>，它会覆盖主题的 <code>preset</code>。</p>
+<h2 id="configure-the-status-line">配置状态栏</h2>
+<p>运行 <code>/settings</code>，打开 <strong>Appearance</strong>，然后选择一个 <strong>Status Line Preset</strong>：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>预设</th>
+<th>显示内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>default</code></td>
+<td>模型、路径、Git 状态、上下文和费用。</td>
+</tr>
+<tr>
+<td><code>minimal</code></td>
+<td>路径和 Git 状态。</td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td>模型、Git 状态、费用和上下文。</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>所有常用区段，包括令牌计数、用量限制和时间。</td>
+</tr>
+<tr>
+<td><code>nerd</code></td>
+<td>最详尽的信息，带有 Nerd Font 图标。</td>
+</tr>
+<tr>
+<td><code>ascii</code></td>
+<td>不使用特殊字符。</td>
+</tr>
+<tr>
+<td><code>custom</code></td>
+<td>你列出的区段。</td>
+</tr>
+</tbody></table>
+</div>
+<p>要自定义状态栏，请将预设设为 <code>custom</code>，并列出两侧各自的区段：</p>
+<pre><code class="language-yaml">statusLine:
+  preset: custom
+  leftSegments: [model, path, git, pr]
+  rightSegments: [session_name, usage, cost, context_pct]
+  segmentOptions:
+    model:
+      showProvider: true
+    path:
+      abbreviate: false
+</code></pre>
+<p>可用区段：<code>pi</code>、<code>status</code>、<code>model</code>、<code>mode</code>、<code>path</code>、<code>git</code>、<code>pr</code>、<code>subagents</code>、<code>token_in</code>、<code>token_out</code>、<code>token_total</code>、<code>token_rate</code>、<code>cost</code>、<code>context_pct</code>、<code>context_total</code>、<code>time_spent</code>、<code>time</code>、<code>session</code>、<code>session_name</code>、<code>hostname</code>、<code>cache_read</code>、<code>cache_write</code>、<code>cache_hit</code>、<code>cache</code>、<code>usage</code>、<code>collab</code>、<code>stream</code>、<code>vim</code>、<code>tree</code>。</p>
+<p>部分区段可在 <code>statusLine.segmentOptions</code> 下配置选项：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>model.showProvider</code></td>
+<td><code>false</code></td>
+<td>在模型名称前加上其服务提供商，例如 <code>anthropic/Opus 4.8</code>。</td>
+</tr>
+<tr>
+<td><code>model.display</code></td>
+<td><code>name</code></td>
+<td><code>name</code> 显示显示名称，<code>id</code> 显示确切的模型 ID，<code>full</code> 同时显示两者。</td>
+</tr>
+<tr>
+<td><code>model.maxLength</code></td>
+<td>无</td>
+<td>将较长的模型标签截断到指定列数。</td>
+</tr>
+<tr>
+<td><code>path.abbreviate</code></td>
+<td><code>true</code></td>
+<td>将你的主目录简写为 <code>~</code>。</td>
+</tr>
+<tr>
+<td><code>usage.showResetCredits</code></td>
+<td><code>true</code></td>
+<td>在用量限制旁显示已保存的重置次数徽标。</td>
+</tr>
+<tr>
+<td><code>pi.showProfile</code></td>
+<td><code>true</code></td>
+<td>在 omp 标记上注明当前使用的配置档案名称。</td>
+</tr>
+</tbody></table>
+</div>
+<p>其他状态栏设置：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>statusLine.separator</code></td>
+<td><code>powerline-thin</code></td>
+<td>区段之间的分隔符：<code>powerline</code>、<code>powerline-thin</code>、<code>slash</code>、<code>pipe</code>、<code>block</code>、<code>none</code> 或 <code>ascii</code>。Powerline 样式需要 Nerd Font。</td>
+</tr>
+<tr>
+<td><code>statusLine.sessionAccent</code></td>
+<td><code>true</code></td>
+<td>用会话颜色为提示词边框和状态栏着色。</td>
+</tr>
+<tr>
+<td><code>statusLine.transparent</code></td>
+<td><code>false</code></td>
+<td>使用终端背景，而不是主题的 <code>statusLineBg</code>。</td>
+</tr>
+<tr>
+<td><code>statusLine.compactThinkingLevel</code></td>
+<td><code>true</code></td>
+<td>在模型名称上用图标而非文本显示思考级别。</td>
+</tr>
+<tr>
+<td><code>statusLine.showHookStatus</code></td>
+<td><code>true</code></td>
+<td>在状态栏下方显示扩展发出的状态消息。</td>
+</tr>
+<tr>
+<td><code>composer.shape</code></td>
+<td><code>band</code></td>
+<td>提示词和状态栏的布局。在 <code>/settings</code> 的 <strong>Composer Shape</strong> 下选择一种布局。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="when-a-theme-fails-to-load">主题加载失败时</h2>
+<p>如果所选主题不存在或无效，omp 会使用内置的 <code>dark</code> 主题，并显示一条说明原因的警告：</p>
+<p><strong>无法加载主题“ink”；改用“dark”。</strong> 后面会附上错误信息。</p>
+<p>修复文件，或在 <code>/settings</code> 中选择其他主题。</p>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>列表中没有你的主题</td>
+<td>将文件直接放在 <code>~/.omp/agent/themes/</code> 中，使用 <code>.json</code> 扩展名，然后关闭并重新打开 <code>/settings</code>。omp 不会从项目文件夹读取主题。</td>
+</tr>
+<tr>
+<td>显示的主题与你选择的不同</td>
+<td>你设置了终端当前未使用的主题槽位。请同时设置 <strong>Dark Theme</strong> 和 <strong>Light Theme</strong>。</td>
+</tr>
+<tr>
+<td>警告列出了缺失的颜色</td>
+<td>添加上面示例中的所有必需键。</td>
+</tr>
+<tr>
+<td>警告提示颜色或变量无效</td>
+<td>使用 <code>#RRGGBB</code>、<code>0</code> 到 <code>255</code> 之间的数字、<code>&quot;&quot;</code>，或在 <code>vars</code> 中定义的名称。检查变量是否相互引用。</td>
+</tr>
+<tr>
+<td>保存文件后屏幕没有重绘</td>
+<td>先选择该主题。omp 只监视当前启用的自定义主题。</td>
+</tr>
+<tr>
+<td>分隔符或图标显示为方框</td>
+<td>你的字体缺少相应字形。将 <code>symbolPreset</code> 设为 <code>unicode</code> 或 <code>ascii</code>，并将 <code>statusLine.separator</code> 设为 <code>slash</code> 或 <code>pipe</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="settings.html">设置</a>：<code>config.yml</code> 的存放位置和编辑方法。</li>
+<li><a href="using.html">使用 omp</a>：提示词和转录文本中主题颜色的使用方式。</li>
+<li><a href="keybindings.html">键位绑定</a>：更改 <code>key.*</code> 符号所标注的按键。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="plugins.html" rel="prev" class="prev">← 插件和市场</a>
+    <a href="extension-authoring.html" rel="next" class="next">扩展编写 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

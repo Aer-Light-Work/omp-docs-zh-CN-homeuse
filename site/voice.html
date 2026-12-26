@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="与 omp 进行语音对话，口述提示词而非输入提示词，并让系统朗读回复。">
+<title>语音 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html" aria-current="page">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 语音</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html" aria-current="page">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 02</span><strong>使用 omp</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>语音</h1>
+    <p class="lede">与 omp 进行语音对话，口述提示词而非输入提示词，并让系统朗读回复。</p>
+  </header>
+  <article class="article"><p>omp 有三项语音功能。它们互相独立：按需开启。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>使用</th>
+<th>所需条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>免提与 omp 对话</td>
+<td>实时语音，<code>/live</code></td>
+<td>登录 ChatGPT，或使用你自己的实时语音服务器</td>
+</tr>
+<tr>
+<td>通过说话而不是打字来输入提示词</td>
+<td>语音听写</td>
+<td><code>stt.enabled</code>，以及 omp 下载一次的语音模型</td>
+</tr>
+<tr>
+<td>听取 omp 的回复</td>
+<td>语音输出</td>
+<td><code>speech.enabled</code>，以及 omp 下载一次的小型语音模型</td>
+</tr>
+</tbody></table>
+</div>
+<p>语音听写和语音输出默认在你的机器上运行。实时语音会将你的音频发送到语音服务。</p>
+<h2 id="talk-to-omp-live">与 omp 实时对话</h2>
+<p>输入 <code>/live</code> 或按下 <code>Ctrl+L</code>。输入框会替换为通话面板，omp 随即开始聆听。</p>
+<pre><code class="language-text">/live
+</code></pre>
+<p>像打字一样说出你的需求。实时语音模型会聆听并大声作答。如果你的请求需要在项目中执行实际工作，它会将请求交给常规 omp 会话，使用相同的模型、工具和审批，然后告知你结果。通话期间，omp 会用便于说出口的普通句子作答，而不是使用表格或代码。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>通话期间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Space</code></td>
+<td>静音或取消麦克风静音</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>切换语音模型</td>
+</tr>
+<tr>
+<td><code>Esc</code> 或 <code>Ctrl+C</code></td>
+<td>结束通话</td>
+</tr>
+<tr>
+<td><code>Ctrl+L</code></td>
+<td>结束通话</td>
+</tr>
+</tbody></table>
+</div>
+<p>实时语音使用你的 ChatGPT 账户。使用 <code>/login openai-codex</code> 登录。参见<a href="providers.html">服务提供商</a>。</p>
+<h3 id="change-the-voice-model">更改语音模型</h3>
+<p>通话期间按 <code>M</code>，或在 Tern 中点击模型名称，然后选择一个：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>语音模型</th>
+<th>账户</th>
+<th>交互方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-Live 1.1</td>
+<td>ChatGPT 或 Stencil</td>
+<td>同时说话和聆听</td>
+</tr>
+<tr>
+<td>Grok Voice 3.0</td>
+<td>Stencil</td>
+<td>轮流交谈。仅使用这台机器的麦克风和扬声器。</td>
+</tr>
+</tbody></table>
+</div>
+<p>通话会重新连接，并保留目前为止的对话。关闭 omp 前，你的选择都会保持不变。若要保留此设置，请在配置中设置：</p>
+<pre><code class="language-sh">omp config set live.provider stencil
+omp config set live.model xai/grok-voice-3.0
+</code></pre>
+<p>这只会更改你对话的对象。实际工作仍会由会话的模型执行。</p>
+<h3 id="change-the-voice">更改语音</h3>
+<p>不设置 <code>live.voice</code> 即可使用 ChatGPT 账户中选定的语音。若要选择其他语音，请设置其名称或 ID。即使账户的语音选择器中没有 Codex 也支持其他实时语音，例如 <code>haetsal</code> 和 <code>hanul</code>。</p>
+<pre><code class="language-sh">omp config set live.voice maple
+</code></pre>
+<h3 id="use-your-own-voice-server">使用你自己的语音服务器</h3>
+<p>实时语音可以连接到任何通过 WebRTC 使用 OpenAI Realtime 协议的服务器。无需 ChatGPT 账户即可使用；使用本地服务器时，还可离线使用。</p>
+<pre><code class="language-yaml">live:
+  endpoint: http://127.0.0.1:8080/v1
+  apiKey: MY_VOICE_KEY
+  voice: alloy
+</code></pre>
+<p><code>live.apiKey</code> 可接受密钥本身、环境变量名称，或会输出密钥的 <code>!command</code>。密钥只会发送到该端点。使用自定义端点时，<code>live.voice</code> 可接受服务器支持的任何语音名称。</p>
+<h2 id="dictate-a-prompt">语音输入提示词</h2>
+<p>语音听写会将语音转换为输入框中的文本。启用一次即可：</p>
+<pre><code class="language-sh">omp config set stt.enabled true
+</code></pre>
+<p>然后在输入框中按住 <code>Space</code>。omp 录音时，光标会替换为麦克风图标。松开按键后，omp 会将你说的话转录到草稿中。编辑后，照常按 <code>Enter</code>。</p>
+<p>轻按一次 <code>Space</code> 仍会输入空格。omp 会根据按住按键时稳定重复发送的按键事件来识别长按，因此你的终端必须发送按键重复事件。</p>
+<p>首次录音时会下载语音模型。若要选择模型并提前下载，请运行：</p>
+<pre><code class="language-sh">omp setup speech
+</code></pre>
+<p>在 <a href="tern.html">Tern</a> 中，输入框也有麦克风按钮，因此你可以点击按钮进行语音输入。</p>
+<h3 id="send-without-pressing-enter">不按 Enter 直接发送</h3>
+<p><code>stt.submitTrigger</code> 决定语音听写是否替你发送提示词。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>never</code>（默认）</td>
+<td>插入文本并停留在输入框中。</td>
+</tr>
+<tr>
+<td><code>release</code></td>
+<td>松开按键时发送，前提是你说了两个或更多单词。</td>
+</tr>
+<tr>
+<td><code>release-complete</code></td>
+<td>松开按键时发送，前提是文本以句末标点结尾。</td>
+</tr>
+<tr>
+<td><code>say-submit</code></td>
+<td>以单词 &quot;submit&quot; 结尾时发送。该单词会被移除。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="choose-a-dictation-model">选择语音听写模型</h3>
+<p>语音听写模型是 <code>dictation</code> <a href="roles.html">角色</a>。使用 <code>modelRoles.dictation</code> 设置：</p>
+<pre><code class="language-yaml">modelRoles:
+  dictation: local/parakeet-tdt-0.6b-v2
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>下载大小</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>local/fluid-speech-pro</code>（默认）</td>
+<td>约 800 MB</td>
+<td>25 种欧洲语言。在有噪音或音乐的环境中也能保持稳定。</td>
+</tr>
+<tr>
+<td><code>local/parakeet-tdt-0.6b-v2</code></td>
+<td>约 650 MB</td>
+<td>准确度最高的英语语音听写。</td>
+</tr>
+<tr>
+<td><code>local/nemotron-streaming-en-0.6b</code></td>
+<td>约 630 MB</td>
+<td>英语，说话时文本会逐步显示在草稿中。</td>
+</tr>
+<tr>
+<td><code>local/whisper-large-v3-turbo</code></td>
+<td>约 600 MB</td>
+<td>99 种语言。</td>
+</tr>
+<tr>
+<td><code>local/whisper-small</code></td>
+<td>约 190 MB</td>
+<td>支持多种语言，占用内存较少。</td>
+</tr>
+<tr>
+<td><code>local/whisper-base</code></td>
+<td>约 60 MB</td>
+<td>下载体积最小。</td>
+</tr>
+</tbody></table>
+</div>
+<p>本地模型会将音频保留在你的机器上。语音听写也可使用 xAI 的语音转文本模型，例如 <code>xai-oauth/grok-voice-transcribe-2.0</code>；这些模型会将录音发送到 xAI。</p>
+<p>运行 <code>omp models --kind stt</code> 可列出你可以使用的语音听写模型。</p>
+<h3 id="change-the-dictation-key">更改语音听写按键</h3>
+<p>按住说话和切换功能使用不同的<a href="keybindings.html">按键绑定</a>。若要让 <code>Space</code> 停止录音，并改用切换键，请将以下内容放入 <code>~/.omp/agent/keybindings.yml</code>：</p>
+<pre><code class="language-yaml">app.stt.pushToTalk: []
+app.stt.toggle: Ctrl+Shift+S
+</code></pre>
+<h2 id="hear-replies">听取回复</h2>
+<p>启用 <code>speech.enabled</code> 后，omp 会在回复流式输出时将其朗读出来。</p>
+<pre><code class="language-yaml">speech:
+  enabled: true
+  mode: yield
+  voice: edwin
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>speech.enabled</code></td>
+<td><code>false</code></td>
+<td>朗读回复。</td>
+</tr>
+<tr>
+<td><code>speech.mode</code></td>
+<td><code>assistant</code></td>
+<td>要朗读的内容：<code>assistant</code>（回复）、<code>all</code>（回复和思考内容），或 <code>yield</code>（仅朗读每轮的最终回复）。</td>
+</tr>
+<tr>
+<td><code>speech.voice</code></td>
+<td><code>harper</code></td>
+<td>语音。</td>
+</tr>
+<tr>
+<td><code>speech.speed</code></td>
+<td><code>1</code></td>
+<td>语速，范围从 <code>0.8</code> 到 <code>1.3</code>。</td>
+</tr>
+<tr>
+<td><code>speech.enhanced</code></td>
+<td><code>false</code></td>
+<td>先用一个小型模型将每条回复改写为自然的口语表达。它会描述代码，并去掉链接和格式。</td>
+</tr>
+<tr>
+<td><code>speech.cloud</code></td>
+<td><code>false</code></td>
+<td>使用 <code>speech</code> 角色中的云端语音模型进行朗读，而不是使用本地语音。每段朗读内容都会发送给该服务提供商。</td>
+</tr>
+</tbody></table>
+</div>
+<p>本地语音包括 <code>harper</code>、<code>hadley</code>、<code>delia</code> 和 <code>everly</code>（美式英语，女性）；<code>easton</code>、<code>preston</code>、<code>miles</code> 和 <code>trevor</code>（美式英语，男性）；<code>maeve</code> 和 <code>bryony</code>（英式英语，女性）；以及 <code>edwin</code> 和 <code>hugh</code>（英式英语，男性）。本地语音模型可朗读英语，下载大小约为 68 MB。</p>
+<p>实时通话期间，语音输出会暂停。</p>
+<h2 id="speak-text-from-the-shell">在 shell 中朗读文本</h2>
+<p><code>omp say</code> 使用本地语音朗读文本，或将其写入 WAV 文件。</p>
+<pre><code class="language-sh">omp say &quot;hello world&quot;
+omp say --file notes.md --voice edwin --speed 1.2
+omp say &quot;hello world&quot; --out /tmp/hello.wav
+</code></pre>
+<h2 id="let-omp-create-audio-files">让 omp 创建音频文件</h2>
+<p>启用 <code>speechgen.enabled</code> 后，omp 就能使用可将语音写入音频文件的工具。用普通语言提出请求即可：</p>
+<pre><code class="language-text">Read the release notes in CHANGELOG.md and save a one-minute spoken summary to summary.wav.
+</code></pre>
+<p>该工具使用 <code>speech</code> 角色。默认情况下，这是会写入 WAV 文件的本地语音。云端语音模型也可以写入 MP3。<code>tts.localVoice</code> 和 <code>tts.localSpeed</code> 可为此工具以及 <code>omp say</code> 设置本地语音和语速。</p>
+<h2 id="settings">设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>live.voice</code></td>
+<td>未设置</td>
+<td>实时通话语音。默认使用 Codex 中你的 ChatGPT 帐户语音。</td>
+</tr>
+<tr>
+<td><code>live.endpoint</code></td>
+<td>未设置</td>
+<td>你自己的实时语音服务器。未设置时使用 ChatGPT。</td>
+</tr>
+<tr>
+<td><code>live.apiKey</code></td>
+<td>未设置</td>
+<td>发送给 <code>live.endpoint</code> 的密钥。</td>
+</tr>
+<tr>
+<td><code>stt.enabled</code></td>
+<td><code>false</code></td>
+<td>开启听写。</td>
+</tr>
+<tr>
+<td><code>stt.submitTrigger</code></td>
+<td><code>never</code></td>
+<td>听写何时发送提示词。</td>
+</tr>
+<tr>
+<td><code>stt.language</code></td>
+<td><code>en</code></td>
+<td>要转录的语言。</td>
+</tr>
+<tr>
+<td><code>speechgen.enabled</code></td>
+<td><code>false</code></td>
+<td>允许 omp 将语音写入音频文件。</td>
+</tr>
+<tr>
+<td><code>tts.localVoice</code></td>
+<td><code>harper</code></td>
+<td>音频文件和 <code>omp say</code> 使用的本地语音。</td>
+</tr>
+<tr>
+<td><code>tts.localSpeed</code></td>
+<td><code>1</code></td>
+<td>音频文件和 <code>omp say</code> 的语速，范围为 <code>0.8</code> 至 <code>1.3</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>speech.*</code> 设置列在<a href="#hear-replies">收听回复</a>下。</p>
+<h2 id="keybindings">按键绑定</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>默认按键</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app.live.toggle</code></td>
+<td><code>Ctrl+L</code></td>
+<td>开始或停止实时语音</td>
+</tr>
+<tr>
+<td><code>app.stt.pushToTalk</code></td>
+<td><code>Space</code>（按住）</td>
+<td>按住时录音，松开时转录</td>
+</tr>
+<tr>
+<td><code>app.stt.toggle</code></td>
+<td>未绑定</td>
+<td>开始或停止录音</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>Ctrl+L</code> 不会清除 omp 中的屏幕。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>没有可用于实时通话的 Codex OAuth 凭据。</strong></td>
+<td>使用 <code>/login openai-codex</code> 登录，或设置 <code>live.endpoint</code>。</td>
+</tr>
+<tr>
+<td><strong>实时音频需要 openai-codex 会话服务提供商，或离线模式下的 live.endpoint。</strong></td>
+<td>在离线模式下，实时语音需要 ChatGPT 会话模型或你自己的端点。设置 <code>live.endpoint</code>。</td>
+</tr>
+<tr>
+<td><strong>语音转文本已禁用。请在设置中启用：stt.enabled</strong></td>
+<td>开启 <code>stt.enabled</code>。</td>
+</tr>
+<tr>
+<td><strong>使用按住说话语音输入前，请先结束实时模式。</strong></td>
+<td>请先结束通话。听写和实时语音不能同时运行。</td>
+</tr>
+<tr>
+<td>按住 <code>Space</code> 会输入空格</td>
+<td>你的终端不会发送按键重复。请绑定 <code>app.stt.toggle</code> 并改用该按键。</td>
+</tr>
+<tr>
+<td><strong>未检测到语音。</strong></td>
+<td>靠近麦克风说话，或检查系统使用的输入设备。</td>
+</tr>
+<tr>
+<td>第一次录音启动较晚</td>
+<td>语音模型正在加载。之后的录音会立即启动。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="tern.html">Tern</a>：麦克风按钮和通话面板</li>
+<li><a href="roles.html">模型和角色</a>：<code>speech</code> 和 <code>dictation</code> 角色</li>
+<li><a href="keybindings.html">按键绑定</a>：如何更改按键</li>
+<li><a href="privacy.html">哪些内容会离开你的设备</a>：云端语音功能会发送哪些内容</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="tern.html" rel="prev" class="prev">← Tern</a>
+    <a href="sessions.html" rel="next" class="next">会话 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

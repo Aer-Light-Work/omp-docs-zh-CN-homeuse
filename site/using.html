@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="编写提示词、跟进工具活动、引导正在运行的轮次、询问旁支问题，并掌控交互式会话。">
+<title>使用 omp — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html" aria-current="page">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 使用 omp</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html" aria-current="page">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 02</span><strong>使用 omp</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>使用 omp</h1>
+    <p class="lede">编写提示词、跟进工具活动、引导正在运行的轮次、询问旁支问题，并掌控交互式会话。</p>
+  </header>
+  <article class="article"><p>直接运行 <code>omp</code> 会打开交互式终端界面。你可以用它处理日常编程任务：用自然语言描述想要的结果，看着 omp 检查并编辑项目，随时介入，并在同一对话中完善结果。如果需要由脚本或 CI 作业接收 omp 的输出，而不是由人在终端前操作，请参阅<a href="headless.html">无头模式与 CI</a>。</p>
+<p>在项目目录中启动，并发送一条范围明确的请求：</p>
+<pre><code class="language-sh">cd my-project
+omp
+</code></pre>
+<pre><code class="language-text">Find the refresh-token race, fix only the implementation and its focused tests, show me the diff, and run those tests. Do not commit.
+</code></pre>
+<p>按 <code>Enter</code>。普通任务不需要斜杠命令或特殊的提示词格式。</p>
+<h2 id="a-complete-task-turn-by-turn">逐轮完成一项任务</h2>
+<ol>
+<li><strong>说明预期结果和范围。</strong> 指明要修复的缺陷或要实现的功能、相关路径、哪些内容不得改动，以及应通过哪项检查。</li>
+<li><strong>让 omp 调查。</strong> 它会说明进展，并在对话记录中用卡片展示每次读取、搜索、Shell 命令执行或编辑。</li>
+<li><strong>在执行过程中引导或回答。</strong> 在轮次进行中发送纠正说明，在问题对话框中作答，或拒绝你不希望执行的操作。</li>
+<li><strong>查看证据。</strong> 展开工具卡片和差异，或打开 <code>/git</code>，使用完整的分栏差异查看器。检查变更的文件、命令退出码和测试结果。</li>
+<li><strong>继续完善或提交。</strong> 在同一会话中要求进一步修复，或运行 <code>/commit</code>，仅提交 omp 及其子智能体所做的变更。</li>
+</ol>
+<p>omp 工作时，编辑会直接应用到你的工作树，除非你提出要求，否则不会提交。</p>
+<h2 id="read-the-screen">读懂界面</h2>
+<p>交互界面分为三个区域：</p>
+<ul>
+<li><strong>对话记录</strong>：显示你的提示词、助手回复、思考块、通知、问题和工具卡片。新输出出现在底部。</li>
+<li><strong>输入区</strong>：用于输入下一条提示词的编辑器。自动补全菜单、附件标签、排队消息条和选择器会显示在它周围。</li>
+<li><strong>状态行</strong>：显示当前模型和思考级别、工作模式、目录、Git 状态、上下文用量、费用和会话名称。终端较窄时，部分内容会缩短或省略。</li>
+</ul>
+<p>如果 omp 的行为不符合预期，请先查看状态行，例如确认是否启用了 <strong>Plan</strong>、<strong>Goal</strong>、<strong>Vibe</strong> 或 <strong>Loop</strong>。</p>
+<p>默认情况下（<code>tui.screen: inline</code>），已定型的输出会滚入终端的常规回滚缓冲区。将 <code>tui.screen</code> 切换为 <code>fullscreen</code>，可将输入区固定在底部，并在 omp 内使用 <code>PageUp</code>/<code>PageDown</code>、<code>Alt+PageUp</code>/<code>Alt+PageDown</code>（上一条/下一条提示词）、<code>Alt+/</code>（搜索）和 <code>Ctrl+Home</code>/<code>Ctrl+End</code> 滚动浏览。如果在 <a href="tern.html">Tern</a> 中运行，Tern 会提供自己的原生回滚缓冲区、卡片和窗格。</p>
+<p><strong>行内模式中的实时工具卡片。</strong> 工具仍在运行时，其卡片是一个实时区块：内容尚未定型，因此不会移入回滚缓冲区。如果卡片比终端还高，行内模式会显示卡片标题和最新的几行，并隐藏中间的行，直到工具运行完毕。工具运行完毕后，卡片会定型，通常会折叠为简短的摘要。滚入回滚缓冲区的是定型后的卡片，而不是完整的流式输出区块。这是预期行为：行内模式无法滚动到实时卡片中被隐藏的行，因此，如果需要回看仍在运行的卡片先前的输出，请切换到 <code>tui.screen: fullscreen</code>。</p>
+<h2 id="compose-attach-and-submit">编写、附加和发送</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要…</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发送提示词</td>
+<td>按 <code>Enter</code>。</td>
+</tr>
+<tr>
+<td>插入换行</td>
+<td>按 <code>Shift+Enter</code>、<code>Ctrl+J</code> 或 <code>Alt+Enter</code>（在 Windows Terminal 中优先使用 <code>Alt+Enter</code>）。</td>
+</tr>
+<tr>
+<td>附加项目文件</td>
+<td>输入 <code>@</code> 并进行模糊搜索，然后选择路径。omp 会自动将 <code>@path</code> 引用的内容读入当前轮次。</td>
+</tr>
+<tr>
+<td>标记要委派任务的模型</td>
+<td>输入 <code>^</code>，后接模型选择符（如 <code>^opus</code> 或 <code>^provider/id:high</code>），即可在要求 omp 委派任务时引用该模型。</td>
+</tr>
+<tr>
+<td>补全文件路径</td>
+<td>输入部分路径，然后按 <code>Tab</code> 接受高亮的匹配项。</td>
+</tr>
+<tr>
+<td>附加图片</td>
+<td>使用 <code>Ctrl+V</code> 粘贴（macOS 上用 <code>Super+V</code>，Windows 上用 <code>Alt+V</code>）、拖入或粘贴图片路径，或引用 <code>@path/to/image.png</code>。</td>
+</tr>
+<tr>
+<td>粘贴大段文本</td>
+<td>正常粘贴会将大段文本折叠成带编号的标签，也可以按 <code>Ctrl+Shift+V</code> / <code>Alt+Shift+V</code> 将其粘贴为可编辑的原始文本。</td>
+</tr>
+<tr>
+<td>接受灰显预测文本</td>
+<td>按 <code>Tab</code> 或 <code>Right</code> 将建议的下一条消息插入输入区，但不发送。</td>
+</tr>
+<tr>
+<td>在自己的编辑器中编辑长草稿</td>
+<td>按 <code>Ctrl+G</code> 打开 <code>$VISUAL</code>（或 <code>$EDITOR</code>）；保存并关闭后，文本会回到输入区。</td>
+</tr>
+<tr>
+<td>搜索提示词历史</td>
+<td>按 <code>Ctrl+R</code>。在匹配项上按 <code>Delete</code>，可将其从历史记录中删除。</td>
+</tr>
+<tr>
+<td>恢复已清空的草稿</td>
+<td>用 <code>Ctrl+C</code> 清空草稿后，按 <code>Up</code> 恢复（由 <code>composer.recallClearedDrafts</code> 控制，默认为 <code>true</code>）。</td>
+</tr>
+</tbody></table>
+</div>
+<p>你可以在一条提示词中混用普通文字、<code>@file</code> 引用、粘贴的文本和图片。请说明每个附件的用途：</p>
+<pre><code class="language-text">Compare @src/auth/refresh.ts with @test/auth/refresh.test.ts. The attached screenshot is the production error. Fix the race without changing the token format, then run the focused test.
+</code></pre>
+<p><strong>图片。</strong> 支持视觉输入的模型会直接收到附加的图片。纯文本模型会收到可复用的描述，omp 也可以通过 <code>read</code> 工具（<code>read path/to/image.png?q=...</code>）回答关于图片的具体问题。使用 <code>images.questionRouting</code> 控制由哪个模型回答图片问题：<code>auto</code>（默认）会使用你的 <code>vision</code> 角色、<code>default</code> 角色、当前模型或任一可用的视觉模型；<code>active</code> 则仅允许当前模型回答图片问题，且绝不会将图片发送给其他服务提供商。</p>
+<p><strong>输入区预测和 Vim 模式。</strong> 下一条消息的灰显文本预测（<code>composer.predictions</code>）默认开启，每轮结束后会额外发送一次请求。如果不希望产生任何额外调用，请在 <code>/settings</code> 的 <strong>Interaction → Input</strong> 下禁用该功能。你也可以使用 <code>tui.vimMode: true</code> 在输入区启用 Vim 模态编辑。</p>
+<h2 id="tool-activity-and-transcript-display">工具活动与对话记录显示</h2>
+<p>工具卡片记录了从提示词到最终答复之间的操作，供你审查。</p>
+<ul>
+<li>按 <code>Ctrl+O</code> 展开或折叠工具输出和完整差异。</li>
+<li>按 <code>Ctrl+Shift+O</code> 让 <code>display.toolActivity</code> 在三种模式间循环切换：<ul>
+<li><code>detailed</code>（默认）：显示完整的工具卡片，包括参数和输出预览。</li>
+<li><code>concise</code>：每次调用显示一行状态，包含时间、状态、工具和意图。</li>
+<li><code>hidden</code>：隐藏模型的工具调用及其结果，让对话记录只显示正文。</li>
+</ul>
+</li>
+<li>按 <code>Ctrl+T</code> 显示或隐藏思考块。这只改变显示方式，不改变推理力度。</li>
+<li>按 <code>Alt+O</code> 根据提示标签选择屏幕上的链接，或连按两次 <code>Alt+O</code> 打开全屏链接浏览器。运行 <code>/open</code> 可在浏览器中打开对话里的最后一个链接。</li>
+<li>运行 <code>/git</code> 查看仓库差异并暂存变更，或运行 <code>/hub</code>（<code>Alt+A</code>）实时查看子智能体的活动。</li>
+</ul>
+<h2 id="answer-approvals-and-questions">处理审批请求和问题</h2>
+<p>如果审批策略要求确认，omp 会在执行操作前暂停，并显示命令、路径或差异预览。</p>
+<ul>
+<li>按 <code>Ctrl+Enter</code> 或 <code>Ctrl+Q</code> 批准，也可以通过屏幕上的选择器批准或拒绝。</li>
+<li>按 <code>Escape</code> 取消，不予批准。</li>
+<li>等待审批时，输入区仍可使用。</li>
+</ul>
+<p>默认的 <strong>Yolo</strong> 模式会直接执行常规读取、编辑和 shell 命令，不会询问。参阅<a href="approvals.html">工具审批</a>，切换到 <strong>始终询问</strong> 或 <strong>询问并记住</strong>。</p>
+<p>当 omp 以交互表单提出澄清问题时：</p>
+<ul>
+<li>对于单选问题，使用 <code>Up</code>/<code>Down</code> 和 <code>Enter</code>；对于多选问题，使用 <code>Space</code> 切换选项，然后按 <code>Enter</code>。</li>
+<li>选择 <strong>其他</strong> 输入自定义答案。若要记录某个选项但不选择它，请按 <code>n</code>（在下拉菜单中按 <code>Alt+N</code>），或点击 <strong>＋ 添加备注</strong> 或 Tern 中该选项下方保存的备注。按 <code>Shift+Enter</code> 插入新行，按 <code>Enter</code> 或点击其他位置保存，或按 <code>Escape</code> 放弃编辑。保存空白备注会将其删除。</li>
+<li>使用 <code>Tab</code>、<code>Shift+Tab</code> 或 <code>Left</code>/<code>Right</code> 在多个问题标签页之间切换。</li>
+<li>按 <code>Alt+H</code> 暂时隐藏或显示对话框，以便阅读其后的转录内容。</li>
+<li>按 <code>Escape</code> 取消，并在输入框中说明你的约束。</li>
+</ul>
+<h2 id="steer-queue-pause-and-stop">引导、排队、暂停和停止</h2>
+<p>omp 工作时，你可以继续输入。提交方式决定了你的消息是更改当前轮次，还是等轮次结束后再处理。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>默认按键或命令</th>
+<th>适用场景……</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>引导当前轮次</td>
+<td><code>Enter</code></td>
+<td>你想立即纠正当前做法：“保留公共签名。”</td>
+</tr>
+<tr>
+<td>排队后续指令</td>
+<td><code>Ctrl+Q</code>、<code>Ctrl+Enter</code> 或 <code>/queue &lt;message&gt;</code></td>
+<td>你想让当前轮次先完成，然后再执行下一条指令。</td>
+</tr>
+<tr>
+<td>将排队文本取回输入框</td>
+<td><code>Alt+Up</code> 或 <code>Shift+Up</code></td>
+<td>你想编辑或取消已排队的消息。</td>
+</tr>
+<tr>
+<td>中断当前轮次</td>
+<td><code>Escape</code></td>
+<td>你想停止当前回复、工具调用、重试或本地 <code>!</code>/<code>$</code> 命令。</td>
+</tr>
+<tr>
+<td>暂停所有智能体</td>
+<td><code>/pause</code></td>
+<td>你想冻结主会话、子智能体和顾问，直到恢复运行。</td>
+</tr>
+<tr>
+<td>中断后继续</td>
+<td>发送 <code>.</code> 或 <code>c</code></td>
+<td>你停在了合适的检查点，想让 omp 从中断处继续。</td>
+</tr>
+<tr>
+<td>重试失败的轮次</td>
+<td><code>F5</code>、<code>Alt+R</code> 或 <code>/retry</code></td>
+<td>服务提供商或工具轮次失败了，你想在原处重新运行。</td>
+</tr>
+</tbody></table>
+</div>
+<p>默认情况下，排队的引导消息和后续消息会逐条处理（<code>steeringMode: one-at-a-time</code>、<code>followUpMode: one-at-a-time</code>），而引导会立即中断工具执行（<code>interruptMode: immediate</code>）。如果你希望正在运行的工具调用先完成再应用引导，请将 <code>interruptMode</code> 更改为 <code>wait</code>。</p>
+<p><code>Escape</code> 会根据焦点采取不同操作：如果选择器、自动补全菜单或对话框处于打开状态，第一次按下会关闭该界面，而不是中断轮次。它绝不会退出 omp。</p>
+<h2 id="ask-side-questions-and-spin-off-tangents">提出旁支问题和开启独立工作</h2>
+<p>有时，你想快速提问或开启无关工作，而不影响主对话。</p>
+<h3 id="side-questions-with-btw-or-">使用 <code>/btw</code> 或 <code>?</code> 提出旁支问题</h3>
+<p>在提示词前加上 <code>/btw</code> 或单个 <code>?</code>，即可基于当前对话上下文提出旁支问题。它不会给主转录增加干扰，即使主轮次正在流式输出也能运行：</p>
+<pre><code class="language-text">? Why did we pick Postgres over SQLite for the queue earlier?
+</code></pre>
+<p>在 <code>/btw</code> 答案面板中：</p>
+<ul>
+<li><code>c</code> 复制答案。</li>
+<li><code>f</code> 在同一旁支线程中提出后续问题。</li>
+<li><code>b</code> 将旁支答案分支到主聊天中。</li>
+<li><code>Alt+I</code> 在启用 <code>btw.inject</code> 时，将起草的引导提示词注入主会话（默认 <code>false</code>）。</li>
+<li><code>Escape</code> 关闭面板。</li>
+</ul>
+<p>不带问题单独运行 <code>/btw</code>，即可浏览此会话的旁支问题历史记录。</p>
+<h3 id="background-tangents-with-tan">使用 <code>/tan</code> 开启后台旁支任务</h3>
+<p>运行 <code>/tan &lt;work&gt;</code>，即可启动一个完整的后台智能体处理旁支工作——例如修复你刚发现的不稳定测试。它会将当前对话作为上下文，并自动生成智能体名称：</p>
+<pre><code class="language-text">/tan Investigate why test/retry.test.ts failed in the last run and fix it
+</code></pre>
+<p>主会话会继续专注于当前任务，而旁支工作在后台进行。打开 <code>/hub</code>（<code>Alt+A</code>）即可查看或与其交互。</p>
+<h2 id="switch-models-effort-and-one-shot-overrides">切换模型、思考力度和单次覆盖设置</h2>
+<p>使用默认设置，直到任务需要更改。状态行始终显示当前模型和思考力度。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>控件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/model</code> 或 <code>Alt+M</code></td>
+<td>打开模型中心，查看或更新持久角色分配。</td>
+</tr>
+<tr>
+<td><code>/switch [model]</code> 或 <code>Alt+P</code></td>
+<td>临时为此会话切换模型，不更改已保存的角色（接受 <code>provider/id</code>、模糊名称、<code>@role</code>、<code>:level</code>）。</td>
+</tr>
+<tr>
+<td><code>Ctrl+P</code> / <code>Ctrl+Shift+P</code></td>
+<td>按配置的模型循环顺序向前或向后切换。</td>
+</tr>
+<tr>
+<td><code>/effort [level]</code> 或 <code>Shift+Tab</code></td>
+<td>设置或循环切换此会话的思考力度。</td>
+</tr>
+<tr>
+<td><code>/modelpreset [save|switch|delete|list] [name]</code></td>
+<td>保存或应用命名的角色模型和思考级别组合。</td>
+</tr>
+<tr>
+<td><code>/force &lt;tool-name&gt; [prompt]</code></td>
+<td>将下一次模型调用固定到 <code>/tools</code> 中一个已启用的工具，然后恢复正常轮次。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>/force</code> 也接受 <code>/force:&lt;tool-name&gt; [prompt]</code>。如果没有内联提示词，它会应用于你发送的下一条提示词。如果指定的工具未启用，它会报错而不是猜测；例如，写入工具在<a href="plan.html">计划模式</a>下未启用。</p>
+<p>有关服务层级控件（<code>/fast</code>、<code>/ultrafast</code>、<code>/slow</code>），请参阅<a href="usage.html">速度、用量和成本</a>。有关持久角色设置，请参阅<a href="roles.html">模型和角色</a>。</p>
+<h2 id="run-a-local-command-yourself">自行运行本地命令</h2>
+<p>前置转义前缀可在不询问模型的情况下，直接从输入框运行命令：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>! &lt;command&gt;</code></td>
+<td>在 shell 中运行，在转录中流式显示输出，并将输出纳入模型上下文。</td>
+</tr>
+<tr>
+<td><code>!! &lt;command&gt;</code></td>
+<td>运行并显示输出，但不将其纳入模型上下文。</td>
+</tr>
+<tr>
+<td><code>$ &lt;code&gt;</code></td>
+<td>在会话共享的 Python 内核中运行 Python，并将输出纳入模型上下文（<code>$</code> 后必须有空格，以确保 <code>$HOME</code> 仍作为普通文本处理）。</td>
+</tr>
+<tr>
+<td><code>$$ &lt;code&gt;</code></td>
+<td>运行 Python 并显示输出，但不将其纳入模型上下文。</td>
+</tr>
+</tbody></table>
+</div>
+<p>成功的 <code>! cd &lt;path&gt;</code> 也会更新 omp 的工作目录。按 <code>Escape</code> 可取消正在运行的转义命令。<code>!!</code> 和 <code>$$</code> 不会将输出纳入模型上下文，但仍会在本地以你的用户权限执行。</p>
+<h2 id="exit-restart-and-recover">退出、重启和恢复</h2>
+<ul>
+<li><strong>正常退出</strong>：<code>/exit</code>、<code>/quit</code>、<code>/q</code> 或 <code>Ctrl+D</code>。<code>Ctrl+D</code> 会保存输入框中尚未发送的草稿，并在恢复时还原。在全新且为空的会话中，直接输入 <code>exit</code>、<code>quit</code> 或 <code>q</code> 也会退出（<code>input.bareExitOnEmptySession</code>，默认 <code>true</code>）。</li>
+<li><strong>清空或双击退出</strong>：<code>Ctrl+C</code> 会清空输入框；在半秒内再次按下即可退出。</li>
+<li><strong>就地重启</strong>：<code>/restart</code> 会使用相同的启动标志重新启动 omp，并恢复当前会话及其正在运行的子智能体。</li>
+<li><strong>录制屏幕</strong>：<code>/record</code> 开始或停止录制到可回放文件，你可以使用 <code>omp play</code> 播放该文件。</li>
+<li><strong>稍后返回</strong>：在同一项目目录中运行 <code>omp -c</code> 以继续最近的会话，或运行 <code>omp -r</code> 打开会话选择器。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按键只会移动列表中的选中项，无法输入文字</td>
+<td>焦点在选择器、自动补全菜单或对话框上。按 <code>Escape</code> 将其关闭。</td>
+</tr>
+<tr>
+<td>队列中的消息有误</td>
+<td>按 <code>Alt+Up</code> 或 <code>Shift+Up</code> 将消息取回输入框，编辑后重新提交。</td>
+</tr>
+<tr>
+<td>工具输出或差异内容被截断</td>
+<td>按 <code>Ctrl+O</code> 展开；如果工具活动设置为 <code>concise</code> 或 <code>hidden</code>，则按 <code>Ctrl+Shift+O</code>。</td>
+</tr>
+<tr>
+<td>调整终端大小或重新连接后，显示错乱</td>
+<td>按 <code>Alt+L</code> 重置并重绘显示。</td>
+</tr>
+<tr>
+<td>omp 能读取文件，但拒绝编辑</td>
+<td>查看状态栏，确认是否处于 <strong>Plan</strong> 模式，或是否有待处理的审批提示。按 <code>/plan</code> 退出 Plan 模式，或批准该操作。</td>
+</tr>
+<tr>
+<td>响应在轮次中途失败</td>
+<td>查看错误卡片，然后按 <code>F5</code> 或 <code>Alt+R</code>（或运行 <code>/retry</code>）重试。</td>
+</tr>
+<tr>
+<td>上下文使用率接近 100%</td>
+<td>运行 <code>/compact</code> 或 <code>/handoff</code>。参见<a href="context.html">上下文与压缩</a>。</td>
+</tr>
+<tr>
+<td>忘记了某个快捷键</td>
+<td>运行 <code>/hotkeys</code>，或查阅<a href="keybindings.html">键位绑定</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="plan.html">Plan 模式</a>：以只读方式探索要做的更改，并在编辑文件前批准计划。</li>
+<li><a href="goal.html">目标与循环</a>：让 omp 跨多个轮次自主工作，以实现目标或达到指标。</li>
+<li><a href="sessions.html">会话</a>：恢复、命名、固定、移动、调度和共享会话。</li>
+<li><a href="keybindings.html">键位绑定</a>：完整的快捷键参考及按键重新映射方法。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="best-practices.html" rel="prev" class="prev">← 最佳实践</a>
+    <a href="plan.html" rel="next" class="next">计划模式 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

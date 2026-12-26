@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在不修改文件的情况下探索更改，审阅并批注计划，然后选择如何将其交接以供实施。">
+<title>计划模式 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html" aria-current="page">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 计划模式</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html" aria-current="page">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 02</span><strong>使用 omp</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>计划模式</h1>
+    <p class="lede">在不修改文件的情况下探索更改，审阅并批注计划，然后选择如何将其交接以供实施。</p>
+  </header>
+  <article class="article"><p>计划模式将决定要构建<strong>什么</strong>与编辑代码分开。对于跨文件重构、不熟悉的代码库、有顺序约束的迁移，或任何你希望在更改写入磁盘前先审查的设计，都可以使用它。在规划期间，omp 以只读方式检查你的项目，并将 Markdown 计划写为会话产物；未经批准就离开不会更改工作树中的任何内容。</p>
+<p>对于小而明显的编辑，跳过计划模式，使用普通轮次。如果你想让强大的模型进行规划，然后自动移交给更快的模型，而不经过人工审查界面，请改用 <a href="prewalk.html">Prewalk</a>。</p>
+<p>使用你的目标和约束启动计划模式：</p>
+<pre><code class="language-text">/plan Replace the in-memory job queue with Postgres. Preserve the public API, include a rollback path, and call out every migration step.
+</code></pre>
+<p>你也可以直接运行 <code>/plan</code>，或在输入请求前按 <code>Alt+Shift+P</code> 进入计划模式。状态栏会显示 <strong>Plan</strong>；如果已配置，omp 会切换到你的 <code>plan</code> 模型角色；下一轮会进行调查和起草，而不是编辑。</p>
+<h2 id="from-request-to-reviewed-plan">从请求到已审查的计划</h2>
+<ol>
+<li><strong>描述预期结果和约束。</strong> 说明不可妥协的行为、关键文件，以及你将如何验证是否成功。</li>
+<li><strong>让 omp 进行调查。</strong> 它会读取代码、运行只读检查，并起草结构化的 Markdown 计划。</li>
+<li><strong>审查草稿。</strong> 计划就绪后，omp 会打开全屏的 <strong>Plan Review</strong> 界面。如果 <code>completion.notify</code> 为 <code>on</code>（默认值），omp 也会通知你计划已准备好供批准。计划审查期间会暂停自动压缩，因此绝不会打断你。</li>
+<li><strong>添加注释、编辑或批准。</strong> 在特定章节或行上添加评论以完善计划，直接编辑 Markdown，或批准计划以开始实施。</li>
+</ol>
+<p>在计划模式下，你可以随时使用 <code>/plan-review</code> 重新打开最新草稿。</p>
+<h2 id="review-and-approve-the-plan">审查并批准计划</h2>
+<p>你的批准选项决定有多少规划上下文会带入实施阶段。它不会更改已批准的计划本身。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>执行内容</th>
+<th>适用情况……</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>批准并执行</strong></td>
+<td>退出计划模式，启动新会话，并仅将已批准的计划交给执行模型。</td>
+<td>计划内容完整自洽，且你希望为实施留出最多上下文空间。</td>
+</tr>
+<tr>
+<td><strong>批准并压缩上下文</strong></td>
+<td>退出计划模式，将规划讨论压缩为聚焦于计划的摘要，并在当前会话中实施。</td>
+<td>部分探索细节很重要，但完整记录会显得冗长或消耗过多资源。</td>
+</tr>
+<tr>
+<td><strong>批准并保留上下文</strong></td>
+<td>退出计划模式，在当前会话中实施，并保留完整规划记录。显示执行模型的大致上下文用量。</td>
+<td>相关决策取决于计划文本中未体现的讨论细节。</td>
+</tr>
+<tr>
+<td><strong>完善计划</strong></td>
+<td>将你的评论和注释发回，进行另一轮规划。不会执行任何操作。</td>
+<td>方法、范围或顺序需要再斟酌一轮。</td>
+</tr>
+<tr>
+<td><strong>保存</strong></td>
+<td>提示输入文件路径，将当前计划（包括审查期间所做的编辑）写入磁盘，并保持 Plan Review 打开。</td>
+<td>你想先在磁盘上保存一份可靠的计划副本，再决定下一步怎么做。</td>
+</tr>
+</tbody></table>
+</div>
+<p>仅当对话已超过执行模型上下文窗口的 95% 时，<strong>批准并保留上下文</strong>才会被禁用；此时请改选 <strong>批准并压缩上下文</strong>或<strong>批准并执行</strong>。</p>
+<p>批准后会立即开始实施。如果会话尚未命名，omp 会根据计划标题为其命名；如果你已自行设置名称，则会保留该名称。</p>
+<h3 id="choose-the-implementation-model">选择实施模型</h3>
+<p>当至少有两个已配置的角色模型可用时，Plan Review 会显示一个 <strong>继续使用</strong>模型选择器（初始选中 <code>default</code>）。在操作区获得焦点时按 <code>Left</code>/<code>Right</code>，或在 Tern 中点击模型菜单，选择由哪个角色执行计划。如果只有一个角色可用，选择器会隐藏，omp 会恢复进入计划模式前处于活动状态的模型。</p>
+<h2 id="annotate-comment-and-edit-in-plan-review">在 Plan Review 中添加注释、评论和编辑</h2>
+<p>你可以直接在计划上提供有针对性的反馈，而不必在聊天中概述行号。添加至少一条评论或注释后，主要操作会切换为<strong>完善计划</strong>，这样按 <code>Enter</code> 就会一并发回所有备注。</p>
+<ul>
+<li><strong>在普通终端中</strong>：在 Contents 侧边栏中聚焦某个章节，或在计划正文中聚焦某一行，然后按 <code>a</code> 添加备注，或按 <code>e</code> 编辑现有备注。</li>
+<li><strong>在 <a href="tern.html">Tern</a> 中</strong>：双击计划文档即可直接编辑 Markdown，或选择任意文本以添加边栏评论。</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>控件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Up</code>/<code>Down</code>、<code>Enter</code></td>
+<td>在项目间移动并确认高亮选项。</td>
+</tr>
+<tr>
+<td><code>Tab</code> / <code>Shift+Tab</code></td>
+<td>在 Contents 侧边栏、计划正文和操作区之间切换焦点。</td>
+</tr>
+<tr>
+<td><code>Left</code> / <code>Right</code></td>
+<td>更改<strong>继续使用</strong>的执行模型（操作区获得焦点时），或在 Contents 和正文之间移动。</td>
+</tr>
+<tr>
+<td><code>PageUp</code> / <code>PageDown</code>、<code>Shift+Up</code> / <code>Shift+Down</code></td>
+<td>滚动浏览较长的计划。</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>在当前聚焦的章节或可见计划行上添加注释。</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>编辑或删除现有注释（保存空备注会将其删除）。</td>
+</tr>
+<tr>
+<td><code>d</code> 或 <code>Delete</code></td>
+<td>在 Contents 侧边栏中移除选中的章节。</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>撤销最近一次章节删除或注释更改。</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>将当前计划复制到剪贴板。</td>
+</tr>
+<tr>
+<td><code>Ctrl+G</code></td>
+<td>在 <code>$VISUAL</code> 或 <code>$EDITOR</code> 中打开计划（使用你的 <code>app.editor.external</code> 绑定）。</td>
+</tr>
+<tr>
+<td><code>Escape</code></td>
+<td>关闭 Plan Review，但不批准计划，也不退出计划模式。</td>
+</tr>
+</tbody></table>
+</div>
+<p>当计划至少有两个标题时，会显示 Contents 侧边栏（在 Tern 中显示边栏评论时会隐藏）。按 <code>Escape</code> 后重新使用 <code>/plan-review</code> 打开计划时，章节编辑、外部编辑器中的更改和注释都会保留。</p>
+<p>如果你想通过普通聊天消息而不是注释来完善计划，请按 <code>Escape</code> 关闭 Plan Review，然后在输入框中输入后续消息：</p>
+<pre><code class="language-text">Keep the database schema, but revise the rollout so old and new workers can run together for one deploy.
+</code></pre>
+<h2 id="pause-resume-or-leave">暂停、恢复或退出</h2>
+<p><code>/plan</code> 是一个有状态的切换开关：</p>
+<ol>
+<li>计划模式处于活动状态时，再次运行 <code>/plan</code> 可暂停计划模式。如果已有草稿，omp 会请求确认。状态栏会变为 <strong>Plan paused</strong>，普通工具和之前使用的模型会恢复，且不会执行任何操作。</li>
+<li>暂停期间，运行 <code>/plan &lt;follow-up&gt;</code> 可重新进入计划模式，并立即提交该后续消息。</li>
+<li>暂停期间，再次直接运行 <code>/plan</code> 可彻底关闭计划模式并清除暂停状态。</li>
+</ol>
+<p>计划模式不能与<a href="goal.html">目标模式</a>或<a href="vibe.html">氛围模式</a>同时运行。切换前，请退出当前活动或暂停的模式。</p>
+<h2 id="configure-the-planner-and-autosave">配置规划器和自动保存</h2>
+<p>计划模式默认启用，但启动时不会进入该模式。进入计划模式时，omp 会临时切换到你的 <code>modelRoles.plan</code> 模型（包括为该模型配置的思考级别），退出时会恢复先前的模型，除非你在 Plan Review 中选择了执行角色。</p>
+<pre><code class="language-yaml">plan:
+  enabled: true
+  defaultOnStartup: false
+  autosave: true
+  autosaveDir: .omp/plans
+
+modelRoles:
+  plan: anthropic/claude-opus-4-5:high
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>plan.enabled</code></td>
+<td><code>true</code></td>
+<td>启用 <code>/plan</code> 和计划模式。</td>
+</tr>
+<tr>
+<td><code>plan.defaultOnStartup</code></td>
+<td><code>false</code></td>
+<td>让每个新的交互式会话都以计划模式启动（不影响恢复的会话）。</td>
+</tr>
+<tr>
+<td><code>plan.autosave</code></td>
+<td><code>false</code></td>
+<td>计划模式结束时，自动将已批准的计划写入磁盘。</td>
+</tr>
+<tr>
+<td><code>plan.autosaveDir</code></td>
+<td>未设置（<code>&lt;project&gt;/.omp/plans/</code>）</td>
+<td>自动保存计划的目录。支持 <code>~</code>、绝对路径和相对于项目的路径。</td>
+</tr>
+<tr>
+<td><code>modelRoles.plan</code></td>
+<td>未设置</td>
+<td>规划时使用的模型及可选的思考级别。未设置时保留当前模型。</td>
+</tr>
+<tr>
+<td><code>completion.notify</code></td>
+<td><code>on</code></td>
+<td>在轮次结束或计划可供审批时发送通知。</td>
+</tr>
+</tbody></table>
+</div>
+<p>在 shell 中，使用 <code>omp --plan &lt;model-id&gt;</code> 或 <code>PI_PLAN_MODEL=&lt;model-id&gt;</code> 可为本次启动选择 <code>plan</code> 角色的模型，而不进入计划模式。若要在无头自动化中跳过审查界面，直接规划并执行，请使用 <code>omp --plan-yolo</code>（参见<a href="headless.html">无头模式与 CI</a>）。</p>
+<h2 id="limits-and-troubleshooting">限制与故障排查</h2>
+<blockquote>
+<p><strong>注意：</strong> 规划期间的只读限制只适用于 omp，不适用于你。你自行运行的本地 <code>!</code> shell 命令仍可修改文件。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plan mode is disabled</strong></td>
+<td>在 <code>/settings</code> 或 <code>config.yml</code> 中设置 <code>plan.enabled: true</code>，然后运行 <code>/plan</code>。</td>
+</tr>
+<tr>
+<td><strong>Exit goal mode first</strong> 或 <strong>Exit vibe mode first</strong></td>
+<td>先结束或放弃发生冲突的模式。进入 Goal 模式前，还必须彻底清除已暂停的计划。</td>
+</tr>
+<tr>
+<td><strong>No plan to review yet</strong></td>
+<td>等待规划轮次生成草案，然后运行 <code>/plan-review</code>。</td>
+</tr>
+<tr>
+<td><strong>Approve and keep context</strong> 显示为灰色</td>
+<td>会话已占用执行模型上下文窗口的 95% 以上。请选择压缩上下文后执行，或在全新的上下文中执行。</td>
+</tr>
+<tr>
+<td>批准计划后取消了压缩</td>
+<td>计划仍处于已批准状态，但不会开始执行。发送一条消息即可从已批准的计划继续。</td>
+</tr>
+<tr>
+<td><code>Ctrl+G</code> 无法打开编辑器</td>
+<td>在环境中设置 <code>$VISUAL</code> 或 <code>$EDITOR</code>，或使用行内批注并在聊天中跟进。</td>
+</tr>
+<tr>
+<td><code>plan.defaultOnStartup</code> 未在 <code>-p</code> 或 JSON 模式下触发</td>
+<td>启动时进入计划模式仅适用于交互式会话，因为无头运行没有审查界面。若要无人值守地先规划再执行，请使用 <code>--plan-yolo</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="using.html">使用 omp</a>：日常交互工作流程、引导与审批。</li>
+<li><a href="prewalk.html">Prewalk</a>：从规划模型自动交接给构建模型，无需暂停等待审查。</li>
+<li><a href="goal.html">目标与循环</a>：明确要构建的内容后，自主开展多轮工作。</li>
+<li><a href="review.html">代码审查</a>：审查差异、拉取请求和计划。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="using.html" rel="prev" class="prev">← 使用 omp</a>
+    <a href="goal.html" rel="next" class="next">目标与循环 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

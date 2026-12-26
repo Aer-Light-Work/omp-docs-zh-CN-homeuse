@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在本地模型服务器、公司网关或任何支持相应 API 的端点上运行 omp。">
+<title>自定义和本地模型 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html" aria-current="page">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 自定义和本地模型</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html" aria-current="page">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 04</span><strong>模型与账户</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>自定义和本地模型</h1>
+    <p class="lede">在本地模型服务器、公司网关或任何支持相应 API 的端点上运行 omp。</p>
+  </header>
+  <article class="article"><p>omp 随附一组托管服务提供商目录。本页介绍目录之外的所有情况：在你自己的机器上运行的模型、网络上的 OpenAI 兼容服务器、位于托管服务提供商前面的公司网关，或 omp 未列出的模型。</p>
+<p>对于本地引擎，通常无需配置。对于其他情况，只需在名为 <code>models.yml</code> 的文件中描述一次端点即可。要登录内置服务提供商，请改看 <a href="providers.html">服务提供商</a>。</p>
+<h2 id="use-a-local-engine">使用本地引擎</h2>
+<p>启动服务器，然后在 omp 中打开 <code>/model</code>。omp 会在默认端口查找以下引擎，并列出它们提供的模型：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>omp 查找位置</th>
+<th>使用以下设置更改地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ollama</td>
+<td><code>http://127.0.0.1:11434</code></td>
+<td><code>OLLAMA_BASE_URL</code> 或 <code>OLLAMA_HOST</code></td>
+</tr>
+<tr>
+<td>llama.cpp</td>
+<td><code>http://127.0.0.1:8080</code>，然后是 <code>http://127.0.0.1:9931</code></td>
+<td><code>LLAMA_CPP_BASE_URL</code></td>
+</tr>
+<tr>
+<td>LM Studio</td>
+<td><code>http://127.0.0.1:1234/v1</code></td>
+<td><code>LM_STUDIO_BASE_URL</code></td>
+</tr>
+<tr>
+<td>Apple Foundation Models</td>
+<td>在启用 Apple Intelligence 的 Apple 芯片 Mac 上本机运行</td>
+<td>不适用</td>
+</tr>
+</tbody></table>
+</div>
+<p>无需密钥。在 <code>/model</code> 中选择模型，或直接用某个模型启动 omp：</p>
+<pre><code class="language-sh">omp --model ollama/qwen3-coder:30b
+</code></pre>
+<p>在 shell 中检查 omp 找到了什么：</p>
+<pre><code class="language-sh">omp models ollama
+</code></pre>
+<p>各引擎说明：</p>
+<ul>
+<li><strong>Ollama。</strong> omp 会从 Ollama 读取每个模型的上下文大小。设置 <code>OLLAMA_CONTEXT_LENGTH</code> 可告知 omp 使用不同的大小。这不会更改 Ollama 实际加载模型时使用的上下文；请在 Ollama 中配置该项。</li>
+<li><strong>LM Studio 和 llama.cpp。</strong> omp 会读取模型加载时使用的上下文大小，并在首次响应加载模型后刷新该值。</li>
+<li><strong>Apple Foundation Models。</strong> 该模型显示为 <code>apple/on-device</code>。omp 不会替你选择它，因为它的上下文窗口可能小于 omp 自身指令所需的窗口。请谨慎选择。</li>
+<li><strong>其他 OpenAI 兼容的本地服务器。</strong> 如果服务器不是 LM Studio，但提供 <code>/v1/models</code>，则可以使用 LM Studio 插槽：将 <code>LM_STUDIO_BASE_URL</code> 设置为其地址。</li>
+</ul>
+<p>如果你的服务器需要密钥，请运行 <code>/login</code> 并选择引擎，例如 <strong>Ollama (Local OpenAI-compatible)</strong>，然后粘贴密钥。</p>
+<h3 id="vllm">vLLM</h3>
+<p>omp 不会自动探测 vLLM。可使用以下任一方式：</p>
+<ul>
+<li>运行 <code>/login</code>，选择 <strong>vLLM (Local OpenAI-compatible)</strong>；对于无需身份验证的服务器，将密钥留空。omp 会使用 <code>http://127.0.0.1:8000/v1</code>。</li>
+<li>对于位于其他地址的服务器，将其添加到 <code>models.yml</code>：</li>
+</ul>
+<pre><code class="language-yaml">providers:
+  vllm:
+    baseUrl: http://192.168.5.3:8085/v1
+    auth: none
+</code></pre>
+<p>omp 会列出服务器报告的模型，并使用 vLLM 声明的上下文大小。</p>
+<blockquote>
+<p><strong>注意：</strong> 小型本地模型通常难以应对 omp 的工具和长指令。如果模型能在聊天中回答，但无法完成编程任务，请先尝试更大的模型，再更改配置。</p>
+</blockquote>
+<h2 id="add-a-custom-provider">添加自定义服务提供商</h2>
+<p>创建 <code>~/.omp/agent/models.yml</code>。对于实现 OpenAI Chat Completions API 且无需密钥的服务器，这是最精简的配置：</p>
+<pre><code class="language-yaml">providers:
+  lab:
+    baseUrl: http://127.0.0.1:8000/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: Qwen/Qwen2.5-Coder-32B-Instruct
+</code></pre>
+<ul>
+<li><code>lab</code> 是服务提供商名称，由你选择。</li>
+<li><code>id</code> 是服务器要求的确切模型 ID。</li>
+<li><code>api</code> 指定服务器使用的协议。参见 <a href="#api-types">API 类型</a>。</li>
+</ul>
+<p>确认 omp 已加载该配置，然后发送一个提示词：</p>
+<pre><code class="language-sh">omp models lab
+omp -p --model lab/Qwen/Qwen2.5-Coder-32B-Instruct &quot;Reply with only OK&quot;
+</code></pre>
+<p>要日常使用该模型，请打开 <code>/model</code> 并将其分配给一个角色。参见 <a href="roles.html">模型与角色</a>。</p>
+<h3 id="let-omp-discover-the-model-list">让 omp 发现模型列表</h3>
+<p>如果服务器会列出其模型，请跳过 <code>models</code> 部分，让 omp 获取模型列表：</p>
+<pre><code class="language-yaml">providers:
+  lab:
+    baseUrl: http://127.0.0.1:8000/v1
+    api: openai-completions
+    auth: none
+    discovery:
+      type: openai-models-list
+</code></pre>
+<p>运行 <code>omp models refresh lab</code> 立即获取列表。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>discovery.type</code></th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>openai-models-list</code></td>
+<td>任何带有 <code>/v1/models</code> 端点的 OpenAI 兼容服务器。</td>
+</tr>
+<tr>
+<td><code>ollama</code></td>
+<td>位于非默认地址的 Ollama 服务器。</td>
+</tr>
+<tr>
+<td><code>llama.cpp</code></td>
+<td>位于非默认地址的 llama.cpp 服务器。</td>
+</tr>
+<tr>
+<td><code>lm-studio</code></td>
+<td>位于非默认地址的 LM Studio 服务器。</td>
+</tr>
+<tr>
+<td><code>litellm</code></td>
+<td>LiteLLM 网关。</td>
+</tr>
+<tr>
+<td><code>openrouter</code></td>
+<td>在自己的 URL 下提供 OpenRouter API 的网关。</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td>同时提供 OpenAI 风格和 Anthropic 风格模型的代理。</td>
+</tr>
+</tbody></table>
+</div>
+<p>不要将 <code>ollama</code> 用于通用 OpenAI 兼容服务器。Ollama 发现功能会调用 Ollama 自己的端点。</p>
+<p>响应较慢或位于远程的服务器可能需要更多时间。将 <code>discovery.timeoutMs</code> 设置为更大的毫秒数。</p>
+<h3 id="add-a-key">添加密钥</h3>
+<p>将 <code>apiKey</code> 指向一个环境变量：</p>
+<pre><code class="language-yaml">providers:
+  myco:
+    baseUrl: https://llm.internal.example/v1
+    api: openai-completions
+    apiKey: MYCO_LLM_API_KEY
+    models:
+      - id: myco-large
+        name: MyCo Large
+        reasoning: true
+        input: [text, image]
+        contextWindow: 200000
+        maxTokens: 32000
+</code></pre>
+<p>omp 按以下顺序读取 <code>apiKey</code>：</p>
+<ol>
+<li>以 <code>!</code> 开头的值会被视为 shell 命令。其输出就是密钥，例如 <code>apiKey: &quot;!op read op://team/llm/key&quot;</code>。</li>
+<li>否则，omp 会查找具有该名称的环境变量。</li>
+<li>如果未设置此类变量，omp 会将该文本本身用作密钥。</li>
+</ol>
+<blockquote>
+<p><strong>警告：</strong> 由于规则 3，拼写错误或未设置的变量名会作为密钥发送给服务器。如果收到 401 错误，请检查启动 omp 的 shell 是否已导出该变量。</p>
+</blockquote>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>auth</code></th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>apiKey</code>（默认）</td>
+<td>服务提供商需要 <code>apiKey</code>。</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>无需密钥。用于无需身份验证的本地服务器。</td>
+</tr>
+</tbody></table>
+</div>
+<p>有些网关无论使用哪种 API，都要求将密钥放在 <code>Authorization: Bearer</code> 标头中。对此类网关请添加 <code>authHeader: true</code>。其他固定标头可添加到 <code>headers</code> 下。</p>
+<h3 id="describe-the-model">描述模型</h3>
+<p>只有 <code>id</code> 是必填项。omp 会为其他字段填入默认值，但默认值只是估算值。请设置实际值，以确保上下文计量器、压缩和费用显示准确。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>服务器要求的模型 ID。必填。</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>在 <code>/model</code> 中显示的标签。默认为 ID。</td>
+</tr>
+<tr>
+<td><code>contextWindow</code></td>
+<td>模型可接受的令牌总数。</td>
+</tr>
+<tr>
+<td><code>maxTokens</code></td>
+<td>模型单次回复最多可输出的令牌数。</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td><code>[text]</code> 或 <code>[text, image]</code>。</td>
+</tr>
+<tr>
+<td><code>reasoning</code></td>
+<td>如果模型支持思考级别，则为 <code>true</code>。</td>
+</tr>
+<tr>
+<td><code>cost</code></td>
+<td>每百万令牌的价格：<code>input</code>、<code>output</code>、<code>cacheRead</code>、<code>cacheWrite</code>。</td>
+</tr>
+<tr>
+<td><code>maxContextWindow</code></td>
+<td>端点也接受的更大窗口。<code>/extended-context on</code> 可切换到该窗口。</td>
+</tr>
+<tr>
+<td><code>api</code>、<code>baseUrl</code>、<code>headers</code></td>
+<td>覆盖服务提供商针对该模型设置的值。</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果你没有说明模型是否支持思考，而 omp 也无法从模型名称判断，omp 会在你首次使用思考级别时查明情况。它会发送几个小型测试请求，其中只包含固定的算术问题，不包含对话中的任何内容，并记住测试结果。</p>
+<h2 id="change-a-built-in-provider">更改内置服务提供商</h2>
+<p>不含 <code>models</code> 的服务提供商条目会调整 omp 已知的服务提供商。可用它将内置服务提供商的流量路由到公司网关，或修正某个模型的详细信息：</p>
+<pre><code class="language-yaml">providers:
+  openai:
+    baseUrl: https://gateway.internal.example/v1
+    apiKey: COMPANY_OPENAI_KEY
+    headers:
+      X-Team: coding
+    modelOverrides:
+      gpt-5.4:
+        contextWindow: 400000
+</code></pre>
+<p><code>modelOverrides</code> 接受与模型条目相同的字段，但不包括 <code>id</code>，并且只更改你列出的字段。</p>
+<h2 id="api-types">API 类型</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>api</code></th>
+<th>端点使用的协议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>openai-completions</code></td>
+<td>OpenAI Chat Completions（<code>/v1/chat/completions</code>）。本地和第三方服务器最常用的选择。</td>
+</tr>
+<tr>
+<td><code>openai-responses</code></td>
+<td>OpenAI Responses（<code>/v1/responses</code>）。</td>
+</tr>
+<tr>
+<td><code>azure-openai-responses</code></td>
+<td>Azure OpenAI Responses。</td>
+</tr>
+<tr>
+<td><code>anthropic-messages</code></td>
+<td>Anthropic Messages（<code>/v1/messages</code>）。</td>
+</tr>
+<tr>
+<td><code>google-generative-ai</code></td>
+<td>Google Gemini API。</td>
+</tr>
+<tr>
+<td><code>google-vertex</code></td>
+<td>Vertex AI 上的 Gemini。</td>
+</tr>
+<tr>
+<td><code>bedrock-converse-stream</code></td>
+<td>Amazon Bedrock Converse。</td>
+</tr>
+</tbody></table>
+</div>
+<p>在服务提供商上设置 <code>api</code>；如果一个服务提供商混用多种协议，则在每个模型上分别设置。不使用上述任何协议的端点需要扩展；参见 <a href="extension-authoring.html">编写扩展</a>。</p>
+<h2 id="fix-compatibility-problems">修复兼容性问题</h2>
+<p>“OpenAI 兼容”服务器之间存在一些细微差异。omp 会自动检测大多数差异。如果请求因 400 错误而失败，请找到对应的行，并在服务提供商或单个模型的 <code>compat</code> 下添加相应选项：</p>
+<pre><code class="language-yaml">providers:
+  lab:
+    baseUrl: http://127.0.0.1:8000/v1
+    api: openai-completions
+    auth: none
+    compat:
+      maxTokensField: max_tokens
+      supportsDeveloperRole: false
+    models:
+      - id: my-model
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>服务器的行为</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>拒绝 <code>max_completion_tokens</code></td>
+<td><code>compat.maxTokensField: max_tokens</code></td>
+</tr>
+<tr>
+<td>拒绝 <code>developer</code> 角色</td>
+<td><code>compat.supportsDeveloperRole: false</code></td>
+</tr>
+<tr>
+<td>拒绝 <code>tool_choice</code></td>
+<td><code>compat.supportsToolChoice: false</code></td>
+</tr>
+<tr>
+<td>拒绝 <code>store</code></td>
+<td><code>compat.supportsStore: false</code></td>
+</tr>
+<tr>
+<td>拒绝 <code>stream_options</code>，或不报告词元用量</td>
+<td><code>compat.supportsUsageInStreaming: false</code></td>
+</tr>
+<tr>
+<td>拒绝 <code>reasoning_effort</code></td>
+<td><code>compat.supportsReasoningEffort: false</code></td>
+</tr>
+<tr>
+<td>要求使用另一种结构传入思考内容</td>
+<td><code>compat.thinkingFormat</code>：<code>openai</code>、<code>openrouter</code>、<code>zai</code>、<code>qwen</code> 或 <code>qwen-chat-template</code></td>
+</tr>
+<tr>
+<td>在另一个字段中返回思考内容</td>
+<td><code>compat.reasoningContentField</code>：<code>reasoning_content</code>、<code>reasoning</code> 或 <code>reasoning_text</code></td>
+</tr>
+<tr>
+<td>要求每个请求都包含额外字段</td>
+<td><code>compat.extraBody</code>，一个会合并到请求体中的映射</td>
+</tr>
+<tr>
+<td>使用 Anthropic API，但拒绝工具上的 <code>strict</code></td>
+<td>在服务提供商上设置 <code>disableStrictTools: true</code>（不在 <code>compat</code> 下）</td>
+</tr>
+<tr>
+<td>在本地运行且无法解码 WebP 图像</td>
+<td>在模型上设置 <code>imageInputDecoder: stb</code>（不在 <code>compat</code> 下）</td>
+</tr>
+</tbody></table>
+</div>
+<p>每次只更改一个选项，并且只针对实际遇到的错误进行更改。从别处复制的 <code>compat</code> 配置块可能会关闭服务器本来支持的功能。</p>
+<p>模型的 <code>compat</code> 会与其服务提供商的相应配置合并，且模型中的值优先。如果存在 omp 无法识别的键，omp 会发出警告并指出该键，文件的其余部分仍会加载。</p>
+<h2 id="limits">限制</h2>
+<ul>
+<li><code>models.yml</code> 是用户级文件。没有项目级的 <code>models.yml</code>。</li>
+<li>它用于配置端点，而非登录流程。需要通过浏览器登录的服务提供商必须是内置的，或由扩展提供。</li>
+<li>角色分配和其他设置不应放在这里。它们应放在 <code>config.yml</code> 中；请参阅<a href="settings.html">设置</a>。</li>
+<li>自动发现的信息是否准确取决于服务器报告的内容。如果上下文用量指示器显示不正确，请在模型条目或 <code>modelOverrides</code> 中自行设置 <code>contextWindow</code> 和 <code>maxTokens</code>。</li>
+</ul>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>警告：models.yml 验证失败 — 自定义服务提供商已禁用</strong></td>
+<td>文件中有错误。内置服务提供商仍可正常使用。运行 <code>omp models</code> 查看哪个字段未通过验证。带有 <code>models</code> 的服务提供商需要 <code>baseUrl</code>、一个 <code>api</code>，以及 <code>apiKey</code> 或 <code>auth: none</code> 之一。</td>
+</tr>
+<tr>
+<td><code>/model</code> 中缺少某个本地引擎的模型。</td>
+<td>检查服务器是否在默认端口上运行，或设置上表中的地址变量。然后运行 <code>omp models refresh</code>。</td>
+</tr>
+<tr>
+<td>你的服务提供商未显示。</td>
+<td>运行 <code>omp models &lt;provider&gt;</code>。检查顶层键是否为 <code>providers</code>，文件是否为 <code>~/.omp/agent/models.yml</code>。</td>
+</tr>
+<tr>
+<td>请求返回 401 或 403。</td>
+<td>未能解析密钥。检查是否已导出 <code>apiKey</code> 中指定的变量。如果网关要求 Bearer 请求头，请添加 <code>authHeader: true</code>。</td>
+</tr>
+<tr>
+<td>请求返回 404。</td>
+<td><code>api</code> 和 <code>baseUrl</code> 与服务器不匹配。<code>openai-completions</code> 需要 Chat Completions 端点，且基础 URL 通常以 <code>/v1</code> 结尾。</td>
+</tr>
+<tr>
+<td>自动发现未返回任何模型。</td>
+<td>确认服务器正在运行且 <code>discovery.type</code> 与其匹配，然后运行 <code>omp models refresh &lt;provider&gt;</code>。如果服务器响应较慢，请调大 <code>discovery.timeoutMs</code>。</td>
+</tr>
+<tr>
+<td>工具调用或思考功能因 400 错误而失败。</td>
+<td>请参阅<a href="#fix-compatibility-problems">解决兼容性问题</a>。</td>
+</tr>
+<tr>
+<td>模型过早耗尽上下文，或上下文用量指示器显示不正确。</td>
+<td>将 <code>contextWindow</code> 和 <code>maxTokens</code> 设为实际值。如果使用 Ollama，还要在 Ollama 中调大上下文大小。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="providers.html">服务提供商</a>：登录内置服务提供商和网关</li>
+<li><a href="roles.html">模型和角色</a>：将自定义模型分配给 <code>default</code>、<code>smol</code> 和其他角色</li>
+<li><a href="env.html">环境变量</a>：omp 读取的所有变量，包括本地引擎地址</li>
+<li><a href="privacy.html">哪些数据会离开你的设备</a>：使用本地模型时，哪些数据会留在设备上，哪些仍会发送出去</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="usage.html" rel="prev" class="prev">← 速度、用量与成本</a>
+    <a href="prewalk.html" rel="next" class="next">预先规划 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

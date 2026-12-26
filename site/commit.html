@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="只提交 omp 更改的内容，在 git 视图中手动审查并暂存，并将有风险的工作移到工作树中。">
+<title>提交与 git — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html" aria-current="page">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 提交与 git</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html" aria-current="page">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 05</span><strong>工具与功能</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>提交与 git</h1>
+    <p class="lede">只提交 omp 更改的内容，在 git 视图中手动审查并暂存，并将有风险的工作移到工作树中。</p>
+  </header>
+  <article class="article"><p>omp 不会自行创建提交。想要提交时，请选择合适的工具：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只提交 omp 自己所做的更改，不动你的其他编辑</td>
+<td>会话中的 <code>/commit</code></td>
+</tr>
+<tr>
+<td>为所有已暂存内容创建 Conventional Commit，按主题拆分，并添加变更日志条目</td>
+<td>shell 中的 <code>omp commit</code></td>
+</tr>
+<tr>
+<td>查看差异、暂存区块、丢弃更改并手动提交</td>
+<td>会话中的 <code>/git</code>，或 shell 中的 <code>omp git</code></td>
+</tr>
+<tr>
+<td>将某个会话的工作与主检出隔离</td>
+<td><code>/wt</code></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="commit-what-omp-changed-with-commit">使用 <code>/commit</code> 提交 omp 所做的更改</h2>
+<pre><code class="language-text">/commit
+</code></pre>
+<p><code>/commit</code> 会根据 omp 及其子智能体在本次会话中编写的行创建提交。工作树中的其他内容保持原样：你自己的编辑、另一个智能体的编辑，以及你已暂存的内容。这样一来，即使你和 omp 同时在同一个检出中工作，也能安全提交。</p>
+<p>工作原理：</p>
+<ol>
+<li>omp 会记录它编写的每一行，包括它运行的命令和脚本所更改的文件。</li>
+<li><code>/commit</code> 会根据该记录生成草稿。omp 编写的行会被选中。其他所有内容都会排除在外。</li>
+<li>需要判断的行会标记出来供审查，例如 omp 编辑了你尚未提交的行，或格式化程序之后重写了 omp 编写的行。omp 会在提交前处理这些情况。</li>
+<li>omp 会按照你近期提交的风格编写提交消息并创建提交。你的提交钩子会像运行 <code>git commit</code> 时一样执行。</li>
+</ol>
+<p>在命令后添加指示来引导它：</p>
+<pre><code class="language-text">/commit split the parser fix from the docs update
+/commit only the changes under packages/api
+</code></pre>
+<p><code>/commit</code> 不会推送。想要推送时，请让 omp 推送。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>行为</th>
+<th>详情</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无关工作</td>
+<td>omp 会将其拆分为单独的提交。</td>
+</tr>
+<tr>
+<td>你已暂存的文件</td>
+<td>不会触碰。提交会独立于你的暂存区构建。</td>
+</tr>
+<tr>
+<td>正在进行合并、变基、拣选提交或还原操作</td>
+<td><code>/commit</code> 会拒绝执行，直到你完成或中止操作。</td>
+</tr>
+<tr>
+<td>未解决的冲突</td>
+<td><code>/commit</code> 会拒绝执行。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>/commit</code> 需要启用 <code>commit.enabled</code> 设置（默认开启）以及 eval 工具。缺少其中任何一项时，你会看到 <strong>/commit needs the eval tool and the <code>commit.enabled</code> setting.</strong></p>
+<h2 id="commit-staged-work-with-omp-commit">使用 <code>omp commit</code> 提交已暂存的工作</h2>
+<p><code>omp commit</code> 是一个 shell 命令。它会检查已暂存的更改，编写 Conventional Commit 消息，按依赖顺序将无关更改拆分为单独的提交，并在附近的变更日志中添加条目。它不知道哪些行是 omp 编写的；它会处理所有已暂存内容。</p>
+<p>先预览：</p>
+<pre><code class="language-sh">git add src/widget.ts test/widget.test.ts
+omp commit --dry-run
+</code></pre>
+<p>然后提交，并可选择推送：</p>
+<pre><code class="language-sh">omp commit
+omp commit --push
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--dry-run</code></td>
+<td>关闭</td>
+<td>打印提交消息或拆分计划。不创建提交、不写入变更日志，也不推送任何内容。</td>
+</tr>
+<tr>
+<td><code>--push</code></td>
+<td>关闭</td>
+<td>所有提交成功后推送。没有待提交内容时，会推送现有提交。</td>
+</tr>
+<tr>
+<td><code>--no-changelog</code></td>
+<td>关闭</td>
+<td>跳过变更日志检测和更新。</td>
+</tr>
+<tr>
+<td><code>--context &lt;text&gt;</code>、<code>-c</code></td>
+<td>无</td>
+<td>添加差异中无法体现的意图，例如问题编号。</td>
+</tr>
+<tr>
+<td><code>--model &lt;selector&gt;</code>、<code>-m</code></td>
+<td><code>commit</code> 角色，然后是 <code>smol</code></td>
+<td>选择本次运行使用的模型。参见 <a href="roles.html">模型与角色</a>。</td>
+</tr>
+<tr>
+<td><code>--legacy</code></td>
+<td>关闭</td>
+<td>使用较旧的流程：创建一个提交，不拆分。</td>
+</tr>
+</tbody></table>
+</div>
+<p>预期行为：</p>
+<ul>
+<li><strong>范围。</strong> 如果有任何内容已暂存，则只处理已暂存的更改。如果没有已暂存内容，omp 会先暂存所有内容，就像 <code>git add -A</code> 会做的那样，并打印 <strong>No staged changes detected, staging all changes...</strong>。使用 <code>--dry-run</code> 时也会如此，因此预览前请先暂存你想要的内容。</li>
+<li><strong>拆分计划。</strong> 创建单个提交时不会提示。拆分时会在终端中询问 <strong>Split commit plan has N commits. Proceed? (y/N):</strong>。除 <code>y</code> 或 <code>yes</code> 外的任何输入都会中止操作。在非交互式 shell 中，计划会继续执行。</li>
+<li><strong>变更日志。</strong> 对于每个已更改的文件，omp 会向上查找最近的 <code>CHANGELOG.md</code>，并在其未发布部分添加条目。</li>
+<li><strong>钩子。</strong> 每次提交都会运行你的提交钩子。如果钩子拒绝执行，<code>omp commit</code> 会打印其输出并以非零状态退出。</li>
+<li><strong>部分拆分。</strong> 如果拆分中途失败，已创建的提交会保留，其余更改也会保留。omp 会报告已创建的提交数量，并提示 <strong>No changes were lost.</strong> 再次运行前，请检查 <code>git status</code> 和 <code>git log</code>。</li>
+<li><strong>回退。</strong> 如果模型失败，omp 可能会创建一个普通的回退提交，并仍以非零状态退出。非零退出状态并不总是意味着没有任何内容被提交。</li>
+</ul>
+<h2 id="review-and-stage-in-the-git-view">在 git 视图中审查并暂存</h2>
+<pre><code class="language-text">/git
+</code></pre>
+<p><code>/git</code> 会在会话中打开全屏 git 视图：一侧显示已更改文件列表，另一侧显示差异。<code>omp git</code> 会从 shell 中打开相同的视图。可用它查看 omp 所做的更改，精确暂存你想要的区块或行，丢弃其余内容，并自行编写提交。</p>
+<pre><code class="language-sh">omp git            # working tree of the current folder
+omp git HEAD~2     # pin the view to one commit
+omp git -C ~/projects/app
+</code></pre>
+<p><code>/git &lt;revision&gt;</code> 会像固定会话内视图一样固定该视图。按 <code>?</code> 查看完整按键列表。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Up</code> / <code>Down</code>、<code>Enter</code></td>
+<td>移动选择项；在差异视图中打开文件</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>在差异视图与更改列表之间切换</td>
+</tr>
+<tr>
+<td><code>]</code> / <code>[</code></td>
+<td>下一个或上一个文件</td>
+</tr>
+<tr>
+<td><code>Alt+Down</code> / <code>Alt+Up</code></td>
+<td>下一个或上一个更改</td>
+</tr>
+<tr>
+<td><code>Space</code></td>
+<td>暂存或取消暂存该行</td>
+</tr>
+<tr>
+<td><code>s</code> / <code>u</code></td>
+<td>暂存或取消暂存该区块或所选行</td>
+</tr>
+<tr>
+<td><code>Shift+Up</code> / <code>Shift+Down</code></td>
+<td>在差异视图中选择行</td>
+</tr>
+<tr>
+<td><code>x</code>（两次）</td>
+<td>丢弃该区块或所选行</td>
+</tr>
+<tr>
+<td><code>Delete</code>（两次）</td>
+<td>丢弃该文件或文件夹</td>
+</tr>
+<tr>
+<td><code>v</code>，或 <code>1</code> 至 <code>4</code></td>
+<td>更改差异视图：文件、并排、内联或区块</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>忽略空白，然后忽略格式差异</td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td>自动换行显示长行</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>在路径视图和文件夹树之间切换</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>编写提交消息。留空则自动生成。</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>刷新</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>退出</td>
+</tr>
+</tbody></table>
+</div>
+<p>未暂存列表的标题栏中还有一个魔杖：描述哪些内容应包含在提交中，omp 就会为你暂存匹配的区块和文件。</p>
+<p><code>omp git</code> 需要交互式终端。在脚本中，它会以 <strong>omp git is interactive and requires a TTY</strong> 退出。</p>
+<h2 id="move-a-session-into-a-worktree-with-wt">使用 <code>/wt</code> 将会话移入工作树</h2>
+<p>工作树是同一代码库在独立分支上的第二个检出。<code>/wt</code> 会创建一个工作树，并将正在运行的会话移入其中，包括未提交的更改，让后续工作不再触及你的主检出。</p>
+<pre><code class="language-text">/wt
+/wt fix/token-refresh
+</code></pre>
+<p>如果未指定名称，分支名会以 <code>wt/</code> 开头，后接日期和时间。omp 会停止当前轮次，创建工作树，切换会话的文件夹，并用类似 <strong>Moved to worktree … on branch … (… uncommitted changes carried over)</strong> 的提示确认。代码库的 <code>post-checkout</code> 钩子会在新工作树中运行。<code>/worktree</code> 是相同的命令。</p>
+<p>除非启用了 <code>worktree.cleanSource</code>，否则原始检出中的更改也会保留。</p>
+<p>在可使用 omp 的写时复制检出工具 ovnfs 的系统上，<code>/wt</code> 会改为创建 ovnfs 检出。确认信息会说明这一点，并指出可将其提交带回来的命令：<code>ovnfs land &lt;name&gt;</code>。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>worktree.onStart</code></td>
+<td><code>off</code></td>
+<td><code>ask</code> 会在每个新的交互式会话开始时提供一个工作树。<code>create</code> 则始终在工作树中启动。</td>
+</tr>
+<tr>
+<td><code>worktree.onExit</code></td>
+<td><code>keep</code></td>
+<td>退出时如何处理 omp 启动后创建的工作树：<code>keep</code>、<code>ask</code>、<code>remove</code>（仅处理没有待保留内容的工作树；否则会询问），或 <code>force</code>（全部移除）。</td>
+</tr>
+<tr>
+<td><code>worktree.cleanSource</code></td>
+<td><code>false</code></td>
+<td>在 <code>/wt</code> 后重置原始检出并移除其中未跟踪的文件，因为它们现在位于工作树中。</td>
+</tr>
+<tr>
+<td><code>worktree.clone</code></td>
+<td><code>true</code></td>
+<td>来自拉取请求检出和 <code>git worktree add</code> 的工作树会以当前检出的写时复制克隆形式启动，因此会继承被忽略的文件：例如 <code>node_modules</code> 这样的构建输出，以及 <code>.env</code> 这样的机密信息。</td>
+</tr>
+<tr>
+<td><code>worktree.base</code></td>
+<td><code>~/.omp/wt</code></td>
+<td>omp 存放其管理的工作树的位置。<code>OMP_WORKTREE_DIR</code> 可覆盖此设置。</td>
+</tr>
+<tr>
+<td><code>bash.gitGuard</code></td>
+<td><code>false</code></td>
+<td>拒绝执行会丢弃或移动主检出中工作的 git 命令，例如 <code>git reset --hard</code>、<code>git stash</code> 和 <code>git rebase</code>。在工作树中仍可运行这些命令。</td>
+</tr>
+</tbody></table>
+</div>
+<p>使用 <code>omp worktree</code>（或 <code>omp wt</code>）在 shell 中管理工作树：</p>
+<pre><code class="language-sh">omp worktree                          # list worktrees omp manages
+omp worktree clear --dry-run          # show orphaned worktrees that would be removed
+omp worktree clear                    # remove them
+omp worktree add -b feature ../feature origin/main
+</code></pre>
+<p><code>clear --all</code> 还会移除仍在使用中的工作树。<code>add</code> 接受与 <code>git worktree add</code> 相同的参数。</p>
+<p>子智能体也可以在隔离副本中工作。参见<a href="subagents.html">子智能体</a>。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/commit</code> 漏掉了 omp 更改过的文件</td>
+<td>该文件是由 omp 未记录的操作更改的，或者相关行与你的内容重叠。告诉 omp：“在提交中包含 <code>path/to/file</code>”。</td>
+</tr>
+<tr>
+<td><code>/commit</code> 在合并或变基期间拒绝执行</td>
+<td>先完成或中止该操作。</td>
+</tr>
+<tr>
+<td><code>omp commit</code> 显示 <strong>No changes to commit.</strong></td>
+<td>没有已暂存或已修改的内容。使用 <code>--push</code> 时，omp 会改为推送现有提交。</td>
+</tr>
+<tr>
+<td><code>omp commit</code> 暂存了你不想提交的文件</td>
+<td>索引为空，因此所有内容都被暂存了。运行 <code>git reset</code> 取消暂存（你的编辑会保留），暂存正确的文件，然后再次预览。</td>
+</tr>
+<tr>
+<td>钩子拒绝了提交</td>
+<td>修复钩子报告的问题。重试拆分之前，检查 <code>git status</code> 和 <code>git log</code>。</td>
+</tr>
+<tr>
+<td><strong>Worktree creation failed: Not inside a git repository</strong></td>
+<td>在 git 检出目录中启动 omp。</td>
+</tr>
+<tr>
+<td><strong>Branch &#39;…&#39; already exists; pick another name.</strong></td>
+<td>为 <code>/wt</code> 指定一个新的分支名称。</td>
+</tr>
+<tr>
+<td><strong>Cannot create a worktree: … has no commits.</strong></td>
+<td>先创建一次初始提交，然后再次运行 <code>/wt</code>。</td>
+</tr>
+<tr>
+<td>状态行中缺少 git 分支和状态</td>
+<td>检查 <code>git.enabled</code> 是否已启用。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="review.html">代码审查</a>：提交之前审查差异</li>
+<li><a href="github.html">GitHub 和 GitLab</a>：创建拉取请求并监控 CI</li>
+<li><a href="editing.html">编辑代码</a>：了解更改如何进入工作树</li>
+<li><a href="subagents.html">子智能体</a>：用于并行工作的隔离副本</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="review.html" rel="prev" class="prev">← 代码审查</a>
+    <a href="github.html" rel="next" class="next">GitHub 和 GitLab →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

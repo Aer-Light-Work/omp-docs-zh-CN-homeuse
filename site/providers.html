@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="连接账户、API 密钥、本地引擎或自定义端点，以便 omp 在其上运行模型。">
+<title>服务提供商 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html" aria-current="page">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 服务提供商</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html" aria-current="page">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 04</span><strong>模型与账户</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>服务提供商</h1>
+    <p class="lede">连接账户、API 密钥、本地引擎或自定义端点，以便 omp 在其上运行模型。</p>
+  </header>
+  <article class="article"><p><strong>服务提供商</strong>是提供请求服务的账户或后端，例如 <code>anthropic</code>、<code>openai-codex</code> 或 <code>ollama</code>。<strong>模型</strong>选择为 <code>provider/model-id</code>，例如 <code>anthropic/claude-opus-5-5</code>。</p>
+<p>对大多数人来说，在会话中连接服务提供商是最快的方法：</p>
+<ol>
+<li>启动 <code>omp</code>。</li>
+<li>运行 <code>/model</code>。</li>
+<li>选择标记为<strong>未配置</strong>的服务提供商，并在可用时按 <code>Enter</code> 开始其登录流程。</li>
+<li>登录完成后选择模型。</li>
+</ol>
+<p>也可以在启动会话前从 shell 登录：</p>
+<pre><code class="language-sh">omp login
+omp models
+</code></pre>
+<h2 id="choose-the-route-that-fits">选择适合的途径</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>途径</th>
+<th>最适合</th>
+<th>第一步操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OAuth 或编程订阅</td>
+<td>ChatGPT Plus/Pro、Claude Pro/Max、Google AI Ultra、GitHub Copilot、Kiro、Kimi Code 及类似套餐</td>
+<td>使用套餐的服务提供商 ID（而非 API 服务提供商 ID）运行 <code>/login</code>（或 <code>/login &lt;provider&gt;</code>）</td>
+</tr>
+<tr>
+<td>API 密钥</td>
+<td>按用量计费的 API、CI 和非交互式 shell</td>
+<td>导出服务提供商的环境变量，或在提供引导式密钥输入时运行 <code>/login &lt;provider&gt;</code></td>
+</tr>
+<tr>
+<td>本地引擎</td>
+<td>使用 Ollama、llama.cpp、LM Studio 或 Apple Foundation Models 进行私密或离线推理</td>
+<td>启动引擎；omp 会自动发现它，无需登录</td>
+</tr>
+<tr>
+<td>自定义端点</td>
+<td>团队网关、自托管 API 和未内置的服务提供商</td>
+<td>将端点添加到 <code>~/.omp/agent/models.yml</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>账户订阅和开发者 API 通常是不同的产品，使用不同的服务提供商 ID。Google、OpenAI 和 Anthropic 各自在下方有专门章节。</p>
+<h2 id="google">Google</h2>
+<p>Google 有四种途径。每种途径都有自己的服务提供商 ID，因此模型前缀决定由哪种途径提供服务。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>途径</th>
+<th>服务提供商 ID</th>
+<th>设置</th>
+<th>默认模型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google AI Ultra</td>
+<td><code>google-ai-ultra</code></td>
+<td><code>/login google-ai-ultra</code></td>
+<td><code>gemini-4-neon</code></td>
+</tr>
+<tr>
+<td>Gemini API 密钥</td>
+<td><code>google</code></td>
+<td><code>GEMINI_API_KEY</code>，或 <code>/login google</code></td>
+<td><code>gemini-4-neon</code></td>
+</tr>
+<tr>
+<td>Antigravity CLI</td>
+<td><code>antigravity-cli</code></td>
+<td><code>/login antigravity-cli</code></td>
+<td><code>gemini-4-carbon</code></td>
+</tr>
+<tr>
+<td>Vertex AI</td>
+<td><code>google-vertex</code></td>
+<td>Google Cloud 凭据、项目和位置</td>
+<td><code>gemini-4-neon</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>在 <code>/login</code> 中，套餐和 API 密钥共用一个条目：<strong>Google（Google AI Ultra 套餐或 Gemini API 密钥）</strong>。</p>
+<h3 id="google-ai-ultra-plan">Google AI Ultra 套餐</h3>
+<p>使用 Google 账户登录，即可通过 Google AI Ultra 套餐运行 Google 的 Gemini 模型。该套餐为 omp 等第三方应用提供单独的每月额度，套餐中的四种模型共用此额度。此额度与 Google AI Ultra 在 AI Studio 和 Antigravity 中的限额分开。你需要使用已订阅 Google AI Ultra 的账户登录；<a href="https://ai.dev/ultra">在 ai.dev/ultra 升级</a>。Google 关于在其他应用中使用此套餐的指南见 <a href="https://ai.dev/connect">ai.dev/connect</a>。</p>
+<p><strong>登录</strong></p>
+<ol>
+<li>运行 <code>/login</code>，选择 <strong>Google（Google AI Ultra 套餐或 Gemini API 密钥）</strong>，然后选择 <strong>使用 Google 登录（AI Ultra）</strong>。<code>/login google-ai-ultra</code> 会直接进入该流程；在 shell 中运行 <code>omp login google-ai-ultra</code>。</li>
+<li>在浏览器中选择已订阅此套餐的 Google 账户并批准访问。如果该账户没有 Google AI Ultra，页面也会允许你升级。</li>
+<li>omp 最多等待 10 分钟，以便你有时间在 Google 升级套餐。登录后，它会提示请求遵循 Gemini API 免费服务条款。</li>
+<li>使用 <code>/model google-ai-ultra/gemini-4-neon</code> 选择套餐模型，或从 <code>omp --model google-ai-ultra/gemini-4-neon</code> 开始。</li>
+</ol>
+<p>登录后，omp 会将账户列为 <strong>Google AI Ultra</strong>，并在套餐模型为会话提供服务时显示 <strong>正在使用 Google AI Ultra 套餐</strong>。</p>
+<p><strong>模型</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>选择器</th>
+<th>思考级别</th>
+<th>默认级别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gemini 4 Neon</td>
+<td><code>google-ai-ultra/gemini-4-neon</code></td>
+<td><code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code></td>
+<td><code>high</code></td>
+</tr>
+<tr>
+<td>Gemini 4 Hydrogen</td>
+<td><code>google-ai-ultra/gemini-4-hydrogen</code></td>
+<td><code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code></td>
+<td><code>high</code></td>
+</tr>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td><code>google-ai-ultra/gemini-4-carbon</code></td>
+<td><code>low</code>、<code>medium</code>、<code>high</code></td>
+<td><code>medium</code></td>
+</tr>
+<tr>
+<td>Gemini 3.5 Flash-Lite</td>
+<td><code>google-ai-ultra/gemini-3.5-flash-lite</code></td>
+<td><code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code></td>
+<td><code>low</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>每种模型都支持文本和图像，具有 1,048,576 个 token 的上下文窗口，最多可输出 65,536 个 token。Flash-Lite 无法关闭思考。此套餐仅提供这四种模型；如需使用其他模型，请使用 Gemini API 密钥。</p>
+<p>如果没有更早设置的 <code>smol</code> 默认值，后台工作会使用套餐中的 Flash-Lite，其消耗共享额度的速度比 Gemini 4 模型慢。</p>
+<p>omp 显示的套餐请求费用，是相同 token 数量使用 Gemini API 密钥时的费用；这些费用由套餐额度承担。</p>
+<p><strong>每月额度</strong></p>
+<p>额度按滚动月度周期续订。输入、输出和思考 token 都会计入额度，缓存输入按较低费率计费，因此较大型的推理模型会比 Flash-Lite 更快消耗额度。另有较短时长的每分钟限额；omp 会等待限额解除并自行重试。</p>
+<p>额度用尽后，omp 会停止向该账户的所有套餐模型发送请求，并显示：</p>
+<blockquote>
+<p>你已用完 Google AI Ultra 在第三方应用中的每月额度；额度将在 <code>&lt;time&gt;</code> 重置。套餐中的所有 Gemini 模型共用此额度：请使用 Gemini API 密钥 (GEMINI_API_KEY)，或在 Antigravity (<a href="https://antigravity.google/">https://antigravity.google/</a>) 中继续使用每周 Google AI Ultra 限额。</p>
+</blockquote>
+<p>切换到其他套餐模型无济于事，因为它们共用额度。请使用 Gemini API 密钥、在 <a href="https://antigravity.google/">Antigravity</a> 中继续，或等待额度重置。Google 报告重置时间后，该时间就会显示出来。</p>
+<p><strong>同时使用套餐和 API 密钥</strong></p>
+<p><code>google-ai-ultra/*</code> 模型通过套餐运行，<code>google/*</code> 模型通过 API 密钥运行。omp 不会自行将套餐请求转到你的密钥。若要允许这样做，请添加<a href="roles.html#configure-retry-fallback-chains">重试回退链</a>：</p>
+<pre><code class="language-yaml">retry:
+  fallbackChains:
+    &quot;google-ai-ultra/*&quot;:
+      - google/*
+</code></pre>
+<p><strong>在另一台计算机上登录</strong></p>
+<p>Google 会让浏览器跳转回运行浏览器的计算机上的 <code>127.0.0.1</code>。如果 omp 在其他位置运行，例如通过 SSH 运行，该页面将无法加载；这是正常现象。复制页面的完整地址，并将其粘贴到提示词 <strong>粘贴浏览器中的地址（或显示的代码）</strong>。此提示词也接受仅输入代码。</p>
+<p>Google 会将每次登录绑定到登录计算机上创建的密钥。因此，即使使用身份验证代理，登录信息也会保留在该计算机的 <code>agent.db</code> 中，复制登录信息也无法使用。请在每台计算机上分别登录。</p>
+<p><strong>保持登录状态</strong></p>
+<p>Google 结束登录状态时，omp 会将该账户登出，并要求你重新登录：</p>
+<blockquote>
+<p>使用 Google 登录（AI Ultra）的账户 <code>&lt;email&gt;</code> 已自动登出。运行 /login 重新登录。</p>
+</blockquote>
+<p><strong>登出或断开连接</strong></p>
+<p>运行 <code>/logout google-ai-ultra</code> 并选择账户：</p>
+<ul>
+<li><strong>在此设备上登出</strong>（<code>Enter</code>）仅从这台计算机移除登录信息。</li>
+<li><strong>断开 Google 账户连接</strong>（<code>F5</code>）还会在 Google 端撤销 omp 的访问权限，适用于所有设备。</li>
+<li><strong>Google 账户连接</strong>（<code>F6</code>）会打开 Google 页面，你也可以在此移除 omp。</li>
+</ul>
+<p>如果 Google 当时无法撤销访问权限，omp 仍会移除登录信息，并引导你前往 Google 账户连接页面。</p>
+<p><strong>错误</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>omp 提示</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在 omp 中使用 Google AI Ultra 套餐需要有效的 Google AI Ultra 订阅。</td>
+<td>确认你登录的是正确的账号、<a href="https://ai.dev/ultra">在 ai.dev/ultra 升级</a>，或使用 Gemini API 密钥。如果套餐在登录过程中到期，也会显示此提示。</td>
+</tr>
+<tr>
+<td>此 Google 账号的 Google AI Ultra 套餐未启用</td>
+<td>你在登录时拒绝了 Gemini 权限，或在 Google 账号的关联设置中移除了该权限。运行 <code>/login google-ai-ultra</code> 并授予权限。</td>
+</tr>
+<tr>
+<td>模型 <code>&lt;model&gt;</code> 不支持按用户配额发起的请求</td>
+<td>套餐不涵盖该模型或请求所用的某项功能。请选择套餐中的其他模型，或使用 Gemini API 密钥。</td>
+</tr>
+<tr>
+<td>Google 目前已关闭通过 omp 登录访问 Gemini 的权限</td>
+<td>重新登录也无济于事。请稍后重试，或使用 Gemini API 密钥。</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>隐私</strong></p>
+<p>登录凭据保留在你的电脑上，密封存储在 <code>agent.db</code> 中；如果操作系统提供钥匙串密钥，就用该密钥进行保护。omp 会将套餐请求直接发送给 Google。套餐请求遵循 Google 的 <a href="https://ai.google.dev/gemini-api/terms#unpaid-services">Gemini API 免费服务条款</a>；若要适用付费服务的数据条款，请使用 Gemini API 密钥。<a href="https://stencil.so/legal/privacy">隐私政策</a>说明了 omp 如何处理 Google 用户数据。</p>
+<h3 id="gemini-api-key">Gemini API 密钥</h3>
+<ol>
+<li>在 <a href="https://aistudio.google.com/apikey">Google AI Studio</a> 中创建密钥。</li>
+<li>导出 <code>GEMINI_API_KEY</code>，或运行 <code>/login</code>，选择 <strong>Google (Google AI Ultra plan or Gemini API key)</strong>，再选择 <strong>Gemini API key</strong>，然后粘贴密钥。<code>/login google</code> 可直接进入该选项。</li>
+<li>使用 <code>omp models google</code> 验证接入方式。</li>
+</ol>
+<p>omp 保存粘贴的密钥时不会发送测试请求，因此密钥输错要到第一次请求时才会显现。使用密钥时，omp 会获取 Google 的最新模型列表，因此无需更新 omp 即可看到新的 Gemini 模型。</p>
+<h3 id="antigravity-cli">Antigravity CLI</h3>
+<p><code>antigravity-cli</code> 使用你的 Antigravity 登录凭据，通过智能体客户端协议运行 Google 的 Antigravity CLI（<code>agy</code>），从而提供你的 Antigravity 账号可用的 Gemini、Claude 和 GPT-OSS 模型。使用 <code>omp models antigravity-cli</code> 列出这些模型。</p>
+<ul>
+<li><code>/login antigravity-cli</code> 会先显示一则有关 Google 第三方智能体指南的提示。接受提示后，使用 Google 账号登录，再粘贴授权码或回调 URL。</li>
+<li>omp 会从 Google 下载 <code>agy</code> 并保持其为最新版本；若要使用自己的二进制文件，请设置 <code>PI_AGY_PATH</code>。<code>nc</code>（netcat）必须位于 <code>PATH</code> 中。</li>
+<li>omp 单独保存自己的 <code>agy</code> 登录凭据，与本机安装的 Antigravity 使用的凭据分开。</li>
+<li>omp 会将每个会话的 <code>agy</code> 对话保存到磁盘，因此重启或切换到另一个已登录的账号后，可以从中断处继续。omp 每天清理一次闲置满 14 天的对话；恢复较早的会话时，则会重放其对话记录。若要保留这些对话，请在配置文件中设置 <code>providers.antigravity-cli.conversationSweep: false</code>。更新 <code>agy</code> 后，omp 还会删除比上一版本更早的已下载版本。</li>
+</ul>
+<h3 id="vertex-ai">Vertex AI</h3>
+<p><code>google-vertex</code> 的费用计入你的 Google Cloud 项目。它需要凭据、项目和位置：</p>
+<ul>
+<li>凭据：<code>GOOGLE_APPLICATION_CREDENTIALS</code>、<code>gcloud auth application-default login</code>，或 GCE 或 Cloud Run 服务账号。<code>GOOGLE_CLOUD_API_KEY</code> 可替代这三种方式。</li>
+<li>项目：<code>GOOGLE_CLOUD_PROJECT</code>。位置：<code>GOOGLE_CLOUD_LOCATION</code>。</li>
+</ul>
+<p>即使你的凭据尚不可用，目录也可能列出 Vertex 模型，因此请使用 <code>omp models google-vertex</code> 进行验证。Vertex 也提供 Claude 模型。<a href="env.html">环境变量</a>列出了所有受支持的变量名。</p>
+<h2 id="openai">OpenAI</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>接入方式</th>
+<th>服务提供商 ID</th>
+<th>配置</th>
+<th>默认模型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ChatGPT 订阅</td>
+<td><code>openai-codex</code></td>
+<td><code>/login openai-codex</code></td>
+<td><code>gpt-6.1-sol</code></td>
+</tr>
+<tr>
+<td>ChatGPT，无头登录</td>
+<td><code>openai-codex-device</code>，存储为 <code>openai-codex</code></td>
+<td><code>/login openai-codex-device</code></td>
+<td><code>gpt-6.1-sol</code></td>
+</tr>
+<tr>
+<td>API 密钥</td>
+<td><code>openai</code></td>
+<td><code>OPENAI_API_KEY</code></td>
+<td><code>gpt-6.1-sol</code></td>
+</tr>
+<tr>
+<td>Azure OpenAI</td>
+<td><code>azure</code></td>
+<td><code>AZURE_OPENAI_API_KEY</code> 和一个端点</td>
+<td><code>gpt-5.5</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="chatgpt-subscription">ChatGPT 订阅</h3>
+<ol>
+<li>运行 <code>/login</code> 并选择 <strong>ChatGPT Plus/Pro (Codex Subscription)</strong>，或运行 <code>/login openai-codex</code>。</li>
+<li>在浏览器中登录并选择工作区。</li>
+<li>浏览器会重定向到 <code>localhost:1455</code>。OpenAI 只接受这个地址，因此该端口必须空闲；如果端口已被占用，omp 会在打开浏览器前停止。</li>
+</ol>
+<p>在远程机器上，或浏览器回调失败时，请使用设备登录：选择 <strong>ChatGPT Plus/Pro (Codex, headless/device)</strong> 或运行 <code>/login openai-codex-device</code>，然后打开 <code>https://auth.openai.com/codex/device</code>，输入 omp 显示的验证码。这种方式保存的仍是同一个 <code>openai-codex</code> 账号。</p>
+<p>有些模型需要付费套餐（不包括 Free 或 Go），而 <code>-spark</code> 模型需要 Pro。如果有多个账号，omp 会将模型请求发给套餐支持该模型的账号。</p>
+<p><strong>多个工作区。</strong> 每个 ChatGPT 工作区都视为独立账号。再次运行 <code>/login openai-codex</code> 并选择另一个工作区；当一个账号达到用量上限时，omp 会轮换到下一个账号。Spark 模型单独计量，因此用完其额度不会影响其他模型。</p>
+<p><strong>用量和限制</strong></p>
+<ul>
+<li>达到套餐用量上限时，omp 会提示：<strong>你已达到 ChatGPT 用量上限（Plus 套餐）。请在约 N 分钟后重试。</strong></li>
+<li><code>/usage</code> 和 <code>omp usage</code> 会显示 5 小时和每周用量窗口、Spark 用量，以及工作区的支出上限（如有）。</li>
+<li><code>omp usage reset</code> 会列出为每个账号保存的速率限制重置次数；<code>omp usage reset codex/&lt;id&gt;</code> 会消耗一次。</li>
+<li>如果模型支持 OpenAI 的更快服务层级，<code>/fast</code> 和 <code>/ultrafast</code> 会请求使用这些层级；这会更快地消耗套餐额度。如果处理某个轮次的账号拒绝使用该层级，omp 会以标准速度重试该轮次。</li>
+</ul>
+<p><code>/logout openai-codex</code> 会从此机器上移除登录凭据。</p>
+<h3 id="api-key">API 密钥</h3>
+<p>导出 <code>OPENAI_API_KEY</code>；<code>openai</code> 中没有 <code>/login</code> 条目。<code>OPENAI_BASE_URL</code> 可覆盖基础 URL。</p>
+<h3 id="azure-openai">Azure OpenAI</h3>
+<p>设置 <code>AZURE_OPENAI_API_KEY</code> 和一个端点：</p>
+<ul>
+<li><code>AZURE_OPENAI_BASE_URL</code>，或者使用 <code>AZURE_OPENAI_RESOURCE_NAME</code> 来构建 <code>https://&lt;resource&gt;.openai.azure.com/openai/v1</code>。</li>
+<li>当部署名称与模型 ID 不同时，设置 <code>AZURE_OPENAI_DEPLOYMENT_NAME_MAP</code>，例如 <code>gpt-5.5=my-deployment</code>。</li>
+<li>当需要使用 <code>v1</code> 以外的版本时，设置 <code>AZURE_OPENAI_API_VERSION</code>。</li>
+</ul>
+<p>如果没有端点，omp 会停止并提示：<strong>必须提供 Azure OpenAI 基础 URL。</strong> 使用 <code>omp models azure</code> 验证接入方式。</p>
+<h2 id="anthropic">Anthropic</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>接入方式</th>
+<th>服务提供商 ID</th>
+<th>配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude 订阅</td>
+<td><code>anthropic</code></td>
+<td><code>/login anthropic</code></td>
+</tr>
+<tr>
+<td>Claude 订阅，有效期为 1 年的令牌</td>
+<td><code>anthropic-long-lived</code>，存储为 <code>anthropic</code></td>
+<td><code>/login anthropic-long-lived</code></td>
+</tr>
+<tr>
+<td>API 密钥</td>
+<td><code>anthropic</code></td>
+<td><code>ANTHROPIC_API_KEY</code></td>
+</tr>
+<tr>
+<td>Microsoft Foundry</td>
+<td><code>anthropic</code></td>
+<td><code>CLAUDE_CODE_USE_FOUNDRY=1</code>、<code>ANTHROPIC_FOUNDRY_API_KEY</code> 和 <code>FOUNDRY_BASE_URL</code></td>
+</tr>
+<tr>
+<td>Amazon Bedrock</td>
+<td><code>amazon-bedrock</code></td>
+<td>AWS 凭据和区域</td>
+</tr>
+<tr>
+<td>Vertex AI</td>
+<td><code>google-vertex</code></td>
+<td>Google Cloud 凭据，参见 Google 一节</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>anthropic</code> 的默认模型是 <code>claude-opus-5-6</code>。</p>
+<h3 id="claude-subscription">Claude 订阅</h3>
+<p>使用 Claude Pro、Max、Team 或 Enterprise 套餐。</p>
+<ol>
+<li>运行 <code>/login</code> 并选择 <strong>Anthropic (Claude Pro/Max)</strong>，或运行 <code>/login anthropic</code>。</li>
+<li>在浏览器中授权访问。如果你加入了多个组织，请在授权页面上选择一个。</li>
+<li>如果浏览器无法访问此机器，请在 omp 提示时粘贴最终重定向 URL 或授权码。</li>
+</ol>
+<p>浏览器会重定向到此机器的 54545 端口；<code>PI_ANTHROPIC_OAUTH_CALLBACK_PORT</code> 可更改该端口。</p>
+<p><strong>保持登录。</strong> Anthropic 的订阅登录会在登录 30 天后失效，刷新不会延长有效期。<code>omp usage</code> 会在最后 7 天内发出提醒；届时请再次运行 <code>/login anthropic</code>。如果希望登录有效期为一年，请改选 <strong>Anthropic (Claude Pro/Max, 1-year token)</strong>。该令牌不会刷新，也无法通过 Anthropic 的 Files API 上传文件。两种登录方式会相互替换。</p>
+<p><strong>多个账号。</strong> 每个组织都视为一个独立账号，因此同一邮箱下的 Team 席位和个人 Max 套餐算作两个账号。再次运行 <code>/login anthropic</code>，然后选择另一个组织。omp 会根据剩余额度在各账号之间分配任务，<code>/logout</code> 会列出每个账号及其组织名称。</p>
+<p><strong>用量和限额</strong></p>
+<ul>
+<li><code>/usage</code> 和 <code>omp usage</code> 会显示你的套餐（例如 Max 20x），以及 5 小时、每周、各模型每周和额外用量的计量指标。</li>
+<li><code>omp usage reset</code> 会列出每个账号已保存的速率限制重置次数；<code>omp usage reset &lt;provider&gt;/&lt;id&gt;</code> 会消耗一次。</li>
+<li>当你的订阅达到会话限额且 Anthropic 提供低优先级服务时，<code>/slow on</code> 可让你以低优先级继续工作。每周限额仍然适用，响应可能会在等待空闲容量时暂停。</li>
+<li><code>/fast</code> 会为支持的 Claude 模型启用 Anthropic 的快速模式。此模式不适用于 Bedrock 或 Vertex。</li>
+</ul>
+<p><code>/logout anthropic</code> 会从本机移除登录信息。</p>
+<h3 id="api-key-1">API 密钥</h3>
+<p>导出 <code>ANTHROPIC_API_KEY</code>。<code>/login anthropic</code> 仅用于订阅登录，不会提示输入密钥。<code>ANTHROPIC_OAUTH_TOKEN</code> 则接受订阅令牌，且优先于 API 密钥。已保存的订阅登录优先于这两个变量，而在 <code>models.yml</code> 中固定指定的密钥又优先于该登录；请参阅<a href="secrets.html#which-credential-wins">凭据与机密信息</a>。</p>
+<h3 id="microsoft-foundry">Microsoft Foundry</h3>
+<p>设置 <code>CLAUDE_CODE_USE_FOUNDRY=1</code>，将你的 Foundry 密钥填入 <code>ANTHROPIC_FOUNDRY_API_KEY</code>，并让 <code>FOUNDRY_BASE_URL</code> 指向你的 Foundry 端点。要使用双向 TLS，请同时设置 <code>CLAUDE_CODE_CLIENT_CERT</code> 和 <code>CLAUDE_CODE_CLIENT_KEY</code>；<code>NODE_EXTRA_CA_CERTS</code> 用于添加 CA。请参阅<a href="env.html">环境变量</a>。</p>
+<h2 id="connect-other-providers">连接其他服务提供商</h2>
+<h3 id="sign-in-with-oauth-or-a-coding-plan">使用 OAuth 或编程套餐登录</h3>
+<p>在会话中运行 <code>/login</code>，浏览所有支持登录的服务提供商。同一家厂商的多个套餐或区域共用一个菜单项（例如，<strong>Kimi</strong> 下包含 Kimi Code Global、Kimi Code China 和 Moonshot API）。也可以直接跳转到某个服务提供商：</p>
+<pre><code class="language-text">/login kiro
+</code></pre>
+<p>在 shell 中运行 <code>omp login</code>（或 <code>omp login &lt;provider&gt;</code>）。如果浏览器回调无法访问远程主机，omp 会提示你以 <code>/login &lt;value&gt;</code> 的形式粘贴最终的重定向 URL 或代码。再次运行 <code>/login &lt;provider&gt;</code> 可添加其他账号或工作区；omp 会在它们之间自动轮换。</p>
+<p>登录后，验证并选择一个模型：</p>
+<pre><code class="language-sh">omp models kiro
+omp --model kiro/auto
+</code></pre>
+<p>使用 <code>/logout</code> 或 <code>/logout &lt;provider&gt;</code> 移除已保存的凭据。</p>
+<h3 id="use-an-api-key">使用 API 密钥</h3>
+<p>启动 omp 前，先导出服务提供商的密钥：</p>
+<pre><code class="language-sh">OPENROUTER_API_KEY=sk-or-... omp --model openrouter/openai/gpt-5.5
+</code></pre>
+<p>许多使用密钥的服务提供商也会出现在 <code>/login</code> 中，可按引导输入并验证密钥。若不想编辑 shell 启动文件，可将密钥放在 <code>.env</code> 文件中（<code>&lt;project&gt;/.env</code>、<code>~/.omp/agent/.env</code>、<code>~/.omp/.env</code> 或 <code>~/.env</code>）。切勿提交含有机密信息的 <code>.env</code> 文件。</p>
+<p>如果同一服务提供商有多个凭据（例如同时有 <code>/login</code> 会话和环境变量），omp 会遵循固定的优先级顺序。有关完整的优先级规则、<code>.env</code> 的加载顺序以及凭据的存储方式，请参阅<a href="secrets.html#which-credential-wins">凭据与机密信息</a>。</p>
+<h3 id="use-a-local-engine">使用本地引擎</h3>
+<p>omp 会自动探测以下本地运行时，无需登录或配置文件：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>服务提供商 ID</th>
+<th>默认端点</th>
+<th>覆盖设置</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ollama</code></td>
+<td><code>http://127.0.0.1:11434</code></td>
+<td>先尝试 <code>OLLAMA_BASE_URL</code>，再尝试 <code>OLLAMA_HOST</code></td>
+<td>默认无需密钥</td>
+</tr>
+<tr>
+<td><code>llama.cpp</code></td>
+<td><code>http://127.0.0.1:8080</code></td>
+<td><code>LLAMA_CPP_BASE_URL</code></td>
+<td>除非服务器要求身份验证，否则无需密钥</td>
+</tr>
+<tr>
+<td><code>lm-studio</code></td>
+<td><code>http://127.0.0.1:1234/v1</code></td>
+<td><code>LM_STUDIO_BASE_URL</code></td>
+<td>默认无需密钥</td>
+</tr>
+<tr>
+<td><code>apple</code></td>
+<td>在 macOS arm64 上于进程内运行</td>
+<td>—</td>
+<td>启用 Apple Intelligence 后会提供 <code>apple/on-device</code>；使用 <code>--model apple/on-device</code> 或 <code>/model</code> 主动启用</td>
+</tr>
+</tbody></table>
+</div>
+<p>先启动本地引擎并加载模型，然后检查 omp 发现了哪些模型：</p>
+<pre><code class="language-sh">omp models ollama
+omp --model ollama/&lt;model-id&gt;
+</code></pre>
+<p><code>vllm</code> 也是内置的；如果你的服务器未以无需身份验证的本地端点形式开放，请对其进行配置或身份验证。在 <code>models.yml</code> 中添加相同 ID 的服务提供商会取代自动发现。</p>
+<h3 id="add-a-custom-endpoint">添加自定义端点</h3>
+<p>将兼容 OpenAI、兼容 Anthropic 或自托管的端点添加到 <code>~/.omp/agent/models.yml</code>：</p>
+<pre><code class="language-yaml">providers:
+  my-gateway:
+    baseUrl: https://gateway.example.com/v1
+    api: openai-completions
+    apiKey: MY_GATEWAY_API_KEY
+    models:
+      - id: fast-chat
+        name: Fast Chat
+        contextWindow: 128000
+        maxTokens: 8192
+</code></pre>
+<p><code>apiKey</code> 会先读取同名环境变量，若不存在则使用字面文本；加上 <code>!</code> 前缀即可运行 shell 命令。无需密钥的端点请使用 <code>auth: none</code>。有关通信协议 API、动态发现、请求标头和模型覆盖设置，请参阅<a href="custom-models.html">自定义模型与本地模型</a>。</p>
+<h2 id="hide-or-restrict-providers">隐藏或限制服务提供商</h2>
+<p>在 <code>~/.omp/agent/config.yml</code> 或 <code>&lt;project&gt;/.omp/config.yml</code> 中的 <code>disabledProviders</code> 列出服务提供商 ID，即可隐藏这些服务提供商的所有模型，而不删除其凭据：</p>
+<pre><code class="language-yaml">disabledProviders:
+  - ollama
+  - path: ~/work/client-a
+    providers:
+      - openrouter
+</code></pre>
+<p>项目中的 <code>disabledProviders</code> 数组会整体替换全局数组，而不是追加到其中；如果两者都要保留，请在项目文件中重复列出全局条目。</p>
+<blockquote>
+<p><strong>注意：</strong> <code>disabledProviders</code> 与配置发现来源（<code>native</code>、<code>claude</code>、<code>codex</code>、<code>agents</code>、<code>opencode</code>）共用同一个 ID 列表。禁用 <code>claude</code> 会停止发现 <code>.claude/</code> 文件，而不是禁用 Anthropic 模型（<code>anthropic</code>）。</p>
+</blockquote>
+<p>检查可用模型时可使用以下命令：</p>
+<pre><code class="language-sh">omp models                 # all currently selectable models
+omp models find sonnet     # search by provider, model ID, or name
+omp models refresh         # force fresh online discovery
+</code></pre>
+<h2 id="supported-providers">支持的服务提供商</h2>
+<p>登录后运行 <code>omp models</code>，可查看本机当前的列表。以下按类别列出了所有内置模型服务提供商的 ID：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>服务提供商 ID</th>
+<th>常用配置方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主流 API</td>
+<td><code>anthropic</code>, <code>openai</code>, <code>google</code>, <code>deepseek</code>, <code>groq</code>, <code>mistral</code>, <code>openrouter</code>, <code>xai</code></td>
+<td>API 密钥；<code>anthropic</code>、<code>google</code>、<code>mistral</code>、<code>openrouter</code>、<code>deepseek</code> 和 <code>xai</code> 也支持 <code>/login</code> 流程</td>
+</tr>
+<tr>
+<td>订阅与 OAuth</td>
+<td><code>openai-codex</code>, <code>google-ai-ultra</code>, <code>antigravity-cli</code>, <code>github-copilot</code>, <code>cursor</code>, <code>kiro</code>, <code>devin</code>, <code>cline-pass</code>, <code>commandcode</code>, <code>firepass</code>, <code>kimi-code-global</code>, <code>kimi-code</code>, <code>muse-code</code>, <code>ollama-cloud</code>, <code>qwen-portal</code>, <code>xai-oauth</code></td>
+<td><code>/login &lt;provider&gt;</code>（其中几个也接受 API 密钥；请参阅下文的注意事项）</td>
+</tr>
+<tr>
+<td>编程与令牌套餐</td>
+<td><code>aiand</code>, <code>alibaba-coding-plan</code>, <code>alibaba-token-plan</code>, <code>minimax-code</code>, <code>minimax-code-cn</code>, <code>umans</code>, <code>xiaomi</code>, <code>xiaomi-token-plan-ams</code>, <code>xiaomi-token-plan-cn</code>, <code>xiaomi-token-plan-sgp</code>, <code>zai</code>, <code>zhipu-coding-plan</code></td>
+<td><code>/login &lt;provider&gt;</code> 或套餐对应的环境变量</td>
+</tr>
+<tr>
+<td>Git 托管平台助手</td>
+<td><code>gitlab-duo</code>, <code>gitlab-duo-agent</code></td>
+<td><code>/login &lt;provider&gt;</code> 或 <code>GITLAB_TOKEN</code></td>
+</tr>
+<tr>
+<td>托管推理 API</td>
+<td><code>abliteration</code>, <code>aimlapi</code>, <code>arkanecloud</code>, <code>baseten</code>, <code>cerebras</code>, <code>charm-hyper</code>, <code>chutes</code>, <code>coralbricks</code>, <code>coreweave</code>, <code>deepinfra</code>, <code>fireworks</code>, <code>gmi-cloud</code>, <code>helmcode</code>, <code>huggingface</code>, <code>inception</code>, <code>meta</code>, <code>minimax</code>, <code>modal</code>, <code>modular</code>, <code>moonshot</code>, <code>nanogpt</code>, <code>novita</code>, <code>nvidia</code>, <code>otari</code>, <code>qianfan</code>, <code>refuseless</code>, <code>sakana</code>, <code>sambanova</code>, <code>scaleway</code>, <code>siliconflow</code>, <code>siliconflow-cn</code>, <code>singularityapi-dev</code>, <code>singularityapi-tech</code>, <code>snowflake</code>, <code>stepfun</code>, <code>synthetic</code>, <code>together</code>, <code>venice</code>, <code>verda</code>, <code>wafer-serverless</code>, <code>yolo-auto</code></td>
+<td>服务提供商的 API 密钥；大多数也支持引导式 <code>/login &lt;provider&gt;</code></td>
+</tr>
+<tr>
+<td>决策（评判）服务提供商</td>
+<td><code>cloudflare-workers-ai</code>, <code>liquid</code>, <code>nace</code>, <code>typesafe</code></td>
+<td><code>/login &lt;provider&gt;</code> 或 API 密钥；为 <code>judge</code> 角色分配模型</td>
+</tr>
+<tr>
+<td>网关与聚合服务</td>
+<td><code>bifrost</code>, <code>cloudflare-ai-gateway</code>, <code>kilo</code>, <code>litellm</code>, <code>opencode-go</code>, <code>opencode-zen</code>, <code>vercel-ai-gateway</code>, <code>zenmux</code></td>
+<td>网关密钥，以及所需的基础 URL 或账号/网关 ID</td>
+</tr>
+<tr>
+<td>云身份验证方式</td>
+<td><code>amazon-bedrock</code>, <code>bedrock-mantle</code>, <code>azure</code>, <code>google-vertex</code></td>
+<td>云凭据，以及区域、项目或端点变量</td>
+</tr>
+<tr>
+<td>本地与设备端</td>
+<td><code>apple</code>, <code>llama.cpp</code>, <code>lm-studio</code>, <code>ollama</code>, <code>vllm</code></td>
+<td>启动本地运行时（或在 macOS arm64 上主动启用 <code>apple/on-device</code>）</td>
+</tr>
+</tbody></table>
+</div>
+<p>每个服务提供商的确切环境变量名称均列在<a href="env.html">环境变量</a>中。</p>
+<h2 id="provider-caveats">服务提供商注意事项</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>服务提供商或系列</th>
+<th>注意事项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kimi / Moonshot</td>
+<td>三条独立的接入路径，各用各的密钥：<code>kimi-code-global</code>（Kimi Code 全球版，使用 <code>KIMI_CODE_GLOBAL_API_KEY</code> 或设备登录）、<code>kimi-code</code>（中国大陆版，使用 <code>KIMI_API_KEY</code> 或设备登录）和 <code>moonshot</code>（Moonshot API，使用 <code>MOONSHOT_API_KEY</code>）。这三条路径在 <code>/login</code> 中均归在 <strong>Kimi</strong> 下。</td>
+</tr>
+<tr>
+<td>Kiro</td>
+<td><code>/login kiro</code> 支持 AWS IAM Identity Center（包括 GovCloud）、AWS Builder ID、Google/GitHub 设备登录（可通过 SSH 使用）以及 <code>ksk_…</code> API 密钥（<code>KIRO_API_KEY</code>）。如果无法根据 API 密钥自动确定唯一的区域，请设置 <code>KIRO_API_REGION</code>。模型按账户发现；默认选择器为 <code>kiro/auto</code>。</td>
+</tr>
+<tr>
+<td>Devin</td>
+<td><code>/login</code> 将浏览器登录（<code>devin</code>）、CLI 凭据（<code>devin-cli</code>）和 Windsurf Enterprise（<code>devin-windsurf</code>）归为一组。每个组织都视为一个独立账户。</td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td><code>MISTRAL_API_KEY</code> 使用控制台的按量付费额度。<code>/login mistral</code> 通过浏览器登录，并签发一个与 Mistral Vibe Code 套餐配额绑定的密钥。</td>
+</tr>
+<tr>
+<td>xAI</td>
+<td><code>xai</code> 是付费 API 密钥接入路径（<code>XAI_API_KEY</code>）。<code>xai-oauth</code> 是 SuperGrok / X Premium+ 账户接入路径（<code>XAI_OAUTH_TOKEN</code> 或 <code>/login xai-oauth</code>）。</td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td>使用 GitHub 的设备授权流程。企业用户必须在其 Enterprise 主机上进行身份验证；omp 会将该主机与凭据一同存储。</td>
+</tr>
+<tr>
+<td>GitLab Duo</td>
+<td><code>gitlab-duo</code> 是非智能体接入路径；<code>gitlab-duo-agent</code> 是 Duo Agent 接入路径。两者均接受 <code>GITLAB_TOKEN</code>，但模型目录和请求路径各不相同。</td>
+</tr>
+<tr>
+<td>Z.AI / Zhipu</td>
+<td><code>/login zai</code> 验证全球版编程套餐的密钥；<code>zai-coding-plan</code> 将其签发的凭据存储在 <code>zai</code>（<code>zai/&lt;model&gt;</code>）下。<code>zhipu-coding-plan</code> 是国内版编程套餐。对于使用 BigModel 标准账户余额的密钥（<code>https://open.bigmodel.cn/api/paas/v4</code>），请在 <code>models.yml</code> 中定义自定义服务提供商。</td>
+</tr>
+<tr>
+<td>SingularityAPI</td>
+<td><code>singularityapi-dev</code> 是按量付费网关（<code>SINGULARITYAPI_DEV_API_KEY</code>）。<code>singularityapi-tech</code> 是 DeepSeek 预留通道网关（<code>SINGULARITYAPI_TECH_API_KEY</code>），如果没有有效的预留名额，就会返回 <code>403</code>。密钥不可混用。</td>
+</tr>
+<tr>
+<td>Amazon Bedrock</td>
+<td><code>amazon-bedrock</code> 使用 AWS 凭据链和区域（或 <code>AWS_BEARER_TOKEN_BEDROCK</code>）。<code>bedrock-mantle</code> 是独立的接入路径，接受 <code>AWS_BEARER_TOKEN_BEDROCK</code> 或 SigV4 凭据。</td>
+</tr>
+<tr>
+<td>Snowflake</td>
+<td><code>/login snowflake</code> 使用账户标识符在浏览器中进行 OAuth 认证。若要通过环境变量进行认证，请同时设置 <code>SNOWFLAKE_PAT</code> 和 <code>SNOWFLAKE_ACCOUNT</code>。</td>
+</tr>
+<tr>
+<td>Cloudflare</td>
+<td><code>cloudflare-ai-gateway</code> 需要网关令牌、<code>CLOUDFLARE_ACCOUNT_ID</code> 和 <code>CLOUDFLARE_GATEWAY_ID</code>（<code>/login cloudflare-ai-gateway</code> 会存储这三项）。<code>cloudflare-workers-ai</code> 提供 Clef <code>judge</code> 模型，需要同时提供 <code>CLOUDFLARE_API_TOKEN</code> 和 <code>CLOUDFLARE_ACCOUNT_ID</code>。</td>
+</tr>
+<tr>
+<td>ClinePass &amp; Command Code</td>
+<td><code>/login cline-pass</code>（<code>CLINE_API_KEY</code>）会发现免费模型和订阅模型，并在 <code>/usage</code> 中报告配额时间窗口。<code>/login commandcode</code>（<code>COMMAND_CODE_API_KEY</code>）会自动将 Claude、GPT 等模型的请求路由到与各自协议匹配的端点。</td>
+</tr>
+<tr>
+<td>本地引擎</td>
+<td>如果同一服务提供商 ID 已在 <code>models.yml</code> 中配置，或已列在 <code>disabledProviders</code> 中，则会跳过自动发现。<code>apple/on-device</code> 不会被自动选中，因为其上下文窗口容纳不下完整的默认提示词。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务提供商已锁定，或未出现在 <code>omp models</code> 中</td>
+<td>在 <code>/login</code> 中核验凭据，并检查 <code>omp config get disabledProviders</code>。即使凭据有效，已禁用的服务提供商也不会显示。</td>
+</tr>
+<tr>
+<td>登录成功，但模型缺失或未更新</td>
+<td>先运行 <code>omp models refresh</code>，再运行 <code>omp models &lt;provider&gt;</code>。动态模型目录因套餐、工作区和区域而异。</td>
+</tr>
+<tr>
+<td>使用了错误的密钥或账户</td>
+<td>查看<a href="secrets.html#which-credential-wins">凭据优先级</a>：<code>models.yml</code> 密钥或已存储的 <code>/login</code> 账户优先于环境变量。使用 <code>/logout &lt;provider&gt;</code> 移除已存储的账户。</td>
+</tr>
+<tr>
+<td><code>Kiro API key did not resolve to one region</code></td>
+<td>导出 <code>KIRO_API_REGION</code>（例如 <code>us-east-1</code>），然后运行 <code>/login kiro</code> 并选择 <strong>API key</strong>。</td>
+</tr>
+<tr>
+<td>本地引擎未返回任何模型</td>
+<td>确认服务器正在预期的 URL（<code>OLLAMA_BASE_URL</code>、<code>LLAMA_CPP_BASE_URL</code> 或 <code>LM_STUDIO_BASE_URL</code>）上监听，加载至少一个模型，然后运行 <code>omp models refresh</code>。</td>
+</tr>
+<tr>
+<td><code>models.yml</code> 中的自定义服务提供商无法加载</td>
+<td>运行 <code>omp models</code> 查看验证错误。带有 <code>models</code> 的自定义服务提供商需要 <code>baseUrl</code>、一个 <code>api</code> 值，以及 <code>apiKey</code>（或 <code>auth: none</code>）。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="roles.html">模型与角色</a>：为角色分配模型、设置推理强度、保存预设以及配置回退链。</li>
+<li><a href="secrets.html">凭据与机密信息</a>：凭据优先级、<code>.env</code> 加载、加密存储和认证代理。</li>
+<li><a href="custom-models.html">自定义与本地模型</a>：配置 <code>models.yml</code> 服务提供商、通信协议 API 和本地引擎。</li>
+<li><a href="env.html">环境变量</a>：服务提供商 API 密钥和端点环境变量的完整列表。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="memory.html" rel="prev" class="prev">← 记忆</a>
+    <a href="roles.html" rel="next" class="next">模型与角色 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

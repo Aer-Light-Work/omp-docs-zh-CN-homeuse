@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="选择模型、调整思考力度、保存预设、通过内置角色分配工作，并配置回退链。">
+<title>模型与角色 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html" aria-current="page">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 模型与角色</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html" aria-current="page">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 04</span><strong>模型与账户</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>模型与角色</h1>
+    <p class="lede">选择模型、调整思考力度、保存预设、通过内置角色分配工作，并配置回退链。</p>
+  </header>
+  <article class="article"><p>omp 将<strong>由哪个模型处理请求</strong>与<strong>任务如何运行</strong>分开：</p>
+<ul>
+<li><strong>模型</strong>是一个具体的 <code>provider/model-id</code>，例如 <code>anthropic/claude-opus-5-5</code> 或 <code>openai-codex/gpt-6.1-sol</code>。</li>
+<li><strong>角色</strong>是一个有名称的路由槽位，例如 <code>default</code>、<code>smol</code> 或 <code>slow</code>，它会解析到一个模型。功能和子智能体都引用角色，因此更改角色会更新使用它的所有功能和子智能体。</li>
+<li><strong>预设</strong>是角色分配和默认思考级别的命名快照，只需一条命令即可切换。</li>
+</ul>
+<p>子智能体在角色的基础上叠加行为、指令和工具限制；有关如何配置专用子智能体，请参阅<a href="subagents.html">子智能体</a>。</p>
+<p>无需配置角色即可开始使用。服务提供商通过身份验证后，omp 会自动为未分配的内置角色选择可用模型。如果希望质量、延迟、成本或服务提供商路由可预测，可以为角色固定模型。</p>
+<h2 id="quick-actions">快捷操作</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>在会话中</th>
+<th>在 shell 中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开模型中心（模型、角色、轮换顺序、备用选项）</td>
+<td><code>/model</code> 或 <code>Alt+M</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>仅切换当前会话的模型</td>
+<td><code>/switch &lt;model&gt;</code> 或 <code>Alt+P</code></td>
+<td><code>omp --model &lt;selector&gt;</code></td>
+</tr>
+<tr>
+<td>在角色对应的模型间轮换</td>
+<td><code>Ctrl+P</code> / <code>Shift+Ctrl+P</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>更改思考强度</td>
+<td><code>/effort &lt;level&gt;</code> 或 <code>Shift+Tab</code></td>
+<td><code>omp --thinking &lt;level&gt;</code></td>
+</tr>
+<tr>
+<td>切换到已保存的模型预设</td>
+<td><code>/modelpreset switch &lt;name&gt;</code></td>
+<td><code>omp --preset &lt;name&gt;</code></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="switch-models-in-a-session">在会话中切换模型</h2>
+<p>使用 <code>/switch</code>（或 <code>Alt+P</code>）可更改当前对话使用的模型，而不改写已保存的角色分配。<code>/switch</code> 接受精确的 <code>provider/model-id</code>、类似 <code>opus</code> 的模糊名称、类似 <code>@slow</code> 的角色别名，以及可选的思考后缀：</p>
+<pre><code class="language-text">/switch openai-codex/gpt-6.1-sol:high
+/switch @smol
+</code></pre>
+<p>按 <code>Ctrl+P</code> 可在快速轮换的角色中前进一位（按 <code>Shift+Ctrl+P</code> 则后退一位）。默认轮换顺序为 <code>smol</code>、<code>default</code>、<code>slow</code>，任何没有可用模型的角色都会被跳过。可在 <code>/model</code> 的 <strong>Roles</strong> 下更改顺序，也可在 <code>~/.omp/agent/config.yml</code> 中更改：</p>
+<pre><code class="language-yaml">cycleOrder:
+  - default
+  - slow
+  - smol
+</code></pre>
+<p>要直接在提示词编辑器中为单个委派步骤指定模型或角色，请键入 <code>^</code> 打开模型标签补全（例如 <code>^slow</code> 或 <code>^opus:high</code>）。</p>
+<p>如果某个模型支持按需启用更大的上下文窗口，可使用 <code>/extended-context [on|off|status]</code> 在当前会话中切换此功能。</p>
+<h2 id="set-thinking-effort">设置思考强度</h2>
+<p>对于支持推理的模型，使用 <code>/effort</code> 可设置 omp 请求的思考预算，也可使用 <code>Shift+Tab</code> 在可用级别间轮换：</p>
+<pre><code class="language-text">/effort high
+/effort off
+/effort
+</code></pre>
+<p>不带参数运行 <code>/effort</code> 会在 TUI 中打开思考级别选择器（或打印当前级别和可用选项）。常规级别包括 <code>off</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code> 和 <code>auto</code>。如果所选深度不受模型支持，omp 会将其调整为该模型接受的最接近的级别。</p>
+<p>对于支持此功能的 Codex 模型，可使用 <code>/effort persistent</code> 或 <code>omp --model openai-codex/gpt-6.3-astra:persistent</code> 处理长时间运行的任务。Persistent 会要求智能体持续推进工作，直至得到经过验证的结果。主智能体会收到时间提醒，并设有任务截止时间（默认为 24 小时，工作满 12 小时后续期）。这不会延长硬性超时，也不会覆盖停止请求。<code>max</code> 和 <code>auto</code> 均不会选中 Persistent。</p>
+<p>你也可以在每次启动时设置思考强度，或为角色固定思考强度：</p>
+<ul>
+<li>启动参数：<code>omp --thinking xhigh</code></li>
+<li>配置默认值：<code>defaultThinkingLevel</code>（默认 <code>high</code>）</li>
+<li>角色或选择器后缀：<code>openai-codex/gpt-6.1-sol:xhigh</code></li>
+</ul>
+<p>要在不关闭推理的情况下隐藏会话记录中的思考区块，请传入 <code>--hide-thinking</code> 或设置 <code>hideThinkingBlock: true</code>。</p>
+<h2 id="assign-built-in-roles">分配内置角色</h2>
+<p>打开 <code>/model</code>（或按 <code>Alt+M</code>），然后打开 <strong>Roles</strong>，即可查看你显式设置的分配和 omp 的自动选择。</p>
+<ol>
+<li>选择一个角色。</li>
+<li>从可用目录中选择一个模型（锁定的服务提供商会启动 <code>/login</code>）。</li>
+<li>可选择为该角色设置思考级别。</li>
+</ol>
+<p>清除显式分配即可让该角色恢复自动选择。默认情况下，更改会全局保存到 <code>~/.omp/agent/config.yml</code>。设置 <code>modelRoleStorage: project</code> 后，模型中心会在每次更改时询问是全局保存，还是保存到当前项目的 <code>.omp/config.yml</code>（项目文件中未列出的角色继承全局分配）。</p>
+<p>你也可以直接在 YAML 中编辑 <code>modelRoles</code>：</p>
+<pre><code class="language-yaml">modelRoles:
+  default: anthropic/claude-opus-5-5
+  smol: google-ai-ultra/gemini-3.5-flash-lite
+  slow: openai-codex/gpt-6.1-sol:xhigh
+  plan: anthropic/claude-opus-5-5:high
+  task: &quot;@default&quot;
+</code></pre>
+<p>每个角色的值都接受以下形式：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>形式</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>精确选择器</td>
+<td>在保存的配置中优先使用 <code>provider/model-id</code>，确保路由始终一致。</td>
+<td><code>anthropic/claude-opus-5-5</code></td>
+</tr>
+<tr>
+<td>有序列表</td>
+<td>用逗号分隔的选择器按从左到右的顺序尝试，采用第一个可用的匹配项。</td>
+<td><code>anthropic/claude-opus-5-5,openai/gpt-5.5</code></td>
+</tr>
+<tr>
+<td>角色别名</td>
+<td>复用另一个角色（<code>@role</code>；<code>*</code> 表示 <code>@default</code>）。</td>
+<td><code>commit: &quot;@smol&quot;</code></td>
+</tr>
+<tr>
+<td>思考后缀</td>
+<td>每当选中此角色时，使用固定的思考强度。</td>
+<td><code>openai-codex/gpt-6.1-sol:high</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="override-roles-for-one-launch">覆盖单次启动的角色</h3>
+<p>CLI 参数和环境变量可覆盖单次运行的角色，而不更改已保存的配置：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>参数</th>
+<th>环境变量</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>当前会话模型</td>
+<td><code>--model &lt;selector&gt;</code></td>
+<td>—</td>
+<td>启动参数</td>
+</tr>
+<tr>
+<td><code>smol</code></td>
+<td><code>--smol &lt;selector&gt;</code></td>
+<td><code>PI_SMOL_MODEL</code></td>
+<td>参数优先，其次是环境变量，最后是配置或自动选择</td>
+</tr>
+<tr>
+<td><code>slow</code></td>
+<td><code>--slow &lt;selector&gt;</code></td>
+<td><code>PI_SLOW_MODEL</code></td>
+<td>参数优先，其次是环境变量，最后是配置或自动选择</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td><code>--plan &lt;selector&gt;</code></td>
+<td><code>PI_PLAN_MODEL</code></td>
+<td>参数优先，其次是环境变量，最后是配置或自动选择</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="all-built-in-roles">所有内置角色</h3>
+<p>聊天角色为交互式会话、后台辅助任务和子智能体提供路由：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>路由到该角色的任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>default</code></td>
+<td>常规交互轮次，也是主会话的默认角色。</td>
+</tr>
+<tr>
+<td><code>smol</code></td>
+<td>快速、低成本的辅助任务，也是 <a href="prewalk.html">Prewalk</a> 的默认移交目标。</td>
+</tr>
+<tr>
+<td><code>slow</code></td>
+<td>可接受较高延迟的复杂推理和审查。</td>
+</tr>
+<tr>
+<td><code>vision</code></td>
+<td>需要视觉模型时的图像检查。</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td><a href="plan.html">计划模式</a>中的架构设计和规划。</td>
+</tr>
+<tr>
+<td><code>commit</code></td>
+<td>生成提交消息。</td>
+</tr>
+<tr>
+<td><code>tiny</code></td>
+<td>生成标题、辅助处理记忆和清理语音内容等极小的后台任务（未分配时沿用 <code>smol</code>）。</td>
+</tr>
+<tr>
+<td><code>memory</code></td>
+<td>辅助提取和整合记忆。</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>智能体未指定其他模型时的常规<a href="subagents.html">子智能体</a>任务。</td>
+</tr>
+<tr>
+<td><code>advisor</code></td>
+<td><a href="advisor.html">顾问</a>使用的独立审查模型（优先寻找另一个能力较强的模型，而不是继承 <code>default</code>）。</td>
+</tr>
+<tr>
+<td><code>widget</code></td>
+<td>为长时间运行的后台任务生成实时状态小组件。</td>
+</tr>
+</tbody></table>
+</div>
+<p>专用能力角色将任务路由到非聊天模型（接受已通过身份验证的服务提供商所提供的相应类型模型）：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>路由到该角色的任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>image</code></td>
+<td>图像生成模型。</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>网页搜索引擎和支持搜索的模型。</td>
+</tr>
+<tr>
+<td><code>speech</code></td>
+<td>文本转语音（<code>tts</code>）模型。</td>
+</tr>
+<tr>
+<td><code>dictation</code></td>
+<td>语音转文本（<code>stt</code>）模型。</td>
+</tr>
+<tr>
+<td><code>judge</code></td>
+<td>供 <code>find</code>、工具拦截器规则以及 <code>eval</code> <code>judge()</code> 使用的快速是非判断模型。</td>
+</tr>
+</tbody></table>
+</div>
+<p>扩展和自定义子智能体也可以引入自定义角色名称。一旦在 <code>modelRoles</code>、<code>cycleOrder</code> 或 <code>modelTags</code> 中引用自定义角色，该角色就会出现在 <code>/model</code> 中。</p>
+<h2 id="save-and-switch-model-presets">保存和切换模型预设</h2>
+<p><strong>模型预设</strong>将完整的 <code>modelRoles</code> 映射和 <code>defaultThinkingLevel</code> 保存到同一个名称下，便于在高推理强度的配置、快速低成本的配置或工作与个人用途分别使用不同服务提供商的配置之间切换。</p>
+<p>保存当前配置：</p>
+<pre><code class="language-text">/modelpreset save deep
+</code></pre>
+<p>在会话中切换预设（或不带参数运行 <code>/modelpreset</code>，从列表中选择）：</p>
+<pre><code class="language-text">/modelpreset switch deep
+/modelpreset list
+/modelpreset delete deep
+</code></pre>
+<p>若要在不修改已保存配置的情况下，使用某个预设启动一个会话，请传入 <code>--preset</code>：</p>
+<pre><code class="language-sh">omp --preset deep &quot;Audit the migration script&quot;
+</code></pre>
+<p>预设名称必须以字母开头，且只能包含字母、数字、<code>-</code> 或 <code>_</code>。<code>/modelpreset save</code> 会将内容写入全局 <code>~/.omp/agent/config.yml</code> 中的 <code>modelPresets</code>；项目配置也可以为该仓库定义预设。</p>
+<h2 id="configure-retry-fallback-chains">配置重试回退链</h2>
+<p>角色分配用于选择你偏好的模型。<strong>重试回退链</strong>会指定在请求失败或触及配额限制时，omp 接下来尝试哪个模型。</p>
+<p>在 <code>/model</code> 的 <strong>Roles</strong> 下配置（在角色下添加回退行，或选择 <strong>New fallback</strong>），也可以在 <code>~/.omp/agent/config.yml</code> 中配置：</p>
+<pre><code class="language-yaml">retry:
+  modelFallback: true
+  fallbackOn: any
+  fallbackRevertPolicy: cooldown-expiry
+  fallbackChains:
+    default:
+      - openai-codex/gpt-6.1-sol
+      - google-ai-ultra/gemini-4-neon
+    &quot;google-ai-ultra/*&quot;:
+      - google/*
+      - google-vertex/*
+</code></pre>
+<p>条目按从上到下的顺序尝试；没有有效凭据或目录匹配项的条目会被跳过。<code>default</code> 链也适用于没有自有链的其他角色。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>作为链键</th>
+<th>作为回退条目</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>角色名称（<code>default</code>、<code>vision</code>）</td>
+<td>保护该角色选定的模型。</td>
+<td>作为条目无效；请指定具体模型或通配符。</td>
+</tr>
+<tr>
+<td><code>provider/model-id</code></td>
+<td>无论角色如何，都保护该确切模型。</td>
+<td>切换到该确切模型；可选的 <code>:level</code> 后缀用于设置推理强度（省略时沿用当前轮次的推理强度）。</td>
+</tr>
+<tr>
+<td><code>provider/*</code></td>
+<td>保护该服务提供商的任意模型。</td>
+<td>保留失败模型 ID，并在指定的服务提供商上尝试该模型。</td>
+</tr>
+<tr>
+<td><code>provider/prefix/*</code></td>
+<td>保护该服务提供商侧前缀下的 ID。</td>
+<td>为不带前缀的模型 ID 添加前缀（例如将 <code>google/gemini-4-neon</code> 改为 <code>openrouter/google/gemini-4-neon</code>）。</td>
+</tr>
+</tbody></table>
+</div>
+<p>默认情况下，omp 会在任何服务提供商错误（<code>retry.fallbackOn: any</code>）时切换，并在冷却时间到期后返回主模型（<code>retry.fallbackRevertPolicy: cooldown-expiry</code>）。如果你希望 omp 在触及订阅硬性上限前切换，请启用 <code>retry.usageAwareFallback: true</code>（参见<a href="usage.html#rotate-across-multiple-accounts">速度、用量与费用</a>）。</p>
+<h2 id="settings">设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>modelRoles</code></td>
+<td><code>{}</code></td>
+<td>将角色名称映射到模型选择器、逗号分隔列表或 <code>@role</code> 别名。</td>
+</tr>
+<tr>
+<td><code>modelRoleStorage</code></td>
+<td><code>global</code></td>
+<td><code>global</code> 会将控制中心中的编辑保存到当前配置文件；<code>project</code> 会在全局配置与 <code>.omp/config.yml</code> 之间提示选择；<code>session</code> 会将角色编辑和预设切换保留在当前会话中。</td>
+</tr>
+<tr>
+<td><code>defaultThinkingLevel</code></td>
+<td><code>high</code></td>
+<td>默认推理强度（<code>off</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>、<code>persistent</code>、<code>auto</code>）。</td>
+</tr>
+<tr>
+<td><code>cycleOrder</code></td>
+<td><code>[smol, default, slow]</code></td>
+<td><code>Ctrl+P</code> / <code>Shift+Ctrl+P</code> 的角色顺序。</td>
+</tr>
+<tr>
+<td><code>modelPresets</code></td>
+<td><code>{}</code></td>
+<td><code>modelRoles</code> 和 <code>defaultThinkingLevel</code> 的命名快照，由 <code>/modelpreset</code> 管理。</td>
+</tr>
+<tr>
+<td><code>modelTags</code></td>
+<td><code>{}</code></td>
+<td>内置或自定义角色的显示元数据（<code>name</code>、<code>color</code>、<code>hidden</code>）。</td>
+</tr>
+<tr>
+<td><code>modelProviderOrder</code></td>
+<td><code>[]</code></td>
+<td>当多个服务提供商上都存在不带前缀的模型 ID 时，用于打破平局的首选服务提供商顺序。</td>
+</tr>
+<tr>
+<td><code>enabledModels</code></td>
+<td><code>[]</code></td>
+<td>模型允许列表（支持按路径限定的条目）。</td>
+</tr>
+<tr>
+<td><code>retry.modelFallback</code></td>
+<td><code>true</code></td>
+<td>允许重试恢复沿 <code>retry.fallbackChains</code> 移动。</td>
+</tr>
+<tr>
+<td><code>retry.fallbackChains</code></td>
+<td><code>{}</code></td>
+<td>按角色、模型或服务提供商通配符指定有序回退目标。</td>
+</tr>
+<tr>
+<td><code>retry.fallbackOn</code></td>
+<td><code>any</code></td>
+<td>触发回退的失败类型：<code>any</code>、<code>usage-limit</code> 或 <code>except-usage-limit</code>。</td>
+</tr>
+<tr>
+<td><code>retry.fallbackRevertPolicy</code></td>
+<td><code>cooldown-expiry</code></td>
+<td><code>cooldown-expiry</code> 会在冷却后返回主模型；<code>never</code> 会继续使用回退模型。</td>
+</tr>
+<tr>
+<td><code>retry.rateLimitWalksChain</code></td>
+<td><code>false</code></td>
+<td>当 <code>true</code> 时，即使轮次包含由模型签名的思考块，遇到速率限制也会立即沿回退链继续尝试。</td>
+</tr>
+<tr>
+<td><code>retry.waitForUsageReset</code></td>
+<td><code>false</code></td>
+<td>当 <code>true</code> 时，对于报告的配额重置时间，会等待超过 <code>retry.maxDelayMs</code>（无人值守运行时请关闭）。</td>
+</tr>
+<tr>
+<td><code>retry.usageAwareFallback</code></td>
+<td><code>false</code></td>
+<td>当编程套餐接近限制时，主动切换账户或回退模型。</td>
+</tr>
+<tr>
+<td><code>retry.usageReservePct</code></td>
+<td><code>10</code></td>
+<td>启用 <code>usageAwareFallback</code> 时，作为储备余量的套餐剩余比例。</td>
+</tr>
+<tr>
+<td><code>retry.usageReservePolicy</code></td>
+<td><code>confirm</code></td>
+<td>储备余量内的操作：<code>confirm</code>、<code>auto</code> 或 <code>fail-closed</code>。</td>
+</tr>
+<tr>
+<td><code>providers.anthropic.serverSideFallback</code></td>
+<td><code>false</code></td>
+<td>选择启用 Anthropic 针对受支持 Claude 模型的服务器端回退。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl+P</code> 显示只有一个角色模型可用</td>
+<td>打开 <code>/model</code> → <strong>Roles</strong>，并确保 <code>cycleOrder</code> 中至少有两个角色解析到已验证身份的模型。</td>
+</tr>
+<tr>
+<td>某个角色解析到与 <code>default</code> 相同的模型</td>
+<td>未分配的角色通常会自动继承 <code>default</code>。如果你想为该角色指定独立模型，请在 <code>/model</code> → <strong>Roles</strong> 中明确固定该角色。</td>
+</tr>
+<tr>
+<td>回退链从未触发</td>
+<td>确认 <code>retry.modelFallback</code> 为 <code>true</code>，检查 <code>retry.fallbackOn</code>，确认键与当前角色或 <code>provider/model-id</code> 匹配，并确认回退服务提供商具有有效凭据。</td>
+</tr>
+<tr>
+<td>切换或启动时出现 <code>Unknown model</code></td>
+<td>运行 <code>omp models find &lt;name&gt;</code> 查看确切可用的 <code>provider/model-id</code> 选择器，或运行 <code>omp models refresh</code> 获取新发布的模型。</td>
+</tr>
+<tr>
+<td>图像检查报告没有视觉模型</td>
+<td>将 <code>modelRoles.vision</code> 分配给支持图像输入的模型；分配仅支持文本的模型不会启用视觉能力。</td>
+</tr>
+<tr>
+<td>在另一个仓库中角色更改消失</td>
+<td>检查 <code>modelRoleStorage</code>。使用 <code>project</code> 时，保存到 <code>.omp/config.yml</code> 的分配仅在该仓库内生效。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="providers.html">服务提供商</a>：登录服务提供商并检查可用模型。</li>
+<li><a href="usage.html">速度、用量与费用</a>：快速/超快速/慢速模式、用量计量、账户轮换和费用控制。</li>
+<li><a href="prewalk.html">预先漫步</a>：使用强力模型制定计划，并在首次编辑时自动交接给更快的模型。</li>
+<li><a href="subagents.html">子智能体</a>：配置专用智能体和每个智能体的模型覆盖项。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="providers.html" rel="prev" class="prev">← 服务提供商</a>
+    <a href="usage.html" rel="next" class="next">速度、用量与成本 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

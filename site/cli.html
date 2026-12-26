@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="查找任何 omp 启动标志或子命令，并准确了解如何调用它。">
+<title>CLI 参考 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html" aria-current="page">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · CLI 参考</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html" aria-current="page">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 10</span><strong>参考与帮助</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>CLI 参考</h1>
+    <p class="lede">查找任何 omp 启动标志或子命令，并准确了解如何调用它。</p>
+  </header>
+  <article class="article"><p><code>omp</code> 有一个默认命令，用于启动编程会话；还有一组用于处理会话相关事务的子命令：登录、列出模型、管理插件、移动会话以及收集诊断信息。</p>
+<pre><code class="language-sh">omp [flags] [messages...]      # start a session (the default command)
+omp &lt;command&gt; [args] [flags]   # run a subcommand
+</code></pre>
+<p>如果第一个词不是子命令，omp 会将其视为提示词。<code>omp &quot;fix the build&quot;</code> 会以该消息启动会话；<code>omp models</code> 会列出模型。<code>omp --help</code> 会列出命令和常用标志，<code>omp &lt;command&gt; --help</code> 会显示某个命令的标志。</p>
+<h2 id="start-a-session">启动会话</h2>
+<pre><code class="language-sh"># Interactive session
+omp
+
+# Interactive session with a first prompt
+omp &quot;List all .ts files in src/&quot;
+
+# Attach files or images to the first message
+omp @prompt.md @image.png &quot;What does this screenshot show?&quot;
+
+# Answer once and exit (print mode)
+omp -p &quot;Summarize the last commit&quot;
+
+# Continue the most recent session
+omp --continue &quot;What did we decide?&quot;
+</code></pre>
+<p>默认命令的规则：</p>
+<ul>
+<li><code>@path</code> 会将文件或图像附加到第一条消息。</li>
+<li>管道输入会变成提示词文本，并选择打印模式：<code>git diff | omp &quot;review this&quot;</code>。</li>
+<li><code>--</code> 会结束标志解析。其后的所有内容都是消息文本，即使看起来像标志也一样。</li>
+<li>写在子命令之前的标志只适用于 <code>launch</code> 和 <code>acp</code>。<code>--profile</code> 是例外：它适用于所有命令。</li>
+<li>某些插件相关词语（<code>list</code>、<code>remove</code>、<code>uninstall</code>、<code>marketplace</code>、<code>discover</code>、<code>upgrade</code>、<code>enable</code>、<code>disable</code>、<code>extensions</code>）看起来像管理命令时，会提示使用 <code>omp plugin</code>。若要将其中一个作为提示词发送，请写成 <code>omp launch list</code>。</li>
+</ul>
+<h2 id="launch-flags">启动标志</h2>
+<h3 id="session-and-workspace">会话和工作区</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--cwd &lt;dir&gt;</code></td>
+<td>在另一个目录中启动。</td>
+</tr>
+<tr>
+<td><code>--add-dir &lt;dir&gt;</code></td>
+<td>添加第二个工作区目录。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--allow-home</code></td>
+<td>允许在 <code>~</code> 中启动，而不是切换到临时目录。</td>
+</tr>
+<tr>
+<td><code>--profile &lt;name&gt;</code></td>
+<td>使用单独的配置文件，拥有各自的登录信息、会话、设置和缓存。</td>
+</tr>
+<tr>
+<td><code>--alias &lt;command&gt;</code></td>
+<td>为所选配置文件创建 shell 快捷方式并退出。与 <code>--profile</code> 一起使用。</td>
+</tr>
+<tr>
+<td><code>--config &lt;file&gt;</code></td>
+<td>在本次运行中，在你的设置之上加载额外的设置文件。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--session-dir &lt;dir&gt;</code></td>
+<td>在此目录中存储和查找会话。</td>
+</tr>
+<tr>
+<td><code>--no-session</code></td>
+<td>不保存会话。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="resume-and-history">恢复和历史记录</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-c</code>、<code>--continue</code></td>
+<td>继续上一个会话。</td>
+</tr>
+<tr>
+<td><code>-r</code>、<code>--resume [id]</code></td>
+<td>按 ID 前缀或文件路径恢复会话。不带值时，打开选择器。<code>--session</code> 是别名。</td>
+</tr>
+<tr>
+<td><code>--restore [id]</code></td>
+<td>像使用 <code>--resume</code> 一样恢复，然后继续完成上一个进程未完成的工作：被中断的轮次以及它正在运行的子智能体。</td>
+</tr>
+<tr>
+<td><code>--fork &lt;session&gt;</code></td>
+<td>将已保存的会话复制到新会话中，并在新会话中继续。</td>
+</tr>
+<tr>
+<td><code>--from-claude</code></td>
+<td>导入 Claude Code 会话。</td>
+</tr>
+<tr>
+<td><code>--from-codex</code></td>
+<td>导入 Codex 会话。</td>
+</tr>
+<tr>
+<td><code>--export &lt;file&gt;</code></td>
+<td>将会话文件导出为 HTML 并退出。</td>
+</tr>
+<tr>
+<td><code>--no-title</code></td>
+<td>不生成会话标题。</td>
+</tr>
+</tbody></table>
+</div>
+<p>有关这些选项对历史记录的影响，请参阅<a href="sessions.html">会话</a>。</p>
+<h3 id="models-and-thinking">模型和思考</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--model &lt;name&gt;</code></td>
+<td>此会话使用的模型。仅指定名称时会进行宽松匹配（<code>opus</code>）；指定服务提供商时，ID 必须完全匹配（<code>openai/gpt-5.2</code>）。</td>
+</tr>
+<tr>
+<td><code>--smol &lt;name&gt;</code></td>
+<td><code>smol</code> 角色（快速、低成本的工作）使用的模型。</td>
+</tr>
+<tr>
+<td><code>--slow &lt;name&gt;</code></td>
+<td><code>slow</code> 角色（深入推理）使用的模型。</td>
+</tr>
+<tr>
+<td><code>--plan &lt;name&gt;</code></td>
+<td><code>plan</code> 角色使用的模型。</td>
+</tr>
+<tr>
+<td><code>--preset &lt;name&gt;</code></td>
+<td>从已保存的模型预设启动：包括其角色模型和默认思考级别。</td>
+</tr>
+<tr>
+<td><code>--models &lt;a,b,c&gt;</code></td>
+<td>将 <code>Ctrl+P</code> 模型轮换限制为这些模式。</td>
+</tr>
+<tr>
+<td><code>--thinking &lt;level&gt;</code></td>
+<td>思考级别：<code>off</code>、<code>minimal</code>、<code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>、<code>max</code>、<code>persistent</code> 或 <code>auto</code>。</td>
+</tr>
+<tr>
+<td><code>--service-tier &lt;tier&gt;</code></td>
+<td>OpenAI 服务层级：<code>none</code>、<code>auto</code>、<code>default</code>、<code>flex</code>、<code>scale</code>、<code>priority</code> 或 <code>ultrafast</code>。</td>
+</tr>
+<tr>
+<td><code>--hide-thinking</code></td>
+<td>在文本记录中隐藏思考块。模型仍会进行思考。</td>
+</tr>
+<tr>
+<td><code>--api-key &lt;key&gt;</code></td>
+<td>本次运行使用的 API 密钥。默认情况下，omp 会使用已保存的登录信息和环境变量。</td>
+</tr>
+<tr>
+<td><code>--provider &lt;name&gt;</code></td>
+<td>旧版服务提供商选择器。建议使用 <code>--model provider/id</code>。</td>
+</tr>
+<tr>
+<td><code>--no-judge</code></td>
+<td>仅在当前模型的服务提供商上运行评判调用。</td>
+</tr>
+<tr>
+<td><code>--no-spotlight</code></td>
+<td>仅在当前模型的服务提供商上运行 Spotlight 调用。</td>
+</tr>
+<tr>
+<td><code>--offline</code></td>
+<td>将所有辅助模型调用限制在当前模型的服务提供商上。这不是网络防火墙。</td>
+</tr>
+<tr>
+<td><code>--external-thinking</code></td>
+<td>在受支持的模型上用私有草稿区替代内置推理。服务提供商已将此请求形式标记为滥用；使用风险自负。</td>
+</tr>
+</tbody></table>
+</div>
+<p>有关角色、预设和思考级别，请参阅<a href="roles.html">模型和角色</a>。</p>
+<h3 id="plan-goal-and-prewalk">计划、目标和预先探索</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--goal &lt;objective&gt;</code></td>
+<td>以目标模式启动全新的交互式会话，并开始处理目标。不能与提示词或恢复标志一起使用。</td>
+</tr>
+<tr>
+<td><code>--plan-yolo</code></td>
+<td>以只读计划模式启动，自动批准计划，然后切换模型以执行计划。</td>
+</tr>
+<tr>
+<td><code>--plan-yolo-into &lt;name&gt;</code></td>
+<td>用于执行 <code>--plan-yolo</code> 计划的模型。默认为 <code>smol</code> 角色。</td>
+</tr>
+<tr>
+<td><code>--prewalk</code></td>
+<td>使用当前模型制定计划，然后在首次编辑时切换到更快的模型。</td>
+</tr>
+<tr>
+<td><code>--prewalk-into &lt;name&gt;</code></td>
+<td>预先探索完成后切换到的模型。默认为 <code>smol</code> 角色。</td>
+</tr>
+<tr>
+<td><code>--no-prewalk</code></td>
+<td>即使设置中已启用预先探索，也在本次运行中将其关闭。</td>
+</tr>
+<tr>
+<td><code>--advisor</code></td>
+<td>启用顾问，由第二个模型审查每个轮次。</td>
+</tr>
+</tbody></table>
+</div>
+<p>请参阅<a href="plan.html">计划模式</a>、<a href="goal.html">目标和循环</a>、<a href="prewalk.html">预先探索</a>和<a href="advisor.html">顾问</a>。</p>
+<h3 id="tools-and-approvals">工具和审批</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--tools &lt;a,b,c&gt;</code></td>
+<td>仅启用这些工具。在设置中已关闭的工具仍保持关闭。</td>
+</tr>
+<tr>
+<td><code>--no-tools</code></td>
+<td>仅允许使用 <code>--tools</code> 中指定的内置工具。不加载 MCP 服务器、语言服务器、扩展、自定义工具或记忆。</td>
+</tr>
+<tr>
+<td><code>--no-lsp</code></td>
+<td>关闭语言服务器工具、格式化和诊断。</td>
+</tr>
+<tr>
+<td><code>--no-pty</code></td>
+<td>在没有伪终端的情况下运行 shell 命令。</td>
+</tr>
+<tr>
+<td><code>--approval-mode &lt;mode&gt;</code></td>
+<td>此会话的审批模式：<code>always-ask</code>、<code>always-ask-cached</code>、<code>write</code> 或 <code>yolo</code>。</td>
+</tr>
+<tr>
+<td><code>--auto-approve</code>、<code>--yolo</code></td>
+<td>无需询问，批准每次工具调用。</td>
+</tr>
+</tbody></table>
+</div>
+<p>有关工具名称，请参阅<a href="tools.html">内置工具</a>；有关各模式，请参阅<a href="approvals.html">工具审批</a>。</p>
+<h3 id="extensions-skills-and-context">扩展、技能和上下文</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-e</code>、<code>--extension &lt;path&gt;</code></td>
+<td>加载扩展文件。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--hook &lt;path&gt;</code></td>
+<td>加载钩子或扩展文件。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--trusted-extension &lt;path&gt;</code></td>
+<td>仅加载这些以绝对路径指定的扩展文件，并跳过扩展发现。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--plugin-dir &lt;dir&gt;</code></td>
+<td>从目录加载插件。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--no-extensions</code></td>
+<td>跳过扩展发现。显式指定的 <code>-e</code> 路径仍会加载。</td>
+</tr>
+<tr>
+<td><code>--skills &lt;globs&gt;</code></td>
+<td>仅加载与这些模式匹配的技能，例如 <code>git-*,docker</code>。</td>
+</tr>
+<tr>
+<td><code>--no-skills</code></td>
+<td>不加载技能。</td>
+</tr>
+<tr>
+<td><code>--no-rules</code></td>
+<td>不加载规则。</td>
+</tr>
+<tr>
+<td><code>--no-context-files</code></td>
+<td>不加载上下文文件，例如 <code>AGENTS.md</code> 和 <code>CLAUDE.md</code>。</td>
+</tr>
+<tr>
+<td><code>--system-prompt &lt;text&gt;</code></td>
+<td>替换系统提示词。</td>
+</tr>
+<tr>
+<td><code>--system-prompt-template &lt;file&gt;</code></td>
+<td>使用文件作为系统提示词模板。不能与 <code>--system-prompt</code> 一起使用。</td>
+</tr>
+<tr>
+<td><code>--append-system-prompt &lt;text&gt;</code></td>
+<td>将文本或文件内容追加到系统提示词中。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="print-mode-and-automation">打印模式和自动化</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-p</code>, <code>--print</code></td>
+<td>在不启动交互式 UI 的情况下处理提示词、打印答案并退出。</td>
+</tr>
+<tr>
+<td><code>--mode &lt;mode&gt;</code></td>
+<td>输出模式：<code>text</code>（默认）、<code>json</code>、<code>rpc</code>、<code>rpc-ui</code> 或 <code>acp</code>。</td>
+</tr>
+<tr>
+<td><code>--print-thoughts</code></td>
+<td>在打印模式的文本输出中包含思考块。</td>
+</tr>
+<tr>
+<td><code>--wait-async</code></td>
+<td>在打印模式下，等待后台作业完成，并在退出前将每个结果反馈到会话中。</td>
+</tr>
+<tr>
+<td><code>--max-time &lt;duration&gt;</code></td>
+<td>在此时长后停止会话，例如 <code>600</code>、<code>10m</code> 或 <code>1h</code>。</td>
+</tr>
+<tr>
+<td><code>--warn-cost &lt;usd&gt;</code></td>
+<td>当会话开销（包括子智能体）达到此金额时发出一次警告。</td>
+</tr>
+<tr>
+<td><code>--max-cost &lt;usd&gt;</code></td>
+<td>达到此金额后停止发送模型请求。打印模式会以状态 <code>3</code> 退出。</td>
+</tr>
+<tr>
+<td><code>--no-ui</code></td>
+<td>与 <code>--mode rpc</code> 或 <code>--mode rpc-ui</code> 搭配使用时，无头运行扩展。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见 <a href="headless.html">无头模式与 CI</a>、<a href="rpc.html">RPC</a> 和 <a href="acp.html">编辑器（ACP）</a>。</p>
+<h3 id="display">显示</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--motion &lt;preset&gt;</code></td>
+<td><code>full</code></td>
+<td>动画预设：<code>full</code>、<code>reduced</code> 或 <code>none</code>。</td>
+</tr>
+<tr>
+<td><code>--spinner-interval &lt;ms&gt;</code></td>
+<td><code>80</code></td>
+<td>微调器动画帧之间的毫秒数。<code>0</code> 会让微调器静止。</td>
+</tr>
+<tr>
+<td><code>--max-fps &lt;n&gt;</code></td>
+<td><code>30</code></td>
+<td>每秒重绘帧数上限，范围为 <code>1</code> 到 <code>120</code>。</td>
+</tr>
+<tr>
+<td><code>--prepaint &lt;mode&gt;</code></td>
+<td><code>on</code></td>
+<td>在启动完成前绘制提示词框：<code>on</code>、<code>off</code> 或 <code>force</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="help-and-version">帮助和版本</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-h</code>, <code>--help</code></td>
+<td>显示 <code>omp</code> 或某个子命令的帮助信息。</td>
+</tr>
+<tr>
+<td><code>-v</code>, <code>--version</code></td>
+<td>打印已安装的版本。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="subcommands">子命令</h2>
+<p>别名只在其所属命令旁出现一次。</p>
+<h3 id="sessions-and-storage">会话和存储</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp share [session] [--gist]</code></td>
+<td>通过加密链接分享已保存的会话。<code>--gist</code> 会改为上传到私密 GitHub gist。</td>
+</tr>
+<tr>
+<td><code>omp anonymize [session] [-o &lt;dir&gt;]</code></td>
+<td>写出会话及其子智能体的可分享副本，并隐去内容。默认使用当前目录最近的会话。</td>
+</tr>
+<tr>
+<td><code>omp session pack &lt;session&gt; &lt;out.tar&gt;</code></td>
+<td>将会话及其附件打包，以便移至另一台机器。</td>
+</tr>
+<tr>
+<td><code>omp session unpack &lt;archive.tar&gt; --cwd &lt;dir&gt;</code></td>
+<td>将打包的会话解包到此机器上的项目目录中。</td>
+</tr>
+<tr>
+<td><code>omp session moved &lt;session&gt; --to &lt;label&gt;</code></td>
+<td>将本地副本标记为已移动，以便之后恢复时创建分支。</td>
+</tr>
+<tr>
+<td><code>omp session lease [--json] -- &lt;id&gt;...</code></td>
+<td>报告正在运行的 omp 当前拥有的会话。</td>
+</tr>
+<tr>
+<td><code>omp mv &lt;source&gt; &lt;destination&gt;</code></td>
+<td>移动文件夹及其已保存的会话、提示词历史记录和摘要。支持会话租约的守护进程会暂停正在运行的写入程序，并在新路径下恢复它们。否则，移动过程不会进行协调。</td>
+</tr>
+<tr>
+<td><code>omp gc [flags]</code></td>
+<td>清理存储。除非添加 <code>--apply</code>，否则会显示将要执行的操作。使用 <code>--blobs</code>、<code>--archive</code>、<code>--wal</code>、<code>--stale</code>、<code>--compress</code> 或 <code>--strip</code> 指定范围。</td>
+</tr>
+<tr>
+<td><code>omp play [file] [-s &lt;speed&gt;] [-i &lt;seconds&gt;]</code></td>
+<td>在终端中回放 <code>/record</code> 录制内容。按空格键暂停，按 <code>q</code> 退出。</td>
+</tr>
+<tr>
+<td><code>omp clip [file] [-t &lt;title&gt;] [-d &lt;description&gt;]</code></td>
+<td>将 <code>/record</code> 录制内容上传到 live.omp.sh，作为公开片段，并打印其 URL。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见 <a href="sessions.html">会话</a>。</p>
+<h3 id="sign-in-and-credentials">登录和凭据</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp login [provider]</code></td>
+<td>在终端中登录服务提供商。如果未指定服务提供商，则从列表中选择。与 <code>/login</code> 相同。</td>
+</tr>
+<tr>
+<td><code>omp auth export</code></td>
+<td>以 JSON 格式打印所有已存储的凭据。请将输出视为机密。</td>
+</tr>
+<tr>
+<td><code>omp auth import &lt;file&gt;</code></td>
+<td>将导出的凭据合并到此机器中。使用 <code>-</code> 从标准输入读取。</td>
+</tr>
+<tr>
+<td><code>omp auth key</code></td>
+<td>打印用于加密已存储凭据的密钥，或使用 <code>omp auth key -</code> 设置该密钥。</td>
+</tr>
+<tr>
+<td><code>omp token &lt;provider&gt;</code></td>
+<td>打印某个服务提供商的 API 密钥或访问令牌。<code>-l</code> 列出账户，<code>-a &lt;n&gt;</code> 选择一个账户，<code>--force-refresh</code> 则先刷新账户。</td>
+</tr>
+<tr>
+<td><code>omp auth-broker &lt;action&gt;</code></td>
+<td>为多台机器运行或管理共享凭据保险库。</td>
+</tr>
+<tr>
+<td><code>omp auth-gateway &lt;action&gt;</code></td>
+<td>运行本地代理，以使用你已存储的凭据提供请求服务。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见 <a href="providers.html">服务提供商</a> 和 <a href="secrets.html">凭据与机密</a>。</p>
+<h3 id="models-usage-and-cost">模型、用量和成本</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp models</code></td>
+<td>按服务提供商列出可用的聊天模型。<code>--kind all</code> 列出所有类型；<code>--json</code> 打印 JSON。</td>
+</tr>
+<tr>
+<td><code>omp models &lt;provider&gt;</code></td>
+<td>列出某个服务提供商的模型。</td>
+</tr>
+<tr>
+<td><code>omp models find &lt;text&gt;</code></td>
+<td>按名称搜索模型。</td>
+</tr>
+<tr>
+<td><code>omp models refresh</code></td>
+<td>获取最新模型目录。</td>
+</tr>
+<tr>
+<td><code>omp usage</code></td>
+<td>显示所有已登录账户的用量限额。<code>-p &lt;provider&gt;</code> 用于筛选，<code>-r</code> 隐去账户名称，<code>--history --days &lt;n&gt;</code> 显示趋势。</td>
+</tr>
+<tr>
+<td><code>omp usage clients [--days &lt;n&gt;]</code></td>
+<td>按客户端细分令牌用量。</td>
+</tr>
+<tr>
+<td><code>omp usage accounts</code></td>
+<td>列出每个已登录账户的服务提供商和身份密钥。</td>
+</tr>
+<tr>
+<td><code>omp usage reset [target]</code></td>
+<td>列出已保存的速率限制重置信息，或消耗一次重置：<code>omp usage reset codex/3</code>。</td>
+</tr>
+<tr>
+<td><code>omp usage invalidate</code></td>
+<td>清除缓存的用量报告。</td>
+</tr>
+<tr>
+<td><code>omp stats</code></td>
+<td>打开本地用量仪表板。<code>-s</code> 打印摘要，<code>-j</code> 打印 JSON，<code>-p &lt;port&gt;</code> 选择端口（默认 <code>3847</code>）。</td>
+</tr>
+<tr>
+<td><code>omp tiny-models list</code></td>
+<td>列出用于标题、记忆和词语补全的小型本地模型。</td>
+</tr>
+<tr>
+<td><code>omp tiny-models download &lt;model&gt;</code></td>
+<td>下载其中一个模型，或 <code>all</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见 <a href="roles.html">模型与角色</a> 和 <a href="usage.html">速度、用量与成本</a>。</p>
+<h3 id="plugins-skills-and-settings">插件、技能和设置</h3>
+<p><code>omp plugins</code> 是 <code>omp plugin</code> 的别名，<code>omp skills</code> 是 <code>omp skill</code> 的别名。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp plugin list</code></td>
+<td>列出已安装的插件。</td>
+</tr>
+<tr>
+<td><code>omp plugin install &lt;target&gt;...</code></td>
+<td>安装 npm 包、市场插件（<code>name@marketplace</code>）或本地路径。使用 <code>--scope user</code>（默认）或 <code>--scope project</code>。</td>
+</tr>
+<tr>
+<td><code>omp plugin uninstall &lt;name&gt;...</code></td>
+<td>移除插件。</td>
+</tr>
+<tr>
+<td><code>omp plugin link &lt;path&gt;</code></td>
+<td>链接本地插件目录以进行开发。</td>
+</tr>
+<tr>
+<td><code>omp plugin enable &lt;name&gt;</code>, <code>omp plugin disable &lt;name&gt;</code></td>
+<td>启用或禁用已安装的插件。</td>
+</tr>
+<tr>
+<td><code>omp plugin upgrade [name]</code></td>
+<td>升级一个插件或所有过期插件。</td>
+</tr>
+<tr>
+<td><code>omp plugin discover [marketplace]</code></td>
+<td>浏览可用插件。</td>
+</tr>
+<tr>
+<td><code>omp plugin marketplace &lt;add|remove|update|list&gt;</code></td>
+<td>管理市场来源。</td>
+</tr>
+<tr>
+<td><code>omp plugin features &lt;name&gt;</code></td>
+<td>使用 <code>--enable</code>、<code>--disable</code> 或 <code>--set</code> 查看或更改插件的可选功能。</td>
+</tr>
+<tr>
+<td><code>omp plugin config &lt;list|get|set|delete&gt;</code></td>
+<td>读取或更改插件设置。</td>
+</tr>
+<tr>
+<td><code>omp plugin doctor [--fix]</code></td>
+<td>检查插件状态，并可选择修复插件。</td>
+</tr>
+<tr>
+<td><code>omp install &lt;target&gt;...</code></td>
+<td><code>omp plugin install</code> 和 <code>omp plugin link</code> 的快捷方式。</td>
+</tr>
+<tr>
+<td><code>omp skill install [spec]...</code></td>
+<td>从 skills.omp.sh 注册表安装技能。<code>-g</code> 为你的用户安装。</td>
+</tr>
+<tr>
+<td><code>omp skill update</code>, <code>omp skill uninstall &lt;name&gt;...</code></td>
+<td>更新或移除已安装的技能。</td>
+</tr>
+<tr>
+<td><code>omp skill search &lt;query&gt;</code>, <code>omp skill info &lt;spec&gt;</code></td>
+<td>在注册表中查找技能。</td>
+</tr>
+<tr>
+<td><code>omp skill list [dir]</code></td>
+<td>列出该目录中的会话将加载的技能。</td>
+</tr>
+<tr>
+<td><code>omp skill publish [dir]</code></td>
+<td>发布技能。运行 <code>omp skill</code> 查看完整的发布命令列表。</td>
+</tr>
+<tr>
+<td><code>omp config list</code></td>
+<td>列出所有设置及其值。<code>--scope global</code> 或 <code>--scope project</code> 仅显示该文件设置的内容。</td>
+</tr>
+<tr>
+<td><code>omp config get &lt;key&gt;</code></td>
+<td>打印一项设置。</td>
+</tr>
+<tr>
+<td><code>omp config set &lt;key&gt; &lt;value&gt;</code></td>
+<td>更改一项设置。</td>
+</tr>
+<tr>
+<td><code>omp config reset &lt;key&gt;</code></td>
+<td>将一项设置恢复为默认值。</td>
+</tr>
+<tr>
+<td><code>omp config path</code></td>
+<td>打印设置目录。</td>
+</tr>
+<tr>
+<td><code>omp config init-xdg</code></td>
+<td>设置 XDG 目录布局。</td>
+</tr>
+<tr>
+<td><code>omp agents unpack</code></td>
+<td>将随附的子智能体定义复制到 <code>~/.omp/agent/agents</code>，以便你编辑。<code>--project</code> 会写入 <code>./.omp/agents</code>。</td>
+</tr>
+<tr>
+<td><code>omp ttsr &lt;list|test|scan&gt;</code></td>
+<td>列出流规则、使用片段测试某条规则，或扫描文件。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见 <a href="plugins.html">插件与市场</a>、<a href="skills.html">技能</a>、<a href="settings.html">设置</a> 和 <a href="ttsr.html">流规则</a>。</p>
+<h3 id="git-and-project-work">Git 和项目工作</h3>
+<p><code>omp wt</code> 是 <code>omp worktree</code> 的别名。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp git [revision] [-C &lt;dir&gt;]</code></td>
+<td>打开全屏 git 视图：差异、暂存和提交框。</td>
+</tr>
+<tr>
+<td><code>omp commit</code></td>
+<td>生成提交消息、更新变更日志并提交。<code>--dry-run</code> 预览，<code>--push</code> 推送，<code>--no-changelog</code> 跳过变更日志，<code>-c &lt;text&gt;</code> 添加上下文。</td>
+</tr>
+<tr>
+<td><code>omp worktree [list]</code></td>
+<td>列出受管理的工作树。</td>
+</tr>
+<tr>
+<td><code>omp worktree add &lt;path&gt; [commit]</code></td>
+<td>添加关联的 git 工作树。<code>-b &lt;branch&gt;</code> 创建分支，<code>-d</code> 分离。</td>
+</tr>
+<tr>
+<td><code>omp worktree clear</code></td>
+<td>移除受管理的工作树。<code>-n</code> 预览，<code>--all</code> 包含正在运行的工作树。</td>
+</tr>
+<tr>
+<td><code>omp cleanse [request]</code></td>
+<td>查找项目诊断信息（例如类型错误），并用并行子智能体修复。<code>-a</code> 运行所有检查器，<code>-t</code> 还会运行测试，<code>-n &lt;count&gt;</code> 限制子智能体数量。</td>
+</tr>
+<tr>
+<td><code>omp find &lt;query&gt; [path]</code></td>
+<td>通过描述代码的功能来搜索代码。输出匹配的文件和行范围。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见<a href="commit.html">提交与 git</a>。</p>
+<h3 id="collaboration-and-streaming">协作与流式传输</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp join &lt;link&gt;</code></td>
+<td>加入共享会话。与 <code>/join</code> 相同。</td>
+</tr>
+<tr>
+<td><code>omp collab list</code></td>
+<td>列出此计算机上正在共享的会话。</td>
+</tr>
+<tr>
+<td><code>omp collab link &lt;id&gt;</code></td>
+<td>输出其中一个会话的链接。<code>--view</code> 输出仅供查看的链接。</td>
+</tr>
+<tr>
+<td><code>omp stream [--title &lt;text&gt;]</code></td>
+<td>将你的本地会话广播到你的公开实时频道。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见<a href="collab.html">协作与流式传输</a>。</p>
+<h3 id="background-processes-shells-and-remote-hosts">后台进程、Shell 和远程主机</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp ps</code></td>
+<td>列出 omp 正在监控的后台进程。<code>-a</code> 包含其他项目和会话。</td>
+</tr>
+<tr>
+<td><code>omp ps logs &lt;name&gt; [-f]</code></td>
+<td>显示进程的输出。<code>-f</code> 持续跟踪输出。</td>
+</tr>
+<tr>
+<td><code>omp ps stop &lt;name&gt;</code>、<code>omp ps kill &lt;name&gt;</code>、<code>omp ps restart &lt;name&gt;</code></td>
+<td>控制进程。</td>
+</tr>
+<tr>
+<td><code>omp ps send &lt;name&gt; &lt;text&gt;</code></td>
+<td>向进程发送输入，或使用 <code>--signal SIGINT</code> 发送信号。</td>
+</tr>
+<tr>
+<td><code>omp shell</code></td>
+<td>打开交互式 Shell 控制台。<code>-C &lt;dir&gt;</code> 设置工作目录。</td>
+</tr>
+<tr>
+<td><code>omp zsh</code>、<code>omp bash</code>、<code>omp sh</code></td>
+<td>在 omp 内置的 Shell 引擎上运行 Shell。所有参数都会传递给 Shell。</td>
+</tr>
+<tr>
+<td><code>omp ssh add &lt;name&gt; --host &lt;host&gt;</code></td>
+<td>保存 SSH 主机。也接受 <code>--user</code>、<code>--port</code>、<code>--key</code> 和 <code>--scope project|user</code>。</td>
+</tr>
+<tr>
+<td><code>omp ssh list</code>、<code>omp ssh remove &lt;name&gt;</code></td>
+<td>列出或移除已保存的主机。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="editors-and-integrations">编辑器与集成</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp acp</code></td>
+<td>将 omp 作为 ACP 服务器运行，供 Zed 等编辑器使用。接受启动标志。</td>
+</tr>
+<tr>
+<td><code>omp browser-relay install</code></td>
+<td>安装 omp Chrome 扩展程序，让 omp 可以控制你自己的浏览器标签页。<code>omp browser-relay sync</code> 更新该扩展程序。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见<a href="acp.html">编辑器 (ACP)</a>和<a href="web.html">Web 与浏览器</a>。</p>
+<h3 id="setup-updates-and-diagnostics">设置、更新与诊断</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp setup</code></td>
+<td>运行新手引导向导。</td>
+</tr>
+<tr>
+<td><code>omp setup python</code>、<code>omp setup speech</code></td>
+<td>安装可选功能所需的内容。<code>--check</code> 仅报告。</td>
+</tr>
+<tr>
+<td><code>omp update</code></td>
+<td>安装最新版本。<code>-c</code> 仅检查，<code>-f</code> 强制执行，<code>-l</code> 更新插件，<code>--canary</code> 和 <code>--stable</code> 切换频道。</td>
+</tr>
+<tr>
+<td><code>omp completions &lt;bash|zsh|fish&gt;</code></td>
+<td>输出 Shell 补全脚本。</td>
+</tr>
+<tr>
+<td><code>omp debug &lt;profile|report|memory&gt; &lt;pid&gt;</code></td>
+<td>从正在运行的 omp 收集性能分析、报告包或内存统计信息。结果保存在 <code>~/.omp/reports</code> 中。</td>
+</tr>
+<tr>
+<td><code>omp read &lt;path-or-url&gt;</code></td>
+<td>输出 omp 的 <code>read</code> 工具针对文件、URL 或归档成员返回的内容。</td>
+</tr>
+<tr>
+<td><code>omp search &lt;query&gt;</code></td>
+<td>使用你配置的搜索服务提供商执行网络搜索。别名：<code>omp q</code>、<code>omp web-search</code>。</td>
+</tr>
+<tr>
+<td><code>omp say &lt;text&gt;</code></td>
+<td>使用本地语音引擎朗读文本。<code>--out &lt;file&gt;</code> 则改为写入 WAV 文件。</td>
+</tr>
+<tr>
+<td><code>omp images [status|doctor|probe|purge]</code></td>
+<td>检查将图像发布为 URL 的后端。别名：<code>omp img</code>。</td>
+</tr>
+<tr>
+<td><code>omp compress &lt;file&gt;...</code></td>
+<td>将文本文件改写为更精简的形式以供提示词使用，并报告删去了哪些内容。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见<a href="install.html">安装与更新</a>和<a href="troubleshooting.html">故障排除</a>。</p>
+<h2 id="turn-on-shell-completions">启用 Shell 补全</h2>
+<p>补全脚本涵盖所有命令、操作和标志。</p>
+<pre><code class="language-sh"># zsh: add to ~/.zshrc
+eval &quot;$(omp completions zsh)&quot;
+
+# bash: add to ~/.bashrc
+eval &quot;$(omp completions bash)&quot;
+
+# fish: install once
+omp completions fish &gt; ~/.config/fish/completions/omp.fish
+</code></pre>
+<p>重启 Shell，输入 <code>omp </code> 并按 Tab。</p>
+<h2 id="examples">示例</h2>
+<pre><code class="language-sh"># Start in another directory with a second workspace root
+omp --cwd apps/web --add-dir packages/ui &quot;Fix the broken component test&quot;
+
+# Start on a saved model preset
+omp --preset deep &quot;Refactor the importer&quot;
+
+# Work toward a goal from the first second
+omp --goal &quot;Get the test suite green&quot;
+
+# Pick a crashed session back up, subagents included
+omp --restore &lt;session-id&gt;
+
+# One bounded run for CI, with machine-readable output
+omp -p --mode json --no-session --max-time 10m --max-cost 2 \
+  &quot;Check whether generated files are current&quot; &gt; events.jsonl
+
+# Read-only audit with approval prompts for anything that writes
+omp --tools read,grep,glob --approval-mode write &quot;Audit the migration&quot;
+</code></pre>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="slash.html">斜杠命令</a>：在会话内运行的命令</li>
+<li><a href="env.html">环境变量</a>：与某些标志设置相同内容的变量</li>
+<li><a href="headless.html">无头与 CI</a>：深入了解打印模式、JSON 输出和退出代码</li>
+<li><a href="settings.html">设置</a>：让标志的行为永久生效</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="acp.html" rel="prev" class="prev">← 编辑器 (ACP)</a>
+    <a href="slash.html" rel="next" class="next">斜杠命令 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

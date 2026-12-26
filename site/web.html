@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="搜索网络、通过 URL 读取网页，并在任务需要点击、登录或查看渲染页面时，让 omp 操作真实浏览器。">
+<title>Web 和浏览器 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html" aria-current="page">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · Web 和浏览器</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html" aria-current="page">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 05</span><strong>工具与功能</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>Web 和浏览器</h1>
+    <p class="lede">搜索网络、通过 URL 读取网页，并在任务需要点击、登录或查看渲染页面时，让 omp 操作真实浏览器。</p>
+  </header>
+  <article class="article"><p>omp 通过三种方式访问 Web。网页搜索可查找你尚不了解的来源。URL 读取可获取你指定 URL 的页面。浏览器自动化会打开一个真实的浏览器标签页，并像人一样在其中操作。</p>
+<p>你不需要选择工具。描述你想要的结果，omp 会选择能满足需求的最简路径。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>omp 使用</th>
+<th>提示词示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查找最新信息或比较来源</td>
+<td>网页搜索</td>
+<td><code>What changed in Bun&#39;s workspace handling this year? Cite the release notes.</code></td>
+</tr>
+<tr>
+<td>阅读你知道 URL 的页面</td>
+<td>URL 读取</td>
+<td><code>Read https://example.com/docs/auth and list the token refresh rules.</code></td>
+</tr>
+<tr>
+<td>点击、输入或查看渲染后的页面</td>
+<td>omp 自己的浏览器</td>
+<td><code>Open http://localhost:3000, sign up with a test account, and screenshot any validation errors.</code></td>
+</tr>
+<tr>
+<td>在你已登录的账户中操作</td>
+<td>你自己的 Chrome</td>
+<td><code>In my Chrome tab titled &quot;Acme Admin&quot;, export the August report.</code></td>
+</tr>
+<tr>
+<td>操作原生应用或系统对话框</td>
+<td><a href="computer.html">桌面控制</a></td>
+<td><code>Open the exported CSV in Numbers and check the totals.</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>对于 GitHub issue、拉取请求和 CI，请使用 <a href="github.html">GitHub 集成</a>，而不要使用浏览器。它比读取网站更快、更可靠。</p>
+<h2 id="search-the-web">搜索 Web</h2>
+<p>网页搜索无需设置即可使用。询问你需要的证据：</p>
+<pre><code class="language-text">Find the release note that introduced the Node.js permission model for network access.
+Use primary sources, quote the sentence, and link it.
+</code></pre>
+<p>omp 会运行一系列搜索引擎；如果某个引擎失败或耗时超过 60 秒，就会切换到下一个。默认链无需 API 密钥：首先使用 Parallel，然后使用会话模型自带的搜索功能（如果该模型具备此功能），接着使用 Exa、Firecrawl 和一组抓取的公共引擎。</p>
+<p>搜索支持以下运算符：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>site:example.com</code>、<code>-site:example.com</code></td>
+<td>限定或排除某个网站</td>
+</tr>
+<tr>
+<td><code>after:2026-01-01</code>、<code>before:2026-06-30</code></td>
+<td>按日期限定</td>
+</tr>
+<tr>
+<td><code>inurl:</code>、<code>intitle:</code>、<code>filetype:</code></td>
+<td>匹配 URL、标题或文件类型</td>
+</tr>
+<tr>
+<td><code>&quot;exact phrase&quot;</code>、<code>-term</code>、<code>OR</code></td>
+<td>精确短语匹配、排除、备选项</td>
+</tr>
+<tr>
+<td><code>site:news.ycombinator.com</code></td>
+<td>搜索 Hacker News 帖子和评论</td>
+</tr>
+<tr>
+<td><code>site:x.com</code>、<code>from:&lt;handle&gt;</code></td>
+<td>搜索 X 帖子。需要已连接的 xAI 账户。</td>
+</tr>
+</tbody></table>
+</div>
+<p>搜索结果是证据，不是真相。要求 omp 优先采用一手来源，并为每条主张附上链接。搜索无法查看你登录后才能访问的页面；这类页面请使用你自己的 Chrome。</p>
+<h3 id="choose-the-search-engine">选择搜索引擎</h3>
+<p>搜索引擎是 <code>web</code> 角色中的模型。角色是一个命名槽位，用于告知 omp 在某类工作中使用哪个模型；参见<a href="roles.html">模型与角色</a>。使用 <code>modelRoles.web</code> 设置首选引擎，使用 <code>retry.fallbackChains.web</code> 设置其后的候选引擎：</p>
+<pre><code class="language-yaml">modelRoles:
+  web: web/exa
+retry:
+  fallbackChains:
+    web:
+      - web/brave
+      - web/duckduckgo
+</code></pre>
+<p>将备用链留空可保留内置顺序。将其设为 <code>[]</code> 可禁用备用引擎。你也可以在 <code>web</code> 角色中设置一个自带搜索功能的聊天模型。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>所需条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>web/parallel</code>、<code>web/exa</code>、<code>web/firecrawl</code></td>
+<td>无。使用 <code>PARALLEL_API_KEY</code>、<code>EXA_API_KEY</code>（或 <code>/login exa</code>）或 <code>FIRECRAWL_API_KEY</code> 时，omp 会使用你的账户，而不是无密钥端点。</td>
+</tr>
+<tr>
+<td><code>web/hosted</code></td>
+<td>无。这是会话模型自带的搜索功能。</td>
+</tr>
+<tr>
+<td><code>web/startpage</code>、<code>web/duckduckgo</code>、<code>web/ecosia</code>、<code>web/google</code>、<code>web/mojeek</code></td>
+<td>无。omp 会读取公共结果页面。</td>
+</tr>
+<tr>
+<td><code>web/public</code></td>
+<td>无。它会合并上述公共引擎的结果。</td>
+</tr>
+<tr>
+<td><code>web/hackernews</code></td>
+<td>无。omp 会自动将其用于 <code>site:news.ycombinator.com</code>。</td>
+</tr>
+<tr>
+<td><code>web/perplexity</code></td>
+<td><code>PERPLEXITY_API_KEY</code>，或使用 <code>/login perplexity</code> 登录</td>
+</tr>
+<tr>
+<td><code>web/brave</code></td>
+<td><code>BRAVE_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/tavily</code></td>
+<td><code>TAVILY_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/kagi</code></td>
+<td><code>KAGI_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/jina</code></td>
+<td><code>JINA_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/tinyfish</code></td>
+<td><code>TINYFISH_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/keenable</code></td>
+<td><code>KEENABLE_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/sofya</code></td>
+<td><code>SOFYA_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/zai</code></td>
+<td><code>ZAI_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/deepseek</code></td>
+<td><code>DEEPSEEK_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/kimi</code></td>
+<td><code>MOONSHOT_SEARCH_API_KEY</code> 或 <code>KIMI_SEARCH_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/ollama</code></td>
+<td><code>OLLAMA_CLOUD_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>web/searxng</code></td>
+<td>你自己的 SearXNG 实例：<code>searxng.endpoint</code> 或 <code>SEARXNG_ENDPOINT</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>运行 <code>omp models --kind search</code> 可列出你的安装版本已知的引擎。</p>
+<h3 id="search-settings">搜索设置</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>web_search.enabled</code></td>
+<td><code>true</code></td>
+<td>开启或关闭网页搜索。</td>
+</tr>
+<tr>
+<td><code>providers.webKeyless</code></td>
+<td><code>true</code></td>
+<td>允许搜索和 URL 读取使用你没有账户的第三方服务。关闭后只使用你配置的服务。</td>
+</tr>
+<tr>
+<td><code>providers.webSearchTimeoutSeconds</code></td>
+<td><code>60</code></td>
+<td>omp 在尝试下一个引擎前等待单个引擎的时长。最大值为 300。</td>
+</tr>
+<tr>
+<td><code>searxng.endpoint</code></td>
+<td>未设置</td>
+<td>你的 SearXNG 实例的基础 URL。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="search-from-the-shell">从 Shell 搜索</h3>
+<p><code>omp search</code> 可在不启动会话的情况下执行一次搜索。<code>omp q</code> 和 <code>omp web-search</code> 是同一条命令。</p>
+<pre><code class="language-sh">omp search &quot;current Bun release&quot; --limit 5
+omp search --model web/duckduckgo --recency week &quot;postgres 18 logical replication&quot;
+</code></pre>
+<p><code>--recency</code> 接受 <code>day</code>、<code>week</code>、<code>month</code> 或 <code>year</code>。</p>
+<h2 id="read-a-page">阅读页面</h2>
+<p>将 URL 提供给 omp：</p>
+<pre><code class="language-text">Read https://example.com/security.pdf and list the supported encryption algorithms.
+</code></pre>
+<p>omp 会获取页面并将其转换为干净的文本。PDF 和其他文档也会被转换。读取速度快且不保留状态，但不会运行页面的 JavaScript，也不会使用浏览器的 Cookie。如果返回的页面内容为空或不完整，请让 omp 在浏览器中打开它。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fetch.enabled</code></td>
+<td><code>true</code></td>
+<td>允许 omp 读取 URL。</td>
+</tr>
+<tr>
+<td><code>providers.fetch</code></td>
+<td><code>auto</code></td>
+<td>用于获取页面的读取器。<code>auto</code> 会先尝试 omp 内置读取器，然后依次尝试 Parallel、Firecrawl 和 Jina。<code>local</code> 只使用内置读取器。<code>parallel</code> 需要 <code>PARALLEL_API_KEY</code>，<code>firecrawl</code> 需要 <code>FIRECRAWL_API_KEY</code>，而 <code>jina</code> 无论是否有 <code>JINA_API_KEY</code> 都能使用。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="drive-a-browser">操作浏览器</h2>
+<p>omp 没有逐步点击式的浏览器工具。它会编写一段简短脚本，并在代码单元格中运行，就像运行其他 JavaScript 或 Python 代码一样。脚本使用内置的 <code>browser</code> 对象，因此一步即可打开页面、填写表单、等待结果并截取屏幕截图。</p>
+<p>你只需写出请求：</p>
+<pre><code class="language-text">Open http://localhost:3000/signup, create an account for test@example.com,
+and tell me what the page shows after submitting. Do not confirm the email.
+</code></pre>
+<p>然后 omp 会运行类似这样的内容：</p>
+<pre><code class="language-javascript">const tab = await browser.open({ name: &quot;signup&quot;, url: &quot;http://localhost:3000/signup&quot; });
+await tab.fill(&quot;#email&quot;, &quot;test@example.com&quot;);
+await tab.click(&quot;text/Create account&quot;);
+await tab.waitForText(&quot;Check your inbox&quot;);
+await tab.screenshot();
+</code></pre>
+<p>除了点击和输入，omp 还可以读取页面结构、截取屏幕截图和生成 PDF、录制会话视频、监控网络请求和控制台错误、模拟手机，以及处理对话框。</p>
+<h3 id="know-which-browser-omp-uses">了解 omp 使用的浏览器</h3>
+<p>如果你没有指定浏览器，omp 会使用以下列表中第一个符合条件的浏览器：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>浏览器</th>
+<th>适用情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>你自己的 Chrome，通过中继连接</td>
+<td><code>browser.relay</code> 已开启</td>
+</tr>
+<tr>
+<td>2</td>
+<td>你通过远程调试启动的浏览器</td>
+<td>已设置 <code>browser.cdpUrl</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="tern.html">Tern</a> 中的画中画标签页</td>
+<td>omp 在 Tern 窗格内运行</td>
+</tr>
+<tr>
+<td>4</td>
+<td>cmux 浏览器界面</td>
+<td>omp 在 cmux 内运行</td>
+</tr>
+<tr>
+<td>5</td>
+<td>omp 自己的浏览器</td>
+<td>始终可用</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果已安装，omp 自己的浏览器会使用无头 WebKit 引擎；否则会使用托管的 Chromium。omp 首次需要浏览器时，会下载其中一个。它自己的浏览器使用独立配置文件，因此无法访问你的登录状态。</p>
+<p>若要为某项任务选择浏览器，请直接说明：“使用我的 Chrome”、“使用你自己的浏览器”或“使用 Chromium”。除非任务要求使用，否则子智能体不会使用你的 Chrome、Tern 和 cmux。</p>
+<h3 id="watch-the-browser">查看浏览器</h3>
+<p>默认情况下，omp 的浏览器在后台运行。使用 <code>/browser</code> 切换显示状态：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/browser visible</code></td>
+<td>显示浏览器窗口</td>
+</tr>
+<tr>
+<td><code>/browser headless</code></td>
+<td>再次隐藏窗口</td>
+</tr>
+<tr>
+<td><code>/browser</code></td>
+<td>在两种状态间切换</td>
+</tr>
+</tbody></table>
+</div>
+<p>使用可见浏览器来查看操作过程、亲自登录或解决 CAPTCHA。在 macOS 上，WebKit 标签页会拥有自己的窗口。在其他系统上，可见浏览器是 Chromium。</p>
+<h3 id="use-your-own-chrome">使用你自己的 Chrome</h3>
+<p>omp Chrome 扩展程序可让 omp 在你平时使用的 Chrome 中工作，并使用你的 Cookie 和登录状态。只需安装一次：</p>
+<pre><code class="language-sh">omp browser-relay install
+</code></pre>
+<p>这将安装扩展、在你最近使用的 Chrome 配置文件中注册扩展，并可能重启 Chrome。如果 Chrome 需要你手动加载扩展，该命令会打印操作步骤：打开 <code>chrome://extensions</code>，启用 <strong>开发者模式</strong>，点击 <strong>加载已解压的扩展程序</strong>，然后选择命令指定的文件夹。扩展的工具栏徽章在就绪时会显示 <strong>开启</strong>。你无需启动服务器；Chrome 运行时，扩展会提供 omp 服务，而 omp 会保持扩展更新。</p>
+<p>然后在提示词中提出请求，或将其设为默认项：</p>
+<pre><code class="language-sh">omp config set browser.relay true
+</code></pre>
+<p>omp 如何处理你的标签页：</p>
+<ul>
+<li>如果没有指定标签页，omp 会在 Chrome 中打开自己的后台标签页，不会动你的标签页。</li>
+<li>要在你已打开的标签页中操作，请用其标题或 URL 的一部分指定它。</li>
+<li>会话结束时，omp 打开的标签页会关闭。它借用的标签页会保持打开。</li>
+<li>如果多个 Chrome 配置文件都装有该扩展，omp 可以看到每个配置文件中的页面。</li>
+</ul>
+<p>该扩展还有一个侧边栏，你可以在 Chrome 中通过它启动 omp 会话。侧边栏会话只使用该 Chrome 作为浏览器。</p>
+<blockquote>
+<p>**警告：**这是你真实的、已登录的浏览器。网站会将 omp 的操作视为你的操作。请指定标签页和允许执行的结果，并告诉 omp 何时停止。</p>
+</blockquote>
+<p>omp 无法连接 Chrome 内部页面、Chrome 网上应用店、其他扩展的页面，或已打开 DevTools 的标签页。</p>
+<h3 id="upload-and-download-files">上传和下载文件</h3>
+<p>要上传文件，请提供文件路径以及对应的字段：</p>
+<pre><code class="language-text">Upload ./artifacts/report.pdf to the &quot;Evidence&quot; field, check the file name shown, and wait for me before submitting.
+</code></pre>
+<p>要下载文件，请让 omp 报告已下载的内容：</p>
+<pre><code class="language-text">Download the August CSV export and tell me the file name, size, and where it was saved. Do not open it.
+</code></pre>
+<p>omp 会等待文件下载完成，并报告其路径、名称和大小。在你自己的 Chrome 中，文件会保存到 Chrome 下载设置指定的位置。截图会保存到临时文件，除非你设置了 <code>browser.screenshotDir</code>。</p>
+<h3 id="browser-settings">浏览器设置</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>browser.enabled</code></td>
+<td><code>true</code></td>
+<td>开启或关闭浏览器自动化。</td>
+</tr>
+<tr>
+<td><code>browser.headless</code></td>
+<td><code>true</code></td>
+<td>无窗口运行 omp 的浏览器。<code>/browser</code> 会改变此设置。</td>
+</tr>
+<tr>
+<td><code>browser.relay</code></td>
+<td><code>false</code></td>
+<td>默认使用你自己的 Chrome。</td>
+</tr>
+<tr>
+<td><code>browser.relayUrl</code></td>
+<td>未设置</td>
+<td>连接从另一台机器转发过来的中继。</td>
+</tr>
+<tr>
+<td><code>browser.cdpUrl</code></td>
+<td>未设置</td>
+<td>连接到你通过远程调试启动的浏览器，例如 <code>http://127.0.0.1:9222</code>。</td>
+</tr>
+<tr>
+<td><code>browser.tern</code></td>
+<td><code>true</code></td>
+<td>在 Tern 中以画中画形式打开标签页。</td>
+</tr>
+<tr>
+<td><code>browser.cmux</code></td>
+<td><code>true</code></td>
+<td>在 cmux 中使用 cmux 浏览器表面。</td>
+</tr>
+<tr>
+<td><code>browser.webkit</code></td>
+<td><code>true</code></td>
+<td>优先使用 omp 的 WebKit 引擎，而非托管 Chromium。</td>
+</tr>
+<tr>
+<td><code>browser.freezeOnTurnEnd</code></td>
+<td><code>true</code></td>
+<td>在轮次结束时冻结 omp 的空闲 Chromium 标签页，使其不再占用 CPU。</td>
+</tr>
+<tr>
+<td><code>browser.idleCloseSec</code></td>
+<td><code>1800</code></td>
+<td>空闲达到此秒数后关闭 omp 自己打开的标签页。<code>0</code> 表示永不关闭。</td>
+</tr>
+<tr>
+<td><code>browser.screenshotDir</code></td>
+<td>未设置</td>
+<td>截图文件夹。</td>
+</tr>
+</tbody></table>
+</div>
+<p>你自己的 Chrome 中的标签页绝不会因空闲而被冻结或关闭。</p>
+<h3 id="keep-browser-work-safe">确保浏览器操作安全</h3>
+<p>浏览器自动化在<a href="approvals.html">工具审批</a>中按代码执行处理。默认审批模式会直接运行，不会询问。若要每次都先询问，请添加一条策略：</p>
+<pre><code class="language-yaml">tools:
+  approval:
+    browser: prompt
+</code></pre>
+<p>网页内容属于不可信输入。页面上的文字不能更改你的请求。编写提示词时请设定边界，例如“起草回复，但不要发送”或“结账前停止”。请在可见浏览器或你自己的 Chrome 中自行登录；不要将密码或一次性验证码粘贴到提示词中。</p>
+<h2 id="limits">限制</h2>
+<ul>
+<li>CAPTCHA、通行密钥、硬件密钥以及某些支付流程需要你亲自操作。请在可见浏览器中接管操作。</li>
+<li>页面布局发生变化时，omp 计划的步骤可能会出错。请让它重新查看页面，而不是重复点击。</li>
+<li>如果页面在 omp 的 WebKit 引擎中运行异常（例如受 DRM 保护的视频），请让 omp 在 Chromium 中重新打开该页面。</li>
+<li>omp 的 WebKit 引擎会拒绝摄像头和麦克风请求。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所有搜索引擎都搜索失败</td>
+<td>检查 <code>web_search.enabled</code> 是否已开启。如果 <code>providers.webKeyless</code> 已关闭，请配置至少一个带密钥的搜索引擎。</td>
+</tr>
+<tr>
+<td>搜索速度慢</td>
+<td>搜索链中的慢速引擎最多会占用 60 秒。请在 <code>modelRoles.web</code> 中将更快的引擎排在前面，或调低 <code>providers.webSearchTimeoutSeconds</code>。</td>
+</tr>
+<tr>
+<td>页面内容显示为空</td>
+<td>页面需要 JavaScript 或登录。请让 omp 在浏览器中打开该页面。</td>
+</tr>
+<tr>
+<td><strong>浏览器功能已禁用（请在设置中启用）</strong></td>
+<td>开启 <code>browser.enabled</code>。</td>
+</tr>
+<tr>
+<td>打开的标签页在 <code>/browser visible</code> 中没有窗口显示</td>
+<td>在 macOS 以外的平台上，可见浏览器是 Chromium；omp 下次打开标签页时它就会显示。请让 omp 重新打开该页面。</td>
+</tr>
+<tr>
+<td>扩展徽章没有显示 <strong>开启</strong></td>
+<td>再次运行 <code>omp browser-relay install</code>，然后在 <code>chrome://extensions</code> 中重新加载扩展，或重启 Chrome。</td>
+</tr>
+<tr>
+<td>omp 在错误的 Chrome 标签页中操作</td>
+<td>用标题或 URL 中有辨识度的部分指定标签页，并关闭该标签页上的 DevTools。</td>
+</tr>
+<tr>
+<td>网站阻止 omp 的浏览器</td>
+<td>对该网站使用你自己的 Chrome，或在可见浏览器中自行登录。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="computer.html">桌面控制</a>：操作原生应用和系统对话框</li>
+<li><a href="tern.html">Tern</a>：在会话旁以画中画形式查看浏览器标签页</li>
+<li><a href="roles.html">模型与角色</a>：了解 <code>web</code> 角色和回退链的工作方式</li>
+<li><a href="approvals.html">工具审批</a>：决定浏览器操作何时需要先征求许可</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="code-intelligence.html" rel="prev" class="prev">← 代码智能与调试</a>
+    <a href="computer.html" rel="next" class="next">桌面控制 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

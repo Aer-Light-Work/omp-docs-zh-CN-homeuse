@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="根据你的问题找到解决方法，并在需要报告错误时收集正确的信息。">
+<title>故障排除 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html" aria-current="page">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 故障排除</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html" aria-current="page">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 10</span><strong>参考与帮助</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>故障排除</h1>
+    <p class="lede">根据你的问题找到解决方法，并在需要报告错误时收集正确的信息。</p>
+  </header>
+  <article class="article"><p>在下表中查找你遇到的症状。每行都给出了最简便的有效解决办法。如果没有匹配的症状，请<a href="#collect-diagnostics">收集诊断信息</a>并<a href="#report-a-bug">报告缺陷</a>。</p>
+<p>以下三个命令可以解答大多数问题：</p>
+<pre><code class="language-sh">omp --version     # which omp is running
+omp models        # which models omp can use
+omp usage         # which accounts are signed in, and their limits
+</code></pre>
+<h2 id="install-and-path">安装与 PATH</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>安装后出现 <code>omp: command not found</code></td>
+<td>安装程序会将 <code>omp</code> 放在 <code>~/.local/bin</code> 中。将该文件夹添加到你的 <code>PATH</code>，然后打开一个新终端。安装程序会在 <strong>is not in your PATH. To add it, run:</strong> 下方输出需要执行的完整命令。</td>
+</tr>
+<tr>
+<td>安装程序提示 <strong>&#39;omp&#39; still resolves to</strong>，后面跟着另一个路径</td>
+<td>旧版本的安装路径在你的 <code>PATH</code> 中排在前面。移除旧安装，或将 <code>~/.local/bin</code> 移到它前面。</td>
+</tr>
+<tr>
+<td>安装程序提示 <strong>omp was downloaded to ... but cannot start</strong></td>
+<td>该二进制文件无法在此系统上运行。后续几行会显示错误；报告缺陷时请附上这些行。</td>
+</tr>
+<tr>
+<td>更新后，<code>omp --version</code> 仍显示旧版本</td>
+<td>运行 <code>omp update --check</code> 查看有哪些可用版本，然后运行 <code>omp update</code>。添加 <code>--force</code> 可重新安装。检查 <code>which omp</code> 是否指向你更新过的安装。</td>
+</tr>
+<tr>
+<td>想把 omp 安装到其他文件夹</td>
+<td>运行安装程序前，先设置 <code>PI_INSTALL_DIR</code>。</td>
+</tr>
+<tr>
+<td>omp 启动时切换到临时目录</td>
+<td>你是在主目录中启动它的。请在项目文件夹中启动，或传入 <code>--allow-home</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见<a href="install.html">安装与更新</a>。</p>
+<h2 id="sign-in">登录</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>No model selected.</strong></td>
+<td>尚未连接任何服务提供商。运行 <code>/login</code>，或设置 <code>ANTHROPIC_API_KEY</code> 等 API 密钥环境变量，然后使用 <code>/model</code> 选择模型。</td>
+</tr>
+<tr>
+<td>浏览器登录无法连接到 omp（远程机器、SSH、容器）</td>
+<td>在自己机器上的浏览器中完成登录，复制登录结束时浏览器所在的地址，再将其粘贴到 omp 中：<code>/login &lt;redirect URL&gt;</code>。</td>
+</tr>
+<tr>
+<td>想登录但不启动会话</td>
+<td>运行 <code>omp login</code> 或 <code>omp login &lt;provider&gt;</code>。</td>
+</tr>
+<tr>
+<td><code>omp usage</code> 提示 <strong>No credentials found.</strong></td>
+<td>尚未保存任何凭据。使用 <code>/login</code> 或 <code>omp login</code> 登录。</td>
+</tr>
+<tr>
+<td>原本可用的登录失效了</td>
+<td>使用 <code>/login &lt;provider&gt;</code> 重新登录。如果仍然失败，先运行 <code>/logout &lt;provider&gt;</code>。</td>
+</tr>
+<tr>
+<td>环境中的 API 密钥被忽略</td>
+<td>检查该变量是否已在启动 omp 的 shell 中设置，以及变量名是否与<a href="env.html">环境变量</a>中的名称一致。对于 Anthropic，<code>ANTHROPIC_OAUTH_TOKEN</code> 的优先级高于 <code>ANTHROPIC_API_KEY</code>。</td>
+</tr>
+<tr>
+<td>需要在另一台机器上使用相同的登录凭据</td>
+<td>在第一台机器上运行 <code>omp auth export</code>，在第二台机器上运行 <code>omp auth import &lt;file&gt;</code>。请将该文件作为机密保管。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见<a href="providers.html">服务提供商</a>和<a href="secrets.html">凭据与机密</a>。</p>
+<h2 id="missing-models">找不到模型</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>想用的模型未在 <code>/model</code> 中列出</td>
+<td>运行 <code>omp models &lt;provider&gt;</code>，查看该服务提供商向你的账户开放了哪些模型。如果该服务提供商未列出，请登录该服务提供商。</td>
+</tr>
+<tr>
+<td>新模型还未出现</td>
+<td>运行 <code>omp models refresh</code> 获取最新的模型列表。</td>
+</tr>
+<tr>
+<td><strong>Unknown model:</strong> 后面跟着你输入的文本</td>
+<td>该名称未匹配到任何模型。运行 <code>omp models find &lt;text&gt;</code> 获取确切的 ID。使用服务提供商前缀时，ID 必须完全匹配：<code>openai/gpt-5.2</code>。</td>
+</tr>
+<tr>
+<td><code>omp models</code> 输出 <strong>No models available. Set API keys in environment variables.</strong></td>
+<td>尚未连接任何服务提供商。使用 <code>omp login</code> 登录，或设置密钥。</td>
+</tr>
+<tr>
+<td>未检测到本地模型服务器</td>
+<td>检查服务器是否正在运行，以及 omp 使用的地址是否正确。参见<a href="env.html">环境变量</a>中的 <code>OLLAMA_BASE_URL</code>、<code>LM_STUDIO_BASE_URL</code> 和 <code>LLAMA_CPP_BASE_URL</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见<a href="roles.html">模型与角色</a>和<a href="custom-models.html">自定义模型与本地模型</a>。</p>
+<h2 id="rate-limits-and-usage-limits">速率限制与用量限制</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>某个轮次因速率限制或用量限制而失败</td>
+<td>运行 <code>/usage</code> 查看各账户的用量和限制。</td>
+</tr>
+<tr>
+<td>想立即继续工作</td>
+<td>使用 <code>/switch &lt;model&gt;</code> 为当前会话切换到另一个模型。</td>
+</tr>
+<tr>
+<td>想在限制重置后继续工作</td>
+<td>运行 <code>/schedule reset &lt;prompt&gt;</code>。限制重置时，omp 会发送提示词。</td>
+</tr>
+<tr>
+<td>有一次已保存的重置机会</td>
+<td>使用 <code>/usage reset</code> 消耗这次机会。</td>
+</tr>
+<tr>
+<td>经常达到限制</td>
+<td>在 <code>retry.fallbackChains</code> 中设置备用模型，让 omp 自动切换到下一个模型。参见<a href="roles.html">模型与角色</a>。</td>
+</tr>
+<tr>
+<td>用量数据似乎不是最新的</td>
+<td>先运行 <code>omp usage invalidate</code>，再运行 <code>omp usage</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>omp 会自动重试失败的请求（<code>retry.enabled</code>，默认开启，最多尝试 <code>retry.maxRetries</code> 次，默认值为 <code>10</code>）。参见<a href="usage.html">速度、用量与费用</a>。</p>
+<h2 id="slow-or-stuck-turns">轮次缓慢或卡住</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>omp 仍在运行，但你想让它停止</td>
+<td>按 <code>Esc</code>。会话及其历史记录会完整保留。</td>
+</tr>
+<tr>
+<td>某个轮次中途失败</td>
+<td>按 <code>F5</code> 或运行 <code>/retry</code>。</td>
+</tr>
+<tr>
+<td>发往服务提供商的请求反复以同样的方式失败</td>
+<td>运行 <code>/fresh</code> 重置与服务提供商的连接状态，然后重试。对话记录不会改变。</td>
+</tr>
+<tr>
+<td>在长会话的后期，所有操作都变慢了</td>
+<td>上下文已满。先运行 <code>/context</code> 查看哪些内容占用了上下文，再运行 <code>/compact</code>。参见<a href="context.html">上下文与压缩</a>。</td>
+</tr>
+<tr>
+<td>omp 正在等待，但你不知道它在等什么</td>
+<td>工作状态行下方会列出仍在运行的后台任务。运行 <code>/jobs</code> 查看所有这些任务，运行 <code>/hub</code> 查看子智能体。待批准的请求或待回答的问题也会阻塞当前轮次。</td>
+</tr>
+<tr>
+<td>shell 命令一直不返回</td>
+<td>它可能在等待输入。按 <code>Esc</code>，然后让 omp 以不提示输入的方式运行该命令，或在后台运行它。</td>
+</tr>
+<tr>
+<td>慢的是模型，而不是 omp</td>
+<td>在支持的模型上试用 <code>/fast</code>，或使用 <code>/switch</code> 切换模型。</td>
+</tr>
+<tr>
+<td>界面本身响应迟缓或卡死</td>
+<td>运行 <code>/debug</code> 并选择 <strong>Report: performance issue</strong>。如果无法输入，请在另一个终端中运行 <code>omp debug profile &lt;pid&gt;</code>。</td>
+</tr>
+<tr>
+<td>omp 在提示符出现前就卡住了</td>
+<td>使用 <code>PI_DEBUG_STARTUP=1 omp</code> 启动 omp，使其输出各个启动阶段，并记下最后显示的阶段。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="terminal-display">终端显示</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>屏幕显示乱码或错位</td>
+<td>按 <code>Alt+L</code> 重绘屏幕。</td>
+</tr>
+<tr>
+<td>按 <code>Shift+Enter</code> 会发送消息</td>
+<td>你的终端不会上报该按键。使用 <code>Ctrl+J</code> 或 <code>Alt+Enter</code> 换行。</td>
+</tr>
+<tr>
+<td>按 <code>Ctrl+Enter</code> 没有反应</td>
+<td>Windows Terminal 不会发送该按键。请使用 <code>Ctrl+Q</code>。</td>
+</tr>
+<tr>
+<td>图像显示为乱码，或完全不显示</td>
+<td>根据你的终端，将 <code>PI_FORCE_IMAGE_PROTOCOL</code> 设置为 <code>kitty</code>、<code>iterm2</code>、<code>sixel</code> 或 <code>none</code>。</td>
+</tr>
+<tr>
+<td>动画闪烁或让人分心</td>
+<td>使用 <code>--motion reduced</code> 或 <code>--motion none</code> 启动，或设置 <code>tui.motion</code>。</td>
+</tr>
+<tr>
+<td>在 Windows 上粘贴图像没有反应</td>
+<td>使用 <code>Alt+V</code>。</td>
+</tr>
+<tr>
+<td>颜色、链接或通知不起作用</td>
+<td>运行 <code>/debug</code> 并选择 <strong>Test: terminal protocols</strong>，查看你的终端支持哪些功能。</td>
+</tr>
+<tr>
+<td>需要在缺陷报告中描述你的终端</td>
+<td>运行 <code>/debug</code> 并选择 <strong>View: terminal state</strong>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>按键问题参见<a href="keybindings.html">按键绑定</a>，颜色和符号问题参见<a href="themes.html">主题与状态行</a>。</p>
+<h2 id="mcp-servers">MCP 服务器</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务器的工具缺失</td>
+<td>运行 <code>/mcp list</code> 查看每个服务器的状态，然后运行 <code>/mcp test &lt;name&gt;</code> 尝试连接并读取错误。</td>
+</tr>
+<tr>
+<td>服务器连接较晚或断开</td>
+<td>运行 <code>/mcp reconnect &lt;name&gt;</code>。要重新加载所有服务器及其工具，请运行 <code>/mcp reload</code>。</td>
+</tr>
+<tr>
+<td>服务器要求你重新登录</td>
+<td>运行 <code>/mcp reauth &lt;name&gt;</code>。</td>
+</tr>
+<tr>
+<td>服务器已列出但处于关闭状态</td>
+<td>运行 <code>/mcp enable &lt;name&gt;</code>。</td>
+</tr>
+<tr>
+<td>服务器较慢，导致请求超时</td>
+<td>使用 <code>OMP_MCP_TIMEOUT_MS</code> 提高请求时限，单位为毫秒。默认值为 <code>30000</code>。</td>
+</tr>
+<tr>
+<td>会话启动时，较慢的服务器尚未就绪</td>
+<td>交互式启动默认等待 <code>250</code> 毫秒，然后服务器会在你工作时继续完成连接。提高 <code>mcp.startupTimeoutMs</code> 以延长等待时间。</td>
+</tr>
+<tr>
+<td>所有 MCP 服务器都未加载</td>
+<td>检查你是否使用了 <code>--no-tools</code> 启动。</td>
+</tr>
+<tr>
+<td>服务器关闭时，CI 运行应失败</td>
+<td>设置 <code>OMP_MCP_REQUIRE_READY=1</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见 <a href="mcp.html">MCP 服务器</a>。</p>
+<h2 id="plugins-extensions-and-skills">插件、扩展和技能</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>插件未加载</td>
+<td>运行 <code>omp plugin doctor</code>。添加 <code>--fix</code>，让它修复可修复的问题。</td>
+</tr>
+<tr>
+<td>你不知道加载了哪些内容</td>
+<td>在会话中运行 <code>/extensions</code>，或从 shell 运行 <code>omp plugin list</code>。</td>
+</tr>
+<tr>
+<td>插件新增的技能或命令没有显示</td>
+<td>运行 <code>/reload keep</code>。扩展钩子和工具需要重启后才能生效。</td>
+</tr>
+<tr>
+<td>插件已安装但未激活</td>
+<td>运行 <code>omp plugin enable &lt;name&gt;</code>。</td>
+</tr>
+<tr>
+<td>你怀疑扩展导致了问题</td>
+<td>使用 <code>omp --no-extensions</code> 启动。如果问题消失，请在 <code>/extensions</code> 中逐个重新启用扩展。</td>
+</tr>
+<tr>
+<td>技能未显示</td>
+<td>运行 <code>omp skill list</code>，查看此文件夹中的会话会加载哪些技能，以及相关警告。</td>
+</tr>
+<tr>
+<td>设置没有生效</td>
+<td>运行 <code>omp config get &lt;key&gt;</code> 查看 omp 使用的值。项目设置文件、环境变量或启动标志可能会覆盖你的设置。</td>
+</tr>
+</tbody></table>
+</div>
+<p>参见 <a href="plugins.html">插件和市场</a>、<a href="skills.html">技能</a>和<a href="settings.html">设置</a>。</p>
+<h2 id="collect-diagnostics">收集诊断信息</h2>
+<h3 id="from-inside-a-session">在会话内</h3>
+<p>运行 <code>/debug</code> 打开调试菜单。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>菜单项</th>
+<th>获取内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>报告：转储会话</strong></td>
+<td>立即写入的报告包。</td>
+</tr>
+<tr>
+<td><strong>报告：性能问题</strong></td>
+<td>复现问题期间的 CPU 性能分析文件，随后生成报告包。</td>
+</tr>
+<tr>
+<td><strong>报告：内存问题</strong></td>
+<td>内存统计信息和报告包。</td>
+</tr>
+<tr>
+<td><strong>查看：最近的日志</strong></td>
+<td>最近 50 条日志记录。</td>
+</tr>
+<tr>
+<td><strong>查看：系统信息</strong></td>
+<td>有关你的环境的详细信息。</td>
+</tr>
+<tr>
+<td><strong>查看：终端状态</strong></td>
+<td>omp 检测到的终端信息。</td>
+</tr>
+<tr>
+<td><strong>测试：终端协议</strong></td>
+<td>对样式、链接、图形和通知进行视觉测试。</td>
+</tr>
+<tr>
+<td><strong>导出：TUI 记录</strong></td>
+<td>以文本文件形式保存可见的对话。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="from-another-terminal">在另一个终端中</h3>
+<p>当会话无法响应输入时，使用 <code>omp debug</code>。它需要正在运行的 omp 的进程 ID，你可以通过 <code>ps</code> 查找。</p>
+<pre><code class="language-sh">omp debug profile 12345              # 10-second CPU profile
+omp debug profile 12345 --seconds 30
+omp debug report 12345               # the same bundle as &quot;Report: dump session&quot;
+omp debug memory 12345               # memory statistics and a bundle
+</code></pre>
+<p>结果会保存到 <code>~/.omp/reports</code>，命令会打印路径。<code>omp debug</code> 仅适用于正在运行的 omp 会话。完全冻结的会话无法响应；这种情况下，请改为发送日志文件。</p>
+<h3 id="logs-and-session-copies">日志和会话副本</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你需要的内容</th>
+<th>获取位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>日志文件</td>
+<td><code>~/.omp/logs</code>，每天、每个进程各有一个文件。</td>
+</tr>
+<tr>
+<td>更少或更多的日志详情</td>
+<td>将 <code>OMP_LOG_LEVEL</code> 设置为 <code>error</code>、<code>warn</code>、<code>info</code> 或 <code>debug</code>。</td>
+</tr>
+<tr>
+<td>可以安全分享的会话</td>
+<td>在会话中运行 <code>/dump anon</code>，或从 shell 运行 <code>omp anonymize</code>。两者都会写入一份副本，其中内容已脱敏，但结构得以保留。</td>
+</tr>
+<tr>
+<td>完整记录</td>
+<td>运行 <code>/dump</code>；若要生成包含子智能体的 zip 文件，则运行 <code>/dump all</code>。其中可能包含代码和机密信息。</td>
+</tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>警告：</strong> 报告包、日志和纯文本记录可能包含你的代码、提示词和文件路径。将它们附加到公开问题或发送匿名副本之前，请先阅读内容。</p>
+</blockquote>
+<h2 id="report-a-bug">报告错误</h2>
+<p>在 <a href="https://github.com/can1357/oh-my-pi/issues">omp 仓库</a>中创建问题。请包含：</p>
+<ol>
+<li><code>omp --version</code> 的输出。</li>
+<li>你的操作系统和终端。</li>
+<li>你做了什么、预期发生什么以及实际发生了什么，并附上准确的错误文本。</li>
+<li>通过 <code>/debug</code> 或 <code>omp debug report</code> 生成的报告包，或通过 <code>omp anonymize</code> 生成的匿名会话。</li>
+</ol>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="cli.html">CLI 参考</a>：本页面中使用的所有命令</li>
+<li><a href="env.html">环境变量</a>：本页面中使用的变量</li>
+<li><a href="keybindings.html">按键绑定</a>：修复无法使用的快捷键</li>
+<li><a href="install.html">安装和更新</a>：重新安装、更新或移除 omp</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="session-format.html" rel="prev" class="prev">← 会话格式</a>
+    
+  </nav>
+</main>
+</div>
+</body>
+</html>

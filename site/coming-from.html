@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="复用你在 Claude Code、Codex、OpenCode 或 pi 中的项目文件，导入过往会话，并将日常命令映射到 omp。">
+<title>从其他智能体迁移 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details open>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html" aria-current="page">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 从其他智能体迁移</summary><nav class="contents-groups" aria-label="文档"><details open>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html" aria-current="page">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 01</span><strong>入门</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>从其他智能体迁移</h1>
+    <p class="lede">复用你在 Claude Code、Codex、OpenCode 或 pi 中的项目文件，导入过往会话，并将日常命令映射到 omp。</p>
+  </header>
+  <article class="article"><p>如果你的仓库中已有为其他编程智能体编写的指令、技能、命令或 MCP 配置，omp 会自动加载项目级文件，因此你无需重写这些文件就能试用 omp。</p>
+<h2 id="what-omp-reads-natively">omp 原生读取的内容</h2>
+<p>omp 读取 Claude Code、Codex 和 OpenCode 的<strong>项目级</strong>配置，以及共享的 <code>.agent/</code> 和 <code>.agents/</code> 目录。它<strong>不会</strong>读取其他智能体在主目录下的文件夹（<code>~/.claude</code>、<code>~/.codex</code>、<code>~/.config/opencode</code> 或 <code>~/.pi</code>）。omp 的用户级配置位于 <code>~/.omp/agent</code>（使用配置档案时为 <code>~/.omp/profiles/&lt;name&gt;/agent</code>）以及 <code>~/.agent</code> / <code>~/.agents</code>。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>omp 读取的项目文件</th>
+<th>范围和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude Code</strong></td>
+<td><code>CLAUDE.md</code>（项目根目录及其上级目录，直至仓库根目录）、<code>&lt;cwd&gt;/.claude/CLAUDE.md</code>、<code>.claude/skills/*/SKILL.md</code>（逐级向上查找，直至仓库根目录）、<code>.claude/commands/*.md</code>、<code>.claude/.mcp.json</code> / <code>.claude/mcp.json</code>、根目录下的 <code>.mcp.json</code></td>
+<td><code>@path</code> 导入在 <code>CLAUDE.md</code> 内递归展开（最多 5 层）。<code>.claude/commands/dir/name.md</code> 下的嵌套命令也会注册为 <code>dir:name</code>。Claude 格式的 <code>.claude-plugin/</code> 包通过 omp 的市场安装或通过 <code>--plugin-dir</code> 传入时会被加载。</td>
+</tr>
+<tr>
+<td><strong>OpenAI Codex</strong></td>
+<td><code>AGENTS.md</code>（项目根目录及其上级目录，直至仓库根目录）、<code>&lt;cwd&gt;/.codex/config.toml</code>（<code>[mcp_servers.*]</code> 节）、<code>&lt;cwd&gt;/.codex/skills/</code></td>
+<td>仅从 <code>.codex/config.toml</code> 中读取 <code>[mcp_servers.*]</code>；其他 Codex 设置会被忽略。</td>
+</tr>
+<tr>
+<td><strong>OpenCode</strong></td>
+<td>项目根目录和 <code>.opencode/</code> 中的 <code>opencode.json</code> 和 <code>opencode.jsonc</code>（<code>mcp</code> 服务器）、<code>.opencode/skills/</code>、<code>.opencode/commands/</code></td>
+<td>支持在 MCP 配置中使用 OpenCode 的 <code>{env:VAR}</code> 和 <code>{file:path}</code> 替换，也支持扁平的 <code>mcp</code> 和嵌套的 <code>mcp.servers</code> 两种布局。</td>
+</tr>
+<tr>
+<td><strong>共享 <code>.agent/</code> 和 <code>.agents/</code></strong></td>
+<td><code>AGENTS.md</code>、<code>SYSTEM.md</code>、<code>skills/</code>、<code>rules/</code>、<code>prompts/</code>、<code>commands/</code></td>
+<td>在用户级（<code>~/.agent</code>、<code>~/.agents</code>）和项目级（从 <code>cwd</code> 逐级向上查找，直至仓库根目录）均会读取。</td>
+</tr>
+<tr>
+<td><strong>pi (pi-mono)</strong></td>
+<td>omp 的原生路径是 <code>.omp/</code> 和 <code>~/.omp/agent</code>，而不是 <code>.pi/</code> 或 <code>~/.pi</code></td>
+<td>在 <code>package.json</code> 中包含 <code>&quot;pi&quot;</code> 字段的扩展包，放在 <code>.omp/extensions</code> 或 <code>~/.omp/agent/extensions</code> 中时仍会加载。<code>PI_CONFIG_DIR</code> 和 <code>PI_CODING_AGENT_DIR</code> 仍可更改 omp 用户配置根目录的位置。</td>
+</tr>
+</tbody></table>
+</div>
+<p>要同时加载被 Git 忽略的本地文件（如 <code>AGENTS.local.md</code> 或 <code>CLAUDE.local.md</code>），请在 <code>~/.omp/agent/config.yml</code> 中将这些文件名添加到 <code>contextFiles.extra</code>，或通过 <code>/settings</code> → <strong>Context</strong> → <strong>Extra Context Files</strong> 添加。</p>
+<h2 id="first-launch-migration-offer">首次启动时的迁移提示</h2>
+<p>如果你以前运行 omp 时为其他工具（Claude Code、Codex、OpenCode、Cursor、Windsurf 或 GitHub Copilot）启用了主目录发现功能，那么下次交互式启动时，omp 会检测你从各工具的主目录继承了哪些内容——上下文文件、技能、命令、提示词、规则和 MCP 服务器——并逐一询问如何处理：</p>
+<ul>
+<li><strong>保留（使用符号链接）：</strong> 在 <code>~/.omp/agent</code> 中为每个文件创建符号链接，并将 MCP 服务器条目复制到 <code>~/.omp/agent/mcp.json</code>。</li>
+<li><strong>保留（使用副本）：</strong> 将每个文件和 MCP 服务器条目复制到 <code>~/.omp/agent</code>。</li>
+<li><strong>不保留：</strong> 不改动文件，也不再询问。</li>
+</ul>
+<p>从未启用过其他工具的主目录服务提供商的 omp 新用户不会看到此提示。要手动迁移其他智能体的个人文件：</p>
+<ul>
+<li>将个人指令复制或以符号链接方式放入 <code>~/.omp/agent/AGENTS.md</code>（或放入 <code>~/.agents/AGENTS.md</code> 以便在多个智能体之间共享）。</li>
+<li>将个人技能复制或以符号链接方式放入 <code>~/.omp/agent/skills/</code>（或 <code>~/.agents/skills/</code>）。</li>
+<li>将个人 MCP 服务器添加到 <code>~/.omp/agent/mcp.json</code>。</li>
+</ul>
+<h3 id="import-past-sessions">导入以往会话</h3>
+<p>你可以直接从 Claude Code 或 Codex 导入对话：</p>
+<pre><code class="language-sh"># Open the Claude Code or Codex session picker on launch
+omp --from-claude
+omp --from-codex
+</code></pre>
+<p>与 <code>omp --resume</code> 一样，选择器会列出当前文件夹中记录的会话；按 Tab 可查看所有项目的会话。导入的对话使用 omp 自己的工具：命令、文件读取和编辑、搜索及计划等操作会显示为 omp 的 <code>bash</code>、<code>read</code>、<code>edit</code>、<code>grep</code>、<code>todo</code> 等工具，因此模型可以使用现有工具从上次中断的地方继续。</p>
+<p>也可以在现有的 omp 会话中导入：</p>
+<pre><code class="language-text">/resume @claude
+/resume @codex
+</code></pre>
+<h2 id="command-and-concept-map">命令与概念对照表</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>OpenCode</th>
+<th>omp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目指令</td>
+<td><code>CLAUDE.md</code></td>
+<td><code>AGENTS.md</code></td>
+<td><code>AGENTS.md</code></td>
+<td><code>.omp/AGENTS.md</code>（也读取 <code>AGENTS.md</code>、<code>CLAUDE.md</code>）</td>
+</tr>
+<tr>
+<td>始终强制执行的规则</td>
+<td><code>CLAUDE.md</code></td>
+<td><code>AGENTS.md</code></td>
+<td><code>AGENTS.md</code></td>
+<td><code>.omp/RULES.md</code> 和<a href="ttsr.html">流规则</a></td>
+</tr>
+<tr>
+<td>登录</td>
+<td><code>/login</code></td>
+<td><code>codex login</code></td>
+<td><code>/connect</code></td>
+<td><code>/login</code> 或 <code>omp login</code></td>
+</tr>
+<tr>
+<td>切换模型</td>
+<td><code>/model</code></td>
+<td><code>/model</code></td>
+<td><code>/models</code></td>
+<td><code>/model</code>（默认）或 <code>/switch</code>（当前会话）</td>
+</tr>
+<tr>
+<td>推理力度</td>
+<td>Effort toggle</td>
+<td>Reasoning effort</td>
+<td>Variants</td>
+<td><code>/effort</code> 或 <code>Shift+Tab</code></td>
+</tr>
+<tr>
+<td>编辑前先制定计划</td>
+<td>Plan mode（<code>Shift+Tab</code>）</td>
+<td>Plan mode</td>
+<td>Plan agent（<code>Tab</code>）</td>
+<td><code>/plan</code> 或 <code>Alt+Shift+P</code></td>
+</tr>
+<tr>
+<td>压缩上下文</td>
+<td><code>/compact</code></td>
+<td><code>/compact</code></td>
+<td><code>/compact</code></td>
+<td><code>/compact</code> 或 <code>/handoff</code></td>
+</tr>
+<tr>
+<td>重新开始</td>
+<td><code>/clear</code></td>
+<td><code>/new</code></td>
+<td><code>/new</code></td>
+<td><code>/new</code>（新会话）或 <code>/clear</code>（在当前会话中重置上下文）</td>
+</tr>
+<tr>
+<td>恢复会话</td>
+<td><code>claude --resume</code> / <code>-c</code></td>
+<td><code>codex resume</code></td>
+<td><code>opencode -c</code></td>
+<td><code>omp --resume</code>（<code>-r</code>） / <code>omp --continue</code>（<code>-c</code>） / <code>/resume</code></td>
+</tr>
+<tr>
+<td>回退或创建分支</td>
+<td><code>/rewind</code>（<code>Esc Esc</code>）</td>
+<td>Fork / undo</td>
+<td><code>/undo</code></td>
+<td><code>/tree</code> 和 <code>/fork</code></td>
+</tr>
+<tr>
+<td>快速插问</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>/btw</code>（或使用 <code>?</code> 前缀）和 <code>/tan</code></td>
+</tr>
+<tr>
+<td>无头模式 / 脚本运行</td>
+<td><code>claude -p</code></td>
+<td><code>codex exec</code></td>
+<td><code>opencode run</code></td>
+<td><code>omp -p</code></td>
+</tr>
+<tr>
+<td>审批设置</td>
+<td>Permission modes</td>
+<td>Approval policy</td>
+<td>Permissions</td>
+<td><code>tools.approvalMode</code>（<code>/settings</code> → <strong>Approvals</strong>）</td>
+</tr>
+<tr>
+<td>MCP 配置</td>
+<td><code>.mcp.json</code></td>
+<td><code>.codex/config.toml</code></td>
+<td><code>opencode.json</code></td>
+<td><code>.omp/mcp.json</code> / <code>~/.omp/agent/mcp.json</code>（以及上文列出的项目文件）</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="what-does-not-carry-over">不会沿用的内容</h2>
+<ul>
+<li><strong>其他工具的主目录配置：</strong> 不会自动读取 <code>~/.claude</code>、<code>~/.codex</code>、<code>~/.config/opencode</code> 和 <code>~/.pi</code>，也不会自动读取 Cursor、Windsurf、Copilot、Gemini CLI 或 Cline 的目录。</li>
+<li><strong>工具专用设置文件：</strong> 不会导入 <code>~/.claude/settings.json</code>、<code>.claude/settings.local.json</code>、<code>config.toml</code> 中的 Codex 模型和沙箱配置键，以及 <code>opencode.json</code> 中的 OpenCode 主题、快捷键或智能体定义。请在 <code>/settings</code> 或 <code>~/.omp/agent/config.yml</code> 中进行相应配置。</li>
+<li><strong>登录令牌和凭据：</strong> 服务提供商的登录凭据存储在 omp 自己的凭据数据库中。请使用 <code>/login</code> 登录，或导出你的服务提供商 API 密钥。</li>
+<li><strong><code>settings.json</code> 中的 Claude Code 权限规则和 shell 钩子：</strong> 使用<a href="approvals.html">工具审批</a>（包括 <code>toolInterceptor</code> 和 <code>tools.restrictedFolders</code>）重新设置工具限制，并参照<a href="extension-authoring.html">编写扩展</a>重新创建生命周期钩子。</li>
+<li><strong>pi <code>.pi/</code> 路径和旧版渲染器扩展：</strong> 将 <code>.pi/extensions</code> 移至 <code>.omp/extensions</code>（或 <code>~/.omp/agent/extensions</code>）。直接自定义编辑器或渲染行为的旧版 pi 扩展需要更新，以使用 omp 当前的<a href="extension-authoring.html">扩展 API</a>。</li>
+</ul>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="context-files.html">上下文文件</a>：发现顺序、<code>RULES.md</code>、<code>@</code> 导入和 <code>contextFiles.extra</code>。</li>
+<li><a href="sessions.html">会话</a>：跨项目恢复会话，以及固定、重命名、移动和导入会话。</li>
+<li><a href="approvals.html">工具审批</a>：设置审批模式、受限文件夹和拦截器规则。</li>
+<li><a href="extend.html">扩展 omp 的方式</a>：将钩子、技能、命令和 MCP 服务器映射到 omp 中的对应功能。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="how-it-works.html" rel="prev" class="prev">← omp 的工作原理</a>
+    <a href="best-practices.html" rel="next" class="next">最佳实践 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="对差异、拉取请求或计划进行严格的只读审查，添加你自己的备注，并推动 CI 变绿。">
+<title>代码审查 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html" aria-current="page">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 代码审查</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html" aria-current="page">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 05</span><strong>工具与功能</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>代码审查</h1>
+    <p class="lede">对差异、拉取请求或计划进行严格的只读审查，添加你自己的备注，并推动 CI 变绿。</p>
+  </header>
+  <article class="article"><p>omp 有四个审查命令，各有不同用途：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你的需求</th>
+<th>使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>让 omp 在差异、拉取请求或合并请求中查找缺陷</td>
+<td><code>/review</code></td>
+</tr>
+<tr>
+<td>为差异、文件或回复写下自己的批注，并交给 omp</td>
+<td><code>/annotate</code></td>
+</tr>
+<tr>
+<td>在批准 omp 的计划前对其发表评论</td>
+<td><code>/plan-review</code></td>
+</tr>
+<tr>
+<td>让 omp 持续修复并推送，直到 CI 通过</td>
+<td><code>/green</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>/review</code> 比直接说“审查一下这个”更严格。它锁定一份确切的差异，滤除生成内容带来的噪声，只报告能够证实是由该差异引入的缺陷，并将每个缺陷关联到发生变更的行。代码风格、文档小问题和原有缺陷不在审查范围内。如果你想要设计建议，请使用普通提示词。</p>
+<h2 id="review-your-changes">审查你的变更</h2>
+<pre><code class="language-text">/review
+</code></pre>
+<p>omp 会打开 <strong>Review Mode</strong> 菜单：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>审查内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Review PR owner/repo#N from conversation</strong></td>
+<td>此对话中最近提到的拉取请求或合并请求。最多列出三个。</td>
+</tr>
+<tr>
+<td><strong>1. Review against a base branch (PR Style)</strong></td>
+<td>当前分支相对于你所选基准分支引入的所有变更。请在创建 PR 前使用此选项。</td>
+</tr>
+<tr>
+<td><strong>2. Review uncommitted changes</strong></td>
+<td>一并审查已暂存和未暂存的变更。在 Jujutsu 仓库中，审查工作副本的差异。</td>
+</tr>
+<tr>
+<td><strong>3. Review a specific commit</strong></td>
+<td>从最近的 20 个提交中选取一个提交。</td>
+</tr>
+<tr>
+<td><strong>4. Review a specific PR/MR</strong></td>
+<td>从可搜索的列表中选取一个尚未关闭的拉取请求或合并请求。</td>
+</tr>
+<tr>
+<td><strong>5. Custom review instructions</strong></td>
+<td>使用你自己的审查指示；如果有未提交的差异，就将这些指示应用于该差异。</td>
+</tr>
+</tbody></table>
+</div>
+<p>审查不会编辑文件。完成后会给出发现的问题列表和审查结论。</p>
+<h2 id="skip-the-menu">跳过菜单</h2>
+<p>为 <code>/review</code> 指定目标，它就会立即开始审查。目标后面的文字均作为审查重点。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>审查内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/review https://github.com/acme/widgets/pull/418</code></td>
+<td>该 GitHub 拉取请求</td>
+</tr>
+<tr>
+<td><code>/review acme/widgets#418</code></td>
+<td>同一个拉取请求，使用简写形式</td>
+</tr>
+<tr>
+<td><code>/review #418</code></td>
+<td>当前检出内容所属 GitHub 仓库中的第 418 号拉取请求</td>
+</tr>
+<tr>
+<td><code>/review !7</code></td>
+<td>当前检出内容所属 GitLab 项目中的第 7 号合并请求</td>
+</tr>
+<tr>
+<td><code>/review ../api #12</code></td>
+<td><code>../api</code> 中的仓库的第 12 号拉取请求</td>
+</tr>
+<tr>
+<td><code>/review pr://acme/widgets/418</code></td>
+<td>通过 <code>pr://</code> 引用指定的拉取请求</td>
+</tr>
+<tr>
+<td><code>/review #418 focus on authorization checks</code></td>
+<td>第 418 号拉取请求，并指定审查重点</td>
+</tr>
+<tr>
+<td><code>/review focus on cancellation and cleanup</code></td>
+<td>打开菜单，然后将审查重点应用于你选择的目标</td>
+</tr>
+</tbody></table>
+</div>
+<p>GitLab 合并请求 URL 和 <code>mr://</code> 引用的用法相同。拉取请求需要 GitHub CLI（<code>gh</code>），合并请求需要 GitLab CLI（<code>glab</code>），两者都必须登录有权读取仓库的账户。参见 <a href="github.html">GitHub 和 GitLab</a>。</p>
+<p>拉取请求或合并请求的审查以 omp 获取的差异为准。审查不会混入本地检出的文件，因为本地检出的内容可能处于另一个修订版本。omp 在复用缓存的差异之前会检查是否有更新的修订版本。</p>
+<p>清晰的审查重点会指出可能发生故障的边界：</p>
+<pre><code class="language-text">/review focus on backward compatibility of the saved session format
+/review #418 focus on partial writes, retries, and idempotency
+</code></pre>
+<h2 id="what-gets-reviewed">审查范围</h2>
+<p>审查开始前，omp 会滤除只会增加噪声的文件，并告诉你跳过了哪些文件：</p>
+<ul>
+<li>锁文件，例如 <code>package-lock.json</code>、<code>Cargo.lock</code> 和 <code>poetry.lock</code></li>
+<li>经压缩的文件、生成的文件、快照和源映射</li>
+<li>顶层的 <code>dist/</code>、<code>build/</code> 和 <code>out/</code> 目录，以及 <code>node_modules</code></li>
+</ul>
+<p>如果没有剩余文件，审查会停止并显示 <strong>No reviewable files (all changes filtered out)</strong>，而不是报告未发现问题。</p>
+<p>omp 会将差异交给一个或多个 <code>reviewer</code> 子智能体。小型变更由一个审查者处理；大型变更则拆分给多个审查者并行处理，相关文件及其测试会分在同一组。审查者可以读取代码并运行只读的版本控制命令，但不能编辑文件或启动构建。</p>
+<h2 id="read-the-result">查看审查结果</h2>
+<p>每个发现的问题都包含：</p>
+<ul>
+<li><strong>优先级</strong>，从 <code>P0</code> 到 <code>P3</code></li>
+<li><strong>置信度</strong>，从 <code>0.0</code> 到 <code>1.0</code>：缺陷确实存在的可能性</li>
+<li>标题、说明触发条件和影响的解释，以及文件和其中一小段行号范围</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>P0</code></td>
+<td>阻止发布，例如数据损坏或身份验证被绕过</td>
+</tr>
+<tr>
+<td><code>P1</code></td>
+<td>影响较大。请在下一个周期修复。</td>
+</tr>
+<tr>
+<td><code>P2</code></td>
+<td>影响中等，例如某个边界情况处理不当。后续应予修复。</td>
+</tr>
+<tr>
+<td><code>P3</code></td>
+<td>仅供参考。可酌情处理。</td>
+</tr>
+</tbody></table>
+</div>
+<p>置信度不等于严重程度。置信度为 <code>0.55</code> 的 <code>P0</code> 指出的是一个严重问题，但证据薄弱。置信度为 <code>0.98</code> 的 <code>P2</code> 指出的是一个影响范围有限、但几乎确定存在的问题。</p>
+<p>审查结论是 <strong>correct</strong> 或 <strong>incorrect</strong>，并附有简短说明和单独的置信度。<strong>Correct</strong> 表示按这些规则没有发现缺陷或阻塞问题，并不代表代码风格、文档或性能达标。</p>
+<h2 id="act-on-findings">处理发现的问题</h2>
+<p><code>/review</code> 从不应用修复。请逐项决定如何处理，然后明确提出你的要求：</p>
+<pre><code class="language-text">The P1 finding in src/auth/refresh.ts is valid. Fix the race without changing the public
+token API, run the auth tests, and show me the result.
+</code></pre>
+<pre><code class="language-text">The P2 finding assumes retries can overlap, but this worker is single-flight.
+Confirm that from the code and leave it unchanged.
+</code></pre>
+<p>完成大规模修复后，再运行一次 <code>/review</code>。</p>
+<h2 id="add-your-own-notes-with-annotate">使用 <code>/annotate</code> 添加你自己的批注</h2>
+<p><code>/annotate</code> 会以全屏视图打开内容，让你逐行添加批注。完成后，批注会整理成一条供 omp 使用的结构化消息。当你已经有了明确的看法，并希望准确表达时，可以使用它。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>批注对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/annotate</code></td>
+<td>打开 <strong>Select content to annotate</strong> 菜单</td>
+</tr>
+<tr>
+<td><code>/annotate code-review</code></td>
+<td>差异：支持与 <code>/review</code> 相同的目标和参数</td>
+</tr>
+<tr>
+<td><code>/annotate last</code></td>
+<td>omp 的最新回复</td>
+</tr>
+<tr>
+<td><code>/annotate session</code></td>
+<td>你从当前会话中选取的一条消息或一个代码块</td>
+</tr>
+<tr>
+<td><code>/annotate src/auth.ts</code></td>
+<td>文件</td>
+</tr>
+<tr>
+<td><code>/annotate &quot;some text&quot;</code></td>
+<td>引号内的原样文本</td>
+</tr>
+</tbody></table>
+</div>
+<p>在视图中：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Up</code> / <code>Down</code></td>
+<td>在行或文件之间移动</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>为当前行添加批注</td>
+</tr>
+<tr>
+<td><code>Shift+A</code></td>
+<td>为整个文件或整段文本添加批注</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>编辑批注</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>撤销</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>在各窗格与操作区之间切换</td>
+</tr>
+</tbody></table>
+</div>
+<p>完成后，选择一项操作：</p>
+<ul>
+<li><strong>Continue with LLM review</strong>（仅适用于差异）会对同一份差异启动 <code>/review</code>，并以你的批注作为审查指引。</li>
+<li><strong>Paste annotations into prompt</strong> 会将批注粘贴到提示词中，以便你在发送前编辑。</li>
+<li><strong>Discard notes and close</strong> 会在再次确认后丢弃所有批注。</li>
+</ul>
+<p>对文本来源的批注始终会粘贴到提示词中，不会代你发送。未完成的批注会随会话保存：运行 <code>/annotate</code> 并选择 <strong>Saved draft</strong> 即可继续。</p>
+<h2 id="comment-on-a-plan-with-plan-review">使用 <code>/plan-review</code> 对计划发表评论</h2>
+<p>在<a href="plan.html">计划模式</a>下，omp 会先在审查视图中展示计划，再进行代码变更。<code>/plan-review</code> 会重新打开最新计划的审查视图，例如在你关闭视图去核对某些内容之后。按 <code>a</code> 为某一节或某一行添加批注。计划中有批注时，<strong>Refine plan</strong> 会将批注发回给 omp，让它再修订一轮。<strong>Save</strong> 会将计划写入文件，并保持审查视图打开。</p>
+<p><code>/plan-review</code> 仅在计划模式处于启用状态时有效。</p>
+<h2 id="drive-ci-to-green-with-green">使用 <code>/green</code> 让 CI 通过</h2>
+<pre><code class="language-text">/green
+</code></pre>
+<p><code>/green</code> 会指示 omp 持续执行，直到当前分支的 CI 通过。omp 会监视当前提交的工作流运行，读取任何失败作业的日志，做出最小且正确的修复，推送并监视新提交。它会重复此过程，直到最新提交通过。</p>
+<p>启用 GitHub 工具时，它会使用该工具的 Actions 监视功能；否则使用 <code>gh</code> CLI。</p>
+<blockquote>
+<p><strong>警告：</strong> <code>/green</code> 会在循环过程中将提交推送到你的远程仓库；每次推送是否会先询问，取决于你的<a href="approvals.html">审批模式</a>。如果当前提交带有标签，omp 会将该标签移到每个新提交上，并一并推送分支和标签。请在允许这样操作的分支上运行它。</p>
+</blockquote>
+<h2 id="review-without-the-interactive-ui">不使用交互式 UI 进行审查</h2>
+<p>在<a href="headless.html">无头运行</a>中没有菜单。指定目标，或者让 omp 以你的文字为重点来审查近期更改：</p>
+<pre><code class="language-sh">omp -p &quot;/review https://github.com/acme/widgets/pull/418 focus on API compatibility&quot;
+omp -p &quot;/review focus on authentication regressions&quot;
+</code></pre>
+<p>在此处，<code>/annotate code-review</code> 的行为与 <code>/review</code> 相同。其他 <code>/annotate</code> 来源需要使用交互式 UI。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>消息</th>
+<th>修复方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>未找到未提交的更改</strong></td>
+<td>工作树是干净的。对于已提交的工作，请选择基分支模式或提交模式。</td>
+</tr>
+<tr>
+<td><strong>未找到差异内容</strong></td>
+<td>更改存在，但不会产生差异，通常是因为它们仅包含未跟踪文件。暂存这些文件，然后再次运行 <code>/review</code>。</td>
+</tr>
+<tr>
+<td><strong><code>base</code> 与 <code>branch</code> 之间没有更改</strong></td>
+<td>你选择了当前分支，或选择了一个已包含你所做更改的基分支。请选择另一个基分支。</td>
+</tr>
+<tr>
+<td><strong><code>base</code> 与 <code>branch</code> 之间没有共同历史</strong></td>
+<td>这两个分支互不相关。请选择你实际从其分叉的分支。</td>
+</tr>
+<tr>
+<td><strong>未找到 Git 分支</strong>、<strong>未找到提交</strong></td>
+<td>在你要审查的仓库中运行 omp。</td>
+</tr>
+<tr>
+<td><strong>没有可审查的文件（所有更改都已过滤掉）</strong></td>
+<td>每个已更改文件都是无关内容。这不代表审查结果干净；如果这些文件是否重要，请在普通提示词中询问。</td>
+</tr>
+<tr>
+<td><strong>… 中没有仓库；使用 /review <code>&lt;dir&gt;</code> 或 /review owner/repo#N</strong></td>
+<td>omp 不在检出目录中。请指定文件夹或完整引用。</td>
+</tr>
+<tr>
+<td><strong>无法解析 … 中的 #N</strong></td>
+<td><code>gh</code> 或 <code>glab</code> 无法确定仓库。请使用完整的 <code>owner/repo#N</code> 格式或 URL。</td>
+</tr>
+<tr>
+<td><strong>获取 … 的 PR 差异失败</strong>、<strong>获取 … 的 MR 差异失败</strong></td>
+<td>检查 <code>gh auth status</code> 或 <code>glab auth status</code>，并确认你的账户可以读取该仓库。</td>
+</tr>
+<tr>
+<td>你提到的拉取请求未出现在菜单中</td>
+<td>这里只列出最近的三个。请将其作为参数传入。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="github.html">GitHub 和 GitLab</a>：设置 <code>gh</code> 和 <code>glab</code>，检出 PR，监视 CI</li>
+<li><a href="commit.html">提交与 git</a>：提交已审查的工作，并使用 <code>/git</code> 浏览差异</li>
+<li><a href="plan.html">计划模式</a>：了解计划审查适用的场景</li>
+<li><a href="security.html">安全扫描</a>：针对漏洞的专项审查</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="computer.html" rel="prev" class="prev">← 桌面控制</a>
+    <a href="commit.html" rel="next" class="next">提交与 git →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="通过服务层级调整响应速度，跟踪套餐限制和已保存的重置时间，在多个账户之间轮换，并监控支出。">
+<title>速度、用量与成本 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html" aria-current="page">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 速度、用量与成本</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html" aria-current="page">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 04</span><strong>模型与账户</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>速度、用量与成本</h1>
+    <p class="lede">通过服务层级调整响应速度，跟踪套餐限制和已保存的重置时间，在多个账户之间轮换，并监控支出。</p>
+  </header>
+  <article class="article"><p>omp 让你直接控制服务提供商处理请求的速度、订阅配额的消耗方式以及会话费用。速度切换会立即对当前会话生效；持久化服务层级设置、账号轮换和支出上限在交互式使用和自动化运行中均有效。</p>
+<p>可以立即运行的常用命令：</p>
+<pre><code class="language-text">/fast            # toggle faster priority serving for the active model
+/slow            # toggle lower-cost flex serving (or Anthropic low priority)
+/usage           # view current plan limits and reset timers
+</code></pre>
+<p>在 Shell 中：</p>
+<pre><code class="language-sh">omp usage
+omp --warn-cost 5 --max-cost 15 &quot;Refactor the test suite&quot;
+</code></pre>
+<h2 id="change-speed-with-fast-ultrafast-and-slow">使用 <code>/fast</code>、<code>/ultrafast</code> 和 <code>/slow</code> 更改速度</h2>
+<p>速度命令可切换当前会话的服务提供商服务层级，不会更改已保存的设置。不带参数运行任一命令即可切换模式；传入 <code>on</code> 或 <code>off</code> 可显式设置模式（<code>/slow</code> 也接受 <code>status</code>）。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>通俗说明</th>
+<th>支持的服务提供商</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/fast [on|off]</code></td>
+<td>请求使用服务提供商的优先或快速通道。响应更快，但 token 单价更高或套餐配额消耗更快。</td>
+<td>OpenAI / Codex（<code>priority</code>）、直连 Anthropic（支持的 Claude 模型使用 <code>speed: &quot;fast&quot;</code>；在 Bedrock/Vertex 上会忽略此设置）、Google Gemini API 和 Vertex（<code>priority</code>）、Devin 快速通道</td>
+</tr>
+<tr>
+<td><code>/ultrafast [on|off]</code></td>
+<td>在服务提供商明确提供最低延迟服务层级时请求使用该层级。旧版 <code>/fast ultra</code> 也可启用此模式。</td>
+<td>支持此模式的 OpenAI API 预览模型和 Codex/中继模型</td>
+</tr>
+<tr>
+<td><code>/slow [on|off|status]</code></td>
+<td>以更高的延迟换取更低的费用或更长的可用时间。</td>
+<td>OpenAI 和 Google（<code>flex</code> 层级：更便宜，但更慢）；Anthropic 订阅（达到会话上限后，如果 Anthropic 提供低优先级通道，则通过该通道继续运行）</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果处理某个轮次的 OpenAI/Codex 账号拒绝使用更快的服务层级，omp 会以标准速度重试该轮次，而不是直接失败。</p>
+<h3 id="service-tiers-in-plain-words">服务层级通俗说明</h3>
+<p>你可以在 <code>/settings</code> 或 <code>~/.omp/agent/config.yml</code> 中为每个服务提供商系列设置默认服务层级，让新会话自动使用该层级：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>层级值</th>
+<th>含义</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>none</code></td>
+<td>省略服务层级参数（采用服务提供商的标准行为）。</td>
+<td>所有系列（默认）</td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td>由服务提供商选择其默认层级。</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>按标准优先级处理。</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>flex</code></td>
+<td>在有闲置容量时以更低费用处理，但延迟更高。</td>
+<td>OpenAI、Google</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>有可用的 OpenAI Scale Tier 额度时使用该额度。</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td>处理速度更快，但费用更高或配额消耗更快。</td>
+<td>OpenAI、Anthropic、Google、Devin</td>
+</tr>
+<tr>
+<td><code>ultrafast</code></td>
+<td>在可用时以最低延迟处理请求。</td>
+<td>OpenAI</td>
+</tr>
+</tbody></table>
+</div>
+<p>配置示例：</p>
+<pre><code class="language-yaml">tier:
+  openai: priority
+  google: flex
+  subagent: inherit   # tracks the main session&#39;s live /fast state
+  advisor: none       # keep advisor calls on standard speed
+</code></pre>
+<p>如果只想在本次启动时为 OpenAI 模型设置服务层级，请传入 <code>--service-tier &lt;value&gt;</code>（例如 <code>omp --service-tier flex</code>）。</p>
+<h3 id="anthropic-slow-mode">Anthropic 慢速模式</h3>
+<p>使用 Claude 订阅时，<code>/slow on</code> 会设置 <code>providers.anthropic.slowMode: auto</code>。当会话达到 5 小时上限且 Anthropic 提供低优先级通道时，omp 会在短暂的收尾宽限期（如有）结束后自动切换到该通道。每周上限仍然适用，等待闲置容量期间，响应可能会暂停。运行 <code>/slow off</code> 可恢复标准行为。</p>
+<h2 id="check-usage-limits-and-history">查看用量限制和历史记录</h2>
+<p>在会话中运行 <code>/usage</code>（或 <code>/usage show</code>），可查看所有已通过身份验证的账号当前的配额窗口、剩余配额、套餐层级和重置倒计时（例如 Claude 的 5 小时／每周／额外用量计量项、ChatGPT/Codex 的 5 小时／每周／Spark 计量项、Kiro 的每月／奖励／附加额度、ClinePass 的配额窗口，以及 GitHub Copilot 和 LiteLLM 的用量信息）。</p>
+<p>在 Shell 中，<code>omp usage</code> 会输出相同的明细，并提供额外的报告选项：</p>
+<pre><code class="language-sh">omp usage                         # live breakdown across all providers
+omp usage --provider anthropic    # filter to one provider
+omp usage --redact                # shorten emails/IDs for sharing screenshots
+omp usage --json                  # machine-readable output
+omp usage --history --days 30     # recorded hourly usage-limit snapshots
+omp usage clients --days 30       # per-machine / per-app token burn (broker/gateway)
+omp usage accounts                # OAuth identity keys for account pools (no tokens)
+omp usage invalidate              # clear cached usage reports
+</code></pre>
+<blockquote>
+<p><strong>注意：</strong> 用量报告取决于各服务提供商公开的信息。对于不公布配额数值的服务提供商，例如使用按量付费 API 密钥的服务提供商，不会在 <code>/usage</code> 中显示。</p>
+</blockquote>
+<h2 id="spend-saved-rate-limit-resets">使用已保存的速率限制重置额度</h2>
+<p>如果你的 ChatGPT（Codex）或 Claude 订阅有已保存的速率限制重置额度，可以在会话或 Shell 中列出或兑换这些额度：</p>
+<pre><code class="language-sh">omp usage reset                # list saved resets with each account&#39;s &lt;provider&gt;/&lt;id&gt;
+omp usage reset codex/3        # spend one saved reset on account 3
+</code></pre>
+<p>在会话中，运行 <code>/usage reset</code> 可打开选择器，运行 <code>/usage reset &lt;provider&gt;/active</code> 可为当前账号使用一次重置额度。</p>
+<p>你也可以让 omp 在账号受限且需要长时间等待时自动兑换已保存的重置额度，或在额度即将过期时及时使用。Codex（<code>codexResets.*</code>）和 Claude（<code>claudeResets.*</code>）分别配置，每个窗口（<code>autoRedeem5h</code>、<code>autoRedeemWeekly</code>，以及 <code>claudeResets.autoRedeemFable</code>）均默认为 <code>unset</code>：</p>
+<ul>
+<li><code>unset</code> — 使用前以交互方式询问；无头运行时从不使用。</li>
+<li><code>yes</code> — 自动使用符合条件的重置额度，无需询问。</li>
+<li><code>no</code> — 从不为该窗口使用重置额度。</li>
+</ul>
+<h2 id="rotate-across-multiple-accounts">在多个账号间轮换</h2>
+<p>如果你在同一家服务提供商有多个订阅、组织或工作区，例如同时拥有个人 Claude Max 账号和一个 Team 席位，或拥有两个 ChatGPT 工作区，请再次运行 <code>/login &lt;provider&gt;</code>，并逐一登录。</p>
+<p>omp 会自动：</p>
+<ul>
+<li>将需要特定套餐的模型（例如 Pro 套餐中的 Codex <code>-spark</code> 模型）路由到符合条件的账号；</li>
+<li>按剩余配额在各账号间分配负载；</li>
+<li>在某个账号达到速率限制时轮换到下一个可正常使用的账号。</li>
+</ul>
+<p>要在达到硬性上限<em>之前</em>切换账号（随后再切换到已配置的备用模型），请启用基于用量的回退：</p>
+<pre><code class="language-yaml">retry:
+  usageAwareFallback: true
+  usageReservePct: 10
+  usageReservePolicy: confirm   # confirm | auto | fail-closed
+</code></pre>
+<p>如果希望特定子智能体仅使用部分 OAuth 账号，请在 <code>task.agentAccountPools</code> 中列出这些账号的身份键（从 <code>omp usage accounts</code> 获取）：</p>
+<pre><code class="language-yaml">task:
+  agentAccountPools:
+    reviewer:
+      anthropic:
+        - &quot;email:you@company.com|org:org-team&quot;
+</code></pre>
+<p>使用账号池的服务提供商只会为该智能体使用列出的账号，绝不会回退到 API 密钥。</p>
+<h2 id="track-and-cap-cost">跟踪费用并设置上限</h2>
+<p>omp 会跟踪主会话及其子智能体的 token 用量和计量费用：</p>
+<ul>
+<li><strong>状态栏：</strong> 内置的 <code>cost</code> 区段显示当前会话的累计支出（已包含在默认状态栏预设中；如需自定义区段，请参阅<a href="themes.html">主题与状态栏</a>）。</li>
+<li><strong>Agent Hub（<code>Alt+A</code>）：</strong> 显示各子智能体的 token 用量、请求次数、活跃时长和计量费用。</li>
+<li><strong>本地统计仪表板：</strong> 在会话中运行 <code>/stats</code>（或在 Shell 中运行 <code>omp stats</code>），可打开本地网页仪表板，查看已保存会话的 token 用量和费用汇总。</li>
+<li><strong>支出上限：</strong> 传入 <code>--warn-cost &lt;usd&gt;</code> 可在会话总支出（包括子智能体）达到阈值时发出一次警告；传入 <code>--max-cost &lt;usd&gt;</code> 可在达到上限后停止发送新的模型请求（已发出的请求会继续完成；<code>--print</code> 模式会以退出码 <code>3</code> 退出）。</li>
+</ul>
+<pre><code class="language-sh">omp --print --warn-cost 2 --max-cost 5 &quot;Update the API client and run tests&quot;
+</code></pre>
+<h3 id="prompt-caching-and-cache-warming">提示词缓存和缓存预热</h3>
+<p>提示词缓存可以降低长会话的延迟和 token 费用。以下两项设置控制 omp 如何管理受支持的服务提供商（Anthropic、Bedrock、OpenRouter、OpenAI）上的缓存有效期：</p>
+<ul>
+<li><code>providers.cacheRetention</code>（<code>auto</code> 默认、<code>short</code>、<code>long</code>、<code>none</code>）：<code>auto</code> 使用服务提供商默认值（Anthropic OAuth 订阅为 1 小时，API 密钥为 5 分钟）；<code>long</code> 在支持的情况下请求更长的 TTL；<code>none</code> 禁用提示词缓存。</li>
+<li><code>providers.cacheWarming</code>（<code>idle</code> 默认、<code>streaming</code>、<code>off</code>）：在暖提示词前缀过期前不久刷新它，这样多步工具运行或短暂暂停就不必再次支付完整的缓存写入成本。如果你不希望轮次之间发送后台保活请求，请设为 <code>off</code>。</li>
+</ul>
+<h2 id="settings">设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tier.openai</code></td>
+<td><code>none</code></td>
+<td>默认 OpenAI / Codex 服务层级（<code>none</code>、<code>auto</code>、<code>default</code>、<code>flex</code>、<code>scale</code>、<code>priority</code>、<code>ultrafast</code>）。</td>
+</tr>
+<tr>
+<td><code>tier.anthropic</code></td>
+<td><code>none</code></td>
+<td>默认直连 Anthropic 层级（<code>none</code>、<code>priority</code>）。</td>
+</tr>
+<tr>
+<td><code>tier.google</code></td>
+<td><code>none</code></td>
+<td>默认 Gemini API / Vertex 层级（<code>none</code>、<code>flex</code>、<code>priority</code>）。</td>
+</tr>
+<tr>
+<td><code>tier.devin</code></td>
+<td><code>none</code></td>
+<td>默认 Devin 层级（<code>none</code>、<code>priority</code>）。</td>
+</tr>
+<tr>
+<td><code>tier.subagent</code></td>
+<td><code>inherit</code></td>
+<td>子智能体的服务层级（<code>inherit</code> 跟随主会话的实时层级）。</td>
+</tr>
+<tr>
+<td><code>tier.advisor</code></td>
+<td><code>none</code></td>
+<td>顾问模型的服务层级。</td>
+</tr>
+<tr>
+<td><code>providers.anthropic.slowMode</code></td>
+<td><code>off</code></td>
+<td><code>auto</code> 会在会话限制时启用 Anthropic 低优先级续接（由 <code>/slow</code> 切换）。</td>
+</tr>
+<tr>
+<td><code>codexResets.autoRedeem5h</code> / <code>autoRedeemWeekly</code></td>
+<td><code>unset</code></td>
+<td>自动兑换已保存 Codex 重置的许可（<code>unset</code>、<code>yes</code>、<code>no</code>）。</td>
+</tr>
+<tr>
+<td><code>codexResets.minBlockedMinutes</code></td>
+<td><code>60</code></td>
+<td>自动兑换 Codex 重置前的最短等待时间。</td>
+</tr>
+<tr>
+<td><code>codexResets.keepCredits</code></td>
+<td><code>0</code></td>
+<td>保留备用的已保存 Codex 重置数量下限。</td>
+</tr>
+<tr>
+<td><code>codexResets.expirySalvage</code></td>
+<td><code>true</code></td>
+<td>在 Codex 重置失效前使用它们（在 <code>codexResets.salvageHorizonHours</code> 内，默认 <code>12</code>）。</td>
+</tr>
+<tr>
+<td><code>claudeResets.autoRedeem5h</code> / <code>autoRedeemWeekly</code> / <code>autoRedeemFable</code></td>
+<td><code>unset</code></td>
+<td>自动兑换已保存 Claude 重置的许可（<code>unset</code>、<code>yes</code>、<code>no</code>）。</td>
+</tr>
+<tr>
+<td><code>claudeResets.minBlockedMinutes</code></td>
+<td><code>60</code></td>
+<td>自动兑换 Claude 重置前的最短等待时间。</td>
+</tr>
+<tr>
+<td><code>claudeResets.keepCredits</code></td>
+<td><code>0</code></td>
+<td>保留备用的已保存 Claude 重置数量下限（挽救期限 <code>claudeResets.salvageHorizonHours</code>，默认 <code>12</code>）。</td>
+</tr>
+<tr>
+<td><code>providers.cacheRetention</code></td>
+<td><code>auto</code></td>
+<td>提示词缓存保留策略（<code>auto</code>、<code>short</code>、<code>long</code>、<code>none</code>）。</td>
+</tr>
+<tr>
+<td><code>providers.cacheWarming</code></td>
+<td><code>idle</code></td>
+<td>后台提示词缓存刷新模式（<code>idle</code>、<code>streaming</code>、<code>off</code>）。</td>
+</tr>
+<tr>
+<td><code>task.agentAccountPools</code></td>
+<td><code>{}</code></td>
+<td>将具名子智能体限制为特定 OAuth 账户身份密钥。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Fast mode is unavailable for the current model.</code></td>
+<td>当前模型或服务提供商路由不支持优先/快速服务（例如在 Bedrock 或 Vertex 上使用 Claude）。切换模型或以标准速度运行。</td>
+</tr>
+<tr>
+<td><code>/usage</code> 未显示你已登录的某个服务提供商</td>
+<td>该服务提供商未提供配额 API（例如标准按量付费 API 密钥）。如果受支持的服务提供商显示的数据已过时，请运行 <code>omp usage invalidate</code>。</td>
+</tr>
+<tr>
+<td>某个模型的费用显示为 <code>$0</code></td>
+<td>标记为 <strong>included</strong> 的订阅方案或没有定价元数据的自定义模型不会报告按 token 计的美元费用。</td>
+</tr>
+<tr>
+<td><code>omp --max-cost</code> 完成时略微超出上限</td>
+<td>超出限制时已在进行中的请求会先完成，然后 omp 才停止发送新请求。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="roles.html">模型和角色</a>：配置回退链和 <code>retry.usageAwareFallback</code>。</li>
+<li><a href="providers.html">服务提供商</a>：连接多个账户并查看服务提供商特定的方案限制。</li>
+<li><a href="secrets.html">凭据和密钥</a>：管理已保存的账户，并通过身份验证代理集中跟踪用量。</li>
+<li><a href="themes.html">主题和状态行</a>：在页脚中显示或隐藏 <code>cost</code> 和 <code>usage</code> 部分。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="roles.html" rel="prev" class="prev">← 模型与角色</a>
+    <a href="custom-models.html" rel="next" class="next">自定义和本地模型 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

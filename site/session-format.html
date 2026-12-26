@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="使用你自己的工具读取、移动、脱敏和验证 omp 保存的会话文件，而不会损坏这些文件。">
+<title>会话格式 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html" aria-current="page">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 会话格式</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html" aria-current="page">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 10</span><strong>参考与帮助</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>会话格式</h1>
+    <p class="lede">使用你自己的工具读取、移动、脱敏和验证 omp 保存的会话文件，而不会损坏这些文件。</p>
+  </header>
+  <article class="article"><p>omp 将每个会话保存为 JSONL 文件：每行一个 JSON 对象。本页面面向围绕这些文件编写工具的人，例如导出器、审计工具、迁移脚本和仪表板。如果你只想恢复、重命名或分享会话，请参阅<a href="sessions.html">会话</a>。</p>
+<p>会话文件包含模型看到和生成的所有内容：你的提示词、文件内容、命令输出、图像和推理。请将其视为敏感数据。在将文件复制到任何地方之前，请先阅读关于<a href="#move-a-session-to-another-machine">迁移</a>和<a href="#redact-a-session-before-you-share-it">编辑敏感信息</a>的两个部分。</p>
+<h2 id="use-a-command-when-one-exists">有现成命令时请使用命令</h2>
+<p>大多数工作不需要你解析文件。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>运行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>将会话连同其图像和工件一起迁移到另一台机器</td>
+<td><code>omp session pack &lt;session&gt; &lt;out.tar&gt;</code>，然后 <code>omp session unpack &lt;archive.tar&gt; --cwd &lt;dir&gt;</code></td>
+</tr>
+<tr>
+<td>创建可附加到错误报告的副本</td>
+<td><code>omp anonymize &lt;session&gt; -o &lt;dir&gt;</code></td>
+</tr>
+<tr>
+<td>通过链接分享只读视图</td>
+<td><code>omp share &lt;session&gt;</code></td>
+</tr>
+<tr>
+<td>将会话导出为 HTML 页面</td>
+<td><code>omp --export &lt;session.jsonl&gt;</code></td>
+</tr>
+<tr>
+<td>重命名或移动项目文件夹，并保留其中的会话</td>
+<td><code>omp mv &lt;old-dir&gt; &lt;new-dir&gt;</code></td>
+</tr>
+<tr>
+<td>检查正在运行的 omp 是否正在写入会话</td>
+<td><code>omp session lease --json -- &lt;session-id&gt;</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>&lt;session&gt;</code> 是文件路径或会话 ID 的开头。</p>
+<h2 id="find-and-read-session-files">查找和读取会话文件</h2>
+<p>会话位于 omp 数据目录下，并按项目分组：</p>
+<pre><code class="language-text">~/.omp/agent/sessions/&lt;project&gt;/&lt;timestamp&gt;_&lt;session-id&gt;.jsonl
+</code></pre>
+<pre><code class="language-sh">find ~/.omp/agent/sessions -name &#39;*.jsonl&#39;
+jq -c . ~/.omp/agent/sessions/&lt;project&gt;/&lt;file&gt;.jsonl | head
+</code></pre>
+<p><code>&lt;project&gt;</code> 文件夹名称根据项目路径生成。不要自行构造它；请改为搜索文件。配置文件或自定义配置目录会改变根目录，而 <code>--session-dir</code> 会将会话放到你指定的位置。</p>
+<p>还有三个位置属于某个会话：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>与文件同名、但去掉 <code>.jsonl</code> 后缀的旁边文件夹</td>
+<td>会话的工件：已保存的工具输出、子智能体会话和草稿。</td>
+</tr>
+<tr>
+<td><code>~/.omp/agent/blobs/&lt;sha256&gt;</code></td>
+<td>从 JSONL 中移出的图像数据。由所有会话共享。</td>
+</tr>
+<tr>
+<td><code>~/.omp/agent/archive/sessions/</code></td>
+<td>旧会话，<code>omp gc</code> 已将其压缩为 <code>.jsonl.gz</code>。解压其中一个即可获得原始 JSONL。</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>读取正在运行的会话。</strong> 会话运行时，omp 会向文件追加内容。你可以随时读取，无需锁定。最后一行有时可能不完整；跳过它，稍后再读。</p>
+<p><strong>不要写入 omp 已打开的会话。</strong> omp 是它预期的唯一写入者。迁移或修复期间，它可能会重写整个文件，并会就地更新第一行。如果你的工具必须更改会话，请先关闭 omp，然后在副本上操作。</p>
+<h2 id="move-a-session-to-another-machine">将会话迁移到另一台机器</h2>
+<p>使用 <code>omp session pack</code>。它会将 JSONL、工件文件夹以及会话引用的每张图像收集到一个归档文件中，而 <code>unpack</code> 会在另一端将它们放到正确的位置：</p>
+<pre><code class="language-sh"># On the old machine
+omp session pack ~/.omp/agent/sessions/&lt;project&gt;/&lt;file&gt;.jsonl /tmp/session.tar
+
+# On the new machine; prints the new session file path
+omp session unpack /tmp/session.tar --cwd ~/src/project
+</code></pre>
+<p>如果新机器上已经有该会话，且那里的副本已发生更改，<code>unpack</code> 会保留两个副本，并将传入的副本作为分支添加。迁移后，<code>omp session moved &lt;session&gt; --to &lt;label&gt;</code> 会将旧副本标记为过期，因此之后恢复它时会启动一个分支，而不是继续原会话。</p>
+<p>如果你改为手动复制文件，请复制全部三部分：</p>
+<ol>
+<li>停止打开该会话的 omp 进程。</li>
+<li>复制 <code>.jsonl</code> 文件，不要重新排序或重新格式化其中的行。</li>
+<li>复制它旁边的工件文件夹。</li>
+<li>复制文件引用的每个 blob。运行以下命令列出它们：</li>
+</ol>
+<pre><code class="language-sh">grep -o &#39;blob:sha256:[a-f0-9]\{64\}&#39; session.jsonl | sort -u
+</code></pre>
+<p>只复制 JSONL 而不复制其 blob，文件仍然可以解析，但其中的图像会丢失。</p>
+<p>标头中存储了绝对路径：<code>cwd</code>、<code>additionalDirectories</code>、<code>parentSession</code> 和 <code>previousSessionFiles</code>。复制文件时，这些路径不会被重写。如果会话的 <code>cwd</code> 已不存在，omp 会从你启动它的目录中打开该会话，并将其他三个路径视为历史记录。</p>
+<h2 id="redact-a-session-before-you-share-it">分享会话前编辑敏感信息</h2>
+<p>从 <code>omp anonymize</code> 开始。它会写入会话及其子智能体会话的副本，其中消息内容已编辑敏感信息，结构和元数据得以保留，路径和字面值则替换为一致的占位符标记：</p>
+<pre><code class="language-sh">omp anonymize 01a0285c -o ./bug-report
+</code></pre>
+<p>如果你手动编辑敏感信息，请注意敏感数据存在于可见对话之外的许多位置：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>可能包含的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>message</code> 条目</td>
+<td>提示词、文件内容、命令输出、工具参数、图像。</td>
+</tr>
+<tr>
+<td>Assistant <code>thinking</code> 和 <code>redactedThinking</code> 块</td>
+<td>模型推理，有时经过加密，但仍与您的账户关联。</td>
+</tr>
+<tr>
+<td><code>session_init</code> 条目</td>
+<td>子智能体的完整系统提示词和任务。</td>
+</tr>
+<tr>
+<td><code>custom</code> 和 <code>custom_message</code> 条目</td>
+<td>扩展存储的任何内容。</td>
+</tr>
+<tr>
+<td><code>model_usage</code> 条目</td>
+<td>来自标题生成等旁路调用的简短提示词和回复。</td>
+</tr>
+<tr>
+<td>标头和 <code>title_change</code> 条目</td>
+<td>绝对路径和会话标题。</td>
+</tr>
+<tr>
+<td><code>credential_pin</code> 条目</td>
+<td>为会话提供服务的账户哈希值。它不是秘密，但可以与已知账户匹配。</td>
+</tr>
+<tr>
+<td>Blob 和工件文件夹</td>
+<td>图像和完整的工具输出。</td>
+</tr>
+</tbody></table>
+</div>
+<p>编辑消息内容会产生副作用。这会使已签名的推理块失效，因此某些服务提供商会拒绝继续该会话。删除工具调用但不删除其结果，或反过来删除，会导致对话不平衡。如果接收者只需要阅读会话，请分享 HTML 导出文件或匿名化副本。如果他们需要恢复会话，请保留所有 <code>id</code> 和 <code>parentId</code>，并将工具调用及其结果一并删除。</p>
+<h2 id="format-reference">格式参考</h2>
+<h3 id="file-layout">文件布局</h3>
+<p>当前版本的 omp 写入的文件按顺序包含：</p>
+<ol>
+<li>一条 <code>title</code> 记录，包括换行符在内正好 256 字节；</li>
+<li>一个 <code>session</code> 标头；</li>
+<li>任意数量的条目。</li>
+</ol>
+<p>较旧的文件直接以标头开头。空行不属于该格式。omp 会跳过无法解析的行，并在下次重写文件时丢弃该行，因此请在副本上修复损坏的文件。</p>
+<h3 id="title-record">标题记录</h3>
+<p>第一行在固定宽度的槽位中保存当前标题，因此 omp 无需重写文件即可重命名会话。这里缩短了 <code>pad</code> 值。</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;title&quot;,&quot;v&quot;:1,&quot;title&quot;:&quot;refactor importer&quot;,&quot;source&quot;:&quot;user&quot;,&quot;updatedAt&quot;:&quot;2026-05-14T10:14:22.000Z&quot;,&quot;pad&quot;:&quot;          &quot;}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td><code>&quot;title&quot;</code></td>
+<td>标记标题槽位。</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td><code>1</code></td>
+<td>标题记录的版本，与会话版本分开。</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>字符串</td>
+<td>当前标题。可以为空，并会截断以适应槽位。</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>&quot;auto&quot;</code> 或 <code>&quot;user&quot;</code></td>
+<td>标题的选择者。可选。</td>
+</tr>
+<tr>
+<td><code>updatedAt</code></td>
+<td>字符串</td>
+<td>最后更改时间，采用 ISO 8601 格式。</td>
+</tr>
+<tr>
+<td><code>pad</code></td>
+<td>字符串</td>
+<td>用于使该行达到 256 字节的空格。忽略它。</td>
+</tr>
+</tbody></table>
+</div>
+<p>通过 <code>type: &quot;title&quot;</code> 和 <code>v: 1</code> 识别该记录，将其从条目流中移除，并使用其中的 <code>title</code> 和 <code>source</code> 替代标头中的对应值。不要假设第一行就是标头。</p>
+<h3 id="session-header">会话标头</h3>
+<pre><code class="language-json">{&quot;type&quot;:&quot;session&quot;,&quot;version&quot;:3,&quot;id&quot;:&quot;019700f1-1a2b-7c3d-8e4f-aabbccddeeff&quot;,&quot;timestamp&quot;:&quot;2026-05-14T10:12:03.000Z&quot;,&quot;cwd&quot;:&quot;/Users/me/src/api&quot;,&quot;additionalDirectories&quot;:[&quot;/Users/me/src/shared&quot;],&quot;title&quot;:&quot;refactor importer&quot;,&quot;titleSource&quot;:&quot;user&quot;}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td><code>&quot;session&quot;</code></td>
+<td>标记文件头。</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>number</td>
+<td>格式版本。当前文件使用 <code>3</code>。缺省时表示版本 1。</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>会话 ID。将其视为不透明值。</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td>string</td>
+<td>ISO 8601 格式的创建时间。</td>
+</tr>
+<tr>
+<td><code>cwd</code></td>
+<td>string</td>
+<td>保存会话时工作目录的绝对路径。</td>
+</tr>
+<tr>
+<td><code>additionalDirectories</code></td>
+<td>string[]</td>
+<td>额外的工作区目录。可选。</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>titleSource</code></td>
+<td>string</td>
+<td>标题以及选定该标题的人。标题记录会覆盖这两个字段。可选。</td>
+</tr>
+<tr>
+<td><code>parentSession</code></td>
+<td>string</td>
+<td>此会话的来源：派生会话的来源会话 ID，或复制到新文件的分支的来源文件路径。可选。</td>
+</tr>
+<tr>
+<td><code>continuationOf</code></td>
+<td>string</td>
+<td>如果 omp 无法继续写入原文件，此文件接续同一对话时，将此字段设为 <code>parentSession</code> 的 ID。可选。</td>
+</tr>
+<tr>
+<td><code>previousSessionFiles</code></td>
+<td>string[]</td>
+<td>此文件先前的绝对路径，在文件移动时记录。可选。</td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td>string</td>
+<td>会话由终端以外的客户端启动时设置。可选。</td>
+</tr>
+<tr>
+<td><code>providerPromptCacheKey</code>, <code>taskPromptCacheKey</code></td>
+<td>string</td>
+<td>不透明的缓存标识。请保留，不要读取或编造。可选。</td>
+</tr>
+<tr>
+<td><code>inheritedThroughEntryId</code>, <code>forkBaseline</code></td>
+<td>string, object</td>
+<td>派生会话的费用核算信息。请保留。可选。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>parentSession</code> 用于关联文件，但不保证另一个文件仍然存在。</p>
+<h3 id="entries-and-the-tree">条目与树</h3>
+<p>文件头之后的每一行都是一条条目。所有条目都具有以下字段：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>条目的类型。</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>条目 ID。通常由 8 个十六进制字符组成，但应将其视为不透明的非空字符串。</td>
+</tr>
+<tr>
+<td><code>parentId</code></td>
+<td>string 或 <code>null</code></td>
+<td>当前条目所接续的条目。<code>null</code> 表示当前条目是新的根节点。</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td>string</td>
+<td>条目保存时的时间，采用 ISO 8601 格式。</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>object</td>
+<td>写入此条目的 omp 构建信息：<code>version</code>，有时还包括 <code>commit</code>、<code>branch</code>、<code>label</code>。可选。</td>
+</tr>
+<tr>
+<td><code>activeLeafId</code></td>
+<td>string 或 <code>null</code></td>
+<td>见下文。可选。</td>
+</tr>
+</tbody></table>
+</div>
+<p>该文件是日志，而不是线性对话记录。条目通过 <code>parentId</code> 组成一棵树。一段对话对应一条链：从叶节点出发，沿 <code>parentId</code> 回溯至 <code>null</code>，然后将所得顺序反转。具有同一父节点的两个条目分属两个分支。<a href="session-tree.html">会话树</a> 介绍了用户如何创建分支。</p>
+<p>要确定 omp 恢复会话时使用的分支，请查看文件中的最后一个条目：</p>
+<ul>
+<li>如果该条目没有 <code>activeLeafId</code>，它本身就是叶节点。</li>
+<li>如果该条目有 <code>activeLeafId</code>，叶节点就是具有该 ID 的条目。omp 将条目写入用户当时所在分支之外的分支时，会设置此字段，例如记录延迟完成的后台调用的用量时。<code>null</code> 表示没有叶节点。</li>
+<li>如果文件中不存在该 ID，则使用最新的、不含 <code>activeLeafId</code> 的条目。</li>
+</ul>
+<p>如果用户选中了某个分支，却从未向其中添加条目，则不会记录这次选择。由于最后一行决定叶节点，重写文件时请保持行的顺序。</p>
+<p>健壮的读取程序会检查是否有重复的 ID、不存在的父节点以及环路。</p>
+<h3 id="message-entries">消息条目</h3>
+<p>一个 <code>message</code> 条目封装一条消息：</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;message&quot;,&quot;id&quot;:&quot;1f9d2a0b&quot;,&quot;parentId&quot;:null,&quot;timestamp&quot;:&quot;2026-05-14T10:12:05.000Z&quot;,&quot;message&quot;:{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;refactor the importer to stream&quot;}],&quot;timestamp&quot;:1778753525000}}
+{&quot;type&quot;:&quot;message&quot;,&quot;id&quot;:&quot;1f9d2b0c&quot;,&quot;parentId&quot;:&quot;1f9d2a0b&quot;,&quot;timestamp&quot;:&quot;2026-05-14T10:12:06.000Z&quot;,&quot;message&quot;:{&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Reading the file first.&quot;},{&quot;type&quot;:&quot;toolCall&quot;,&quot;id&quot;:&quot;toolu_01&quot;,&quot;name&quot;:&quot;read&quot;,&quot;arguments&quot;:{&quot;path&quot;:&quot;src/importer.ts&quot;}}],&quot;api&quot;:&quot;anthropic-messages&quot;,&quot;provider&quot;:&quot;anthropic&quot;,&quot;model&quot;:&quot;claude-sonnet-4-5&quot;,&quot;usage&quot;:{&quot;input&quot;:1200,&quot;output&quot;:45,&quot;cacheRead&quot;:0,&quot;cacheWrite&quot;:0,&quot;totalTokens&quot;:1245,&quot;cost&quot;:{&quot;input&quot;:0.01,&quot;output&quot;:0.01,&quot;cacheRead&quot;:0,&quot;cacheWrite&quot;:0,&quot;total&quot;:0.02}},&quot;stopReason&quot;:&quot;toolUse&quot;,&quot;timestamp&quot;:1778753526000}}
+{&quot;type&quot;:&quot;message&quot;,&quot;id&quot;:&quot;1f9d2c0d&quot;,&quot;parentId&quot;:&quot;1f9d2b0c&quot;,&quot;timestamp&quot;:&quot;2026-05-14T10:12:07.000Z&quot;,&quot;message&quot;:{&quot;role&quot;:&quot;toolResult&quot;,&quot;toolCallId&quot;:&quot;toolu_01&quot;,&quot;toolName&quot;:&quot;read&quot;,&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;file contents&quot;}],&quot;isError&quot;:false,&quot;timestamp&quot;:1778753527000}}
+</code></pre>
+<p>条目的 <code>timestamp</code> 是 ISO 格式的字符串。消息自身的 <code>timestamp</code> 是以毫秒为单位的 Unix 时间戳。</p>
+<p>角色名采用 camelCase（小驼峰命名法），必须精确匹配。不存在 <code>tool_result</code> 角色。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>message.role</code></th>
+<th>主要字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>user</code></td>
+<td><code>content</code>：字符串，或由 <code>text</code> 和 <code>image</code> 块组成的列表。</td>
+</tr>
+<tr>
+<td><code>developer</code></td>
+<td>结构与 <code>user</code> 相同。表示一个指令轮次。</td>
+</tr>
+<tr>
+<td><code>assistant</code></td>
+<td><code>content</code>：块列表。另有 <code>api</code>、<code>provider</code>、<code>model</code>、<code>usage</code> 和 <code>stopReason</code>。</td>
+</tr>
+<tr>
+<td><code>toolResult</code></td>
+<td><code>toolCallId</code>、<code>toolName</code>、<code>content</code>、<code>isError</code>。<code>details</code> 可选。</td>
+</tr>
+<tr>
+<td><code>bashExecution</code></td>
+<td>用户直接运行的 shell 命令：<code>command</code>、<code>output</code>、<code>exitCode</code>、<code>cancelled</code>、<code>truncated</code>。</td>
+</tr>
+<tr>
+<td><code>pythonExecution</code></td>
+<td>用户直接运行的 Python 代码片段：<code>code</code>、<code>output</code>、<code>exitCode</code>、<code>cancelled</code>、<code>truncated</code>。</td>
+</tr>
+<tr>
+<td><code>fileMention</code></td>
+<td>用户附加的文件：<code>files</code>，每项都有 <code>path</code> 和 <code>content</code>。</td>
+</tr>
+<tr>
+<td><code>custom</code></td>
+<td>来自扩展或 omp 本身的消息：<code>customType</code>、<code>content</code>、<code>display</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>stopReason</code> 的值为 <code>stop</code>、<code>length</code>、<code>toolUse</code>、<code>error</code> 或 <code>aborted</code>。</p>
+<p>内容块：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>块的 <code>type</code></th>
+<th>出现位置</th>
+<th>主要字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text</code></td>
+<td>任何消息</td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>任何消息</td>
+<td><code>data</code>（base64 编码或 <code>blob:sha256:</code> 引用）和 <code>mimeType</code></td>
+</tr>
+<tr>
+<td><code>thinking</code></td>
+<td>助手</td>
+<td><code>thinking</code>；不透明的 <code>thinkingSignature</code></td>
+</tr>
+<tr>
+<td><code>redactedThinking</code></td>
+<td>助手</td>
+<td>不透明的 <code>data</code></td>
+</tr>
+<tr>
+<td><code>toolCall</code></td>
+<td>助手</td>
+<td><code>id</code>、<code>name</code>、<code>arguments</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>工具调用是助手消息中的一个块，并非独立消息。将 <code>toolResult</code> 与调用配对时，其 <code>toolCallId</code> 必须等于调用块的 <code>id</code>。不要依赖两者相邻。没有结果的调用可能仍在运行，也可能是所在轮次被中断，或者结果记录在另一个分支上。</p>
+<p>助手消息和工具结果还包含更多字段，服务提供商也会添加各自的块类型。请保留所有无法识别的内容。</p>
+<h3 id="other-entry-types">其他条目类型</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>model_change</code></td>
+<td><code>model</code>（值为 <code>provider/id</code>）、<code>role?</code></td>
+<td>模型已切换。缺少 <code>role</code> 时表示 <code>default</code>。角色 <code>fallback</code>、<code>prewalk</code> 和 <code>temporary</code> 标记并非由任何已配置角色发起的切换。</td>
+</tr>
+<tr>
+<td><code>thinking_level_change</code></td>
+<td><code>thinkingLevel?</code>、<code>configured?</code></td>
+<td>思考级别已更改。</td>
+</tr>
+<tr>
+<td><code>service_tier_change</code></td>
+<td><code>serviceTier</code></td>
+<td>快速或慢速模式发生变化。其值为以模型系列为键的对象，或 <code>null</code>。</td>
+</tr>
+<tr>
+<td><code>mode_change</code></td>
+<td><code>mode</code>、<code>data?</code></td>
+<td>启用了某种模式，例如计划模式。<code>none</code> 表示该模式已结束。</td>
+</tr>
+<tr>
+<td><code>compaction</code></td>
+<td><code>summary</code>、<code>firstKeptEntryId</code>、<code>tokensBefore</code>、<code>shortSummary?</code>、<code>tokensAfter?</code>、<code>method?</code></td>
+<td>上下文已压缩。较早的条目仍保留在文件中；模型现在看到的是摘要和从 <code>firstKeptEntryId</code> 开始的全部内容。</td>
+</tr>
+<tr>
+<td><code>branch_summary</code></td>
+<td><code>fromId</code>、<code>summary</code></td>
+<td>用户离开的分支的摘要，保存在新分支上。</td>
+</tr>
+<tr>
+<td><code>reset_boundary</code></td>
+<td>无</td>
+<td>由 <code>/clear</code> 写入。模型看不到此条目之前的内容。较早的条目仍保留在文件中。</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>targetId</code>、<code>label?</code></td>
+<td>指向另一个条目的书签。缺少 <code>label</code> 表示移除该书签。按文件中的顺序应用标签。</td>
+</tr>
+<tr>
+<td><code>title_change</code></td>
+<td><code>title</code>、<code>previousTitle?</code>、<code>source</code>、<code>trigger?</code></td>
+<td>一次重命名的记录。标题记录保存当前标题。</td>
+</tr>
+<tr>
+<td><code>model_usage</code></td>
+<td><code>purpose</code>、<code>provider</code>、<code>model</code>、<code>usage</code>、<code>stopReason</code>、<code>role?</code>、<code>duration?</code></td>
+<td>不属于对话的模型调用（例如生成标题）所消耗的令牌。将其计入费用，但不要显示为一个轮次。</td>
+</tr>
+<tr>
+<td><code>ttsr_injection</code></td>
+<td><code>injectedRules</code></td>
+<td>已注入的流规则的名称。</td>
+</tr>
+<tr>
+<td><code>credential_pin</code></td>
+<td><code>provider</code>、<code>hash</code></td>
+<td>为此会话提供服务的账号，以哈希值表示。</td>
+</tr>
+<tr>
+<td><code>session_init</code></td>
+<td><code>systemPrompt</code>、<code>task</code>、<code>tools</code> 等</td>
+<td>子智能体会话的启动方式。</td>
+</tr>
+</tbody></table>
+</div>
+<p>只有部分条目会改变模型看到的内容：消息、<code>custom_message</code>、两种摘要类型、<code>reset_boundary</code>，以及模型、模式和思考级别的变更。其余条目仅用于记录。</p>
+<h3 id="entries-written-by-extensions">扩展写入的条目</h3>
+<p>扩展使用两种条目类型存储数据：</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;custom&quot;,&quot;id&quot;:&quot;a1b2c3d4&quot;,&quot;parentId&quot;:&quot;1f9d2c0d&quot;,&quot;timestamp&quot;:&quot;2026-05-14T10:12:08.000Z&quot;,&quot;customType&quot;:&quot;com.example.review-state&quot;,&quot;data&quot;:{&quot;approved&quot;:true}}
+{&quot;type&quot;:&quot;custom_message&quot;,&quot;id&quot;:&quot;b2c3d4e5&quot;,&quot;parentId&quot;:&quot;a1b2c3d4&quot;,&quot;timestamp&quot;:&quot;2026-05-14T10:12:09.000Z&quot;,&quot;customType&quot;:&quot;com.example.policy&quot;,&quot;content&quot;:&quot;Use the approved migration plan.&quot;,&quot;display&quot;:true,&quot;details&quot;:{&quot;policyVersion&quot;:2}}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>发送给模型</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>custom</code></td>
+<td>否</td>
+<td><code>customType</code>, <code>data?</code></td>
+</tr>
+<tr>
+<td><code>custom_message</code></td>
+<td>是，除非 <code>excludeFromContext</code> 为 <code>true</code></td>
+<td><code>customType</code>, <code>content</code>, <code>display</code>, <code>details?</code>, <code>attribution?</code>, <code>excludeFromContext?</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>display</code> 表示终端 UI 是否显示该消息。如果你编写扩展，请为你的 <code>customType</code> 添加命名空间，在 <code>data</code> 或 <code>details</code> 中放入版本号，并忽略你不理解的版本。请参阅<a href="extension-authoring.html">编写扩展</a>。</p>
+<h3 id="size-limits-and-blobs">大小限制和二进制数据</h3>
+<p>保存的内容并不总是与模型看到的内容逐字节一致：</p>
+<ul>
+<li>超过 500,000 个字符的字符串会被截断，并以 <code>[Session persistence truncated large content]</code> 结尾。已签名和已加密的服务提供商数据绝不会被截断。</li>
+<li>长度达到 1,024 个字符或以上的图像数据会移至二进制数据存储区。此时 <code>data</code> 字段保存 <code>blob:sha256:</code>，后跟 64 个小写十六进制字符；这些字符是原始图像字节的 SHA-256，也是 <code>~/.omp/agent/blobs/</code> 下文件的名称。</li>
+</ul>
+<p>如果二进制数据引用不符合该模式，则将其拒绝。绝不要将其后缀用作路径。</p>
+<h3 id="versions">版本</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>变更内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>没有 <code>version</code> 字段。条目没有 <code>id</code> 或 <code>parentId</code>；文件是单行结构。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>条目构成一棵树。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>消息角色 <code>hookMessage</code> 改为 <code>custom</code>。当前版本。</td>
+</tr>
+</tbody></table>
+</div>
+<p>omp 打开旧文件时会在内存中升级该文件，并在下次保存时写入升级后的格式。因此，即使没有发生其他变化，恢复会话后文件也可能发生变化。如果遇到比你了解的更新版本，请保留你不理解的字段和条目类型，而不要将其删除。</p>
+<h2 id="validate-a-session-file">验证会话文件</h2>
+<p>报告问题；不要悄悄修复。</p>
+<ol>
+<li>每个非空行都能解析为 JSON 对象。</li>
+<li>如果第一个对象包含 <code>type: &quot;title&quot;</code>，它也包含 <code>v: 1</code>。</li>
+<li>下一个对象包含 <code>type: &quot;session&quot;</code>，且 <code>id</code> 是字符串。</li>
+<li><code>version</code> 缺失，或为 1、2、3。</li>
+<li>每个后续对象都包含字符串 <code>type</code>、<code>id</code> 和 <code>timestamp</code>，且 <code>parentId</code> 是字符串或 <code>null</code>。</li>
+<li>条目 ID 唯一，且每个非空的 <code>parentId</code> 都存在。</li>
+<li>从任意条目沿着 <code>parentId</code> 查找，最终都会到达 <code>null</code>，且不会形成循环。</li>
+<li>每个 <code>firstKeptEntryId</code>、<code>targetId</code> 和 <code>toolCallId</code> 都指向一个存在的对象。</li>
+<li>每个二进制数据引用在二进制数据存储区中都有对应文件。</li>
+</ol>
+<pre><code class="language-sh"># Count entries by type
+jq -r &#39;.type&#39; session.jsonl | sort | uniq -c
+
+# The tree, in file order
+jq -c &#39;select(.id and has(&quot;parentId&quot;)) | {type, id, parentId}&#39; session.jsonl
+
+# The text of the conversation in file order, all branches
+jq -r &#39;select(.type == &quot;message&quot;) | .message
+       | &quot;\(.role): \([.content] | flatten | map(select(type == &quot;string&quot; or .type == &quot;text&quot;) | (.text? // .)) | join(&quot; &quot;))&quot;&#39; session.jsonl
+</code></pre>
+<h2 id="what-the-file-does-not-contain">文件不包含的内容</h2>
+<ul>
+<li>仍在流式传输的输出。消息完成后才会写入。</li>
+<li>用户选择但尚未添加内容的分支。</li>
+<li>凭据。登录信息和 API 密钥存储在其他位置；请参阅<a href="secrets.html">凭据与机密</a>。</li>
+<li>你的设置、扩展和工具实现。在另一台机器上恢复的会话将使用那台机器的配置运行。</li>
+<li>提示词历史记录和空闲回顾摘要，这些内容由 omp 保存在单独的数据库中。</li>
+<li>发送给模型的确切上下文。omp 每次都会根据条目重建上下文，而且规则可能会随版本变化。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>jq</code> 在正在运行的会话的最后一行失败</td>
+<td>该行仍在写入。跳过它或重试。</td>
+</tr>
+<tr>
+<td>会话在意外的分支上打开</td>
+<td>检查文件的最后一行及其 <code>activeLeafId</code>；它决定叶节点。</td>
+</tr>
+<tr>
+<td>复制会话后图像丢失</td>
+<td>复制所引用的二进制数据，或使用 <code>omp session pack</code>。</td>
+</tr>
+<tr>
+<td>恢复会话后，文件大小或第一行发生变化</td>
+<td>omp 升级了旧格式或更新了标题记录。这是正常现象。</td>
+</tr>
+<tr>
+<td>恢复的会话旁边出现了一个带有新会话 ID 的第二个文件</td>
+<td>另一个 omp 进程正在写入该会话，因此此进程继续写入一个新文件。新标头中的 <code>parentSession</code> 指向原始文件。</td>
+</tr>
+<tr>
+<td>服务提供商在你编辑会话后拒绝了该会话</td>
+<td>已签名的推理块不再匹配。恢复原始内容，或使用其他模型继续。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="sessions.html">会话</a>：从 UI 恢复、命名、移动和共享会话</li>
+<li><a href="session-tree.html">会话树</a>：分支的创建和导航方式</li>
+<li><a href="privacy.html">哪些内容会离开你的机器</a>：会话数据会发送到哪里</li>
+<li><a href="rpc.html">RPC</a>：通过协议读取实时会话的消息和条目</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="tools.html" rel="prev" class="prev">← 内置工具</a>
+    <a href="troubleshooting.html" rel="next" class="next">故障排除 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

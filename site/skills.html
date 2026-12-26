@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="使用、安装和编写技能，让 omp 针对每类任务遵循正确的操作手册。">
+<title>技能 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html" aria-current="page">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 技能</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html" aria-current="page">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 08</span><strong>自定义</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>技能</h1>
+    <p class="lede">使用、安装和编写技能，让 omp 针对每类任务遵循正确的操作手册。</p>
+  </header>
+  <article class="article"><p>技能是一个包含 <code>SKILL.md</code> 文件的文件夹：它是某类工作的操作指南，例如审核数据库迁移或发布版本。omp 会向模型展示每个技能的名称和描述。当你的请求与某个技能匹配时，模型会在开始前读取完整的操作指南。</p>
+<p>技能不同于<a href="context-files.html">上下文文件</a>，后者会在每次请求时完整发送。技能正文在使用前不会产生任何开销。技能也不同于<a href="prompt-templates.html">提示词模板</a>，后者仅在你输入其命令时运行。</p>
+<h2 id="use-a-skill">使用技能</h2>
+<p>用普通文字提出任务。如果某个技能的描述与任务匹配，omp 就会使用它：</p>
+<pre><code class="language-text">Review migrations/042_add_status.sql for locking and rollback risks.
+</code></pre>
+<p>若要确保使用特定技能，请通过 <code>/skill:&lt;name&gt;</code> 指定它：</p>
+<pre><code class="language-text">/skill:postgres Review migrations/042_add_status.sql for lock risk.
+</code></pre>
+<p>此标记也可以放在句子中间：<code>Review this migration with /skill:postgres and propose a safer rollout.</code> 输入 <code>/skill:</code> 可查看可用名称。</p>
+<p>命令行中的提示词也可以以技能开头：</p>
+<pre><code class="language-sh">omp &quot;/skill:postgres review migrations/042_add_status.sql&quot;
+</code></pre>
+<h2 id="write-a-skill">编写技能</h2>
+<p>在项目中创建 <code>.omp/skills/release-check/SKILL.md</code>：</p>
+<pre><code class="language-md">---
+name: release-check
+description: Use when preparing or reviewing a release. Checks the version, changelog, and build artifacts.
+---
+
+# Release check
+
+1. Find the version and the release tag.
+2. Confirm the changelog describes what shipped.
+3. Check the build artifacts before publishing.
+4. Report blockers before you change a tag or publish.
+</code></pre>
+<p>这就是一个完整的技能。用 <code>/skill:release-check</code> 调用它，或者让 omp 准备一次发布，并让描述与任务匹配。</p>
+<h3 id="frontmatter">Frontmatter</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>description</code></td>
+<td>告诉模型何时使用该技能。对于 <code>.omp/skills/</code> 中的技能，此项为必填。</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>在 <code>/skill:&lt;name&gt;</code> 中使用的名称。默认为文件夹名称。</td>
+</tr>
+<tr>
+<td><code>hide: true</code></td>
+<td>将该技能从模型看到的列表中隐藏。你仍可通过 <code>/skill:&lt;name&gt;</code> 调用它。</td>
+</tr>
+<tr>
+<td><code>disable-model-invocation: true</code></td>
+<td>与 <code>hide: true</code> 效果相同，但采用其他智能体使用的拼写。</td>
+</tr>
+<tr>
+<td><code>enabled: false</code></td>
+<td>停用该技能，但不删除它。</td>
+</tr>
+</tbody></table>
+</div>
+<p>描述决定了技能是否会被使用，因此要写得具体。说明要执行的操作、操作对象以及适用范围：</p>
+<pre><code class="language-yaml">description: Use when adding or reviewing Vitest tests in src/importer. Covers fixtures, snapshots, and integration setup.
+</code></pre>
+<h3 id="supporting-files">支持文件</h3>
+<p>将脚本、模板和较长的参考资料放在 <code>SKILL.md</code> 旁边，并在操作指南中通过相对路径提及它们：</p>
+<pre><code class="language-text">release-check/
+├── SKILL.md
+├── references/
+│   └── registry-checks.md
+└── scripts/
+    └── verify-artifacts.sh
+</code></pre>
+<p>当你通过 <code>/skill:&lt;name&gt;</code> 调用技能时，omp 会告诉模型该技能所在的文件夹，因此相对路径可以正确解析。模型也可以通过文件地址 <code>skill://release-check/references/registry-checks.md</code> 读取文件。支持文件不会自动加载或运行；操作指南必须说明何时使用它们。</p>
+<h2 id="where-skills-are-found">技能的查找位置</h2>
+<p>每个技能都是技能目录中的一个直接子文件夹。可以找到 <code>skills/postgres/SKILL.md</code>；无法找到 <code>skills/databases/postgres/SKILL.md</code>。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>范围</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.omp/skills/</code></td>
+<td>项目</td>
+<td>会在你启动 omp 的目录及其所有父目录中查找，直到存储库根目录。</td>
+</tr>
+<tr>
+<td><code>~/.omp/agent/skills/</code></td>
+<td>用户</td>
+<td>在每个项目中都可用。</td>
+</tr>
+<tr>
+<td><code>.claude/skills/</code></td>
+<td>项目</td>
+<td>会一直查找到存储库根目录。</td>
+</tr>
+<tr>
+<td><code>.agents/skills/</code> 或 <code>.agent/skills/</code></td>
+<td>项目</td>
+<td>会一直查找到存储库根目录。</td>
+</tr>
+<tr>
+<td><code>~/.agents/skills/</code> 或 <code>~/.agent/skills/</code></td>
+<td>用户</td>
+<td>在每个项目中都可用。</td>
+</tr>
+<tr>
+<td><code>.codex/skills/</code>、<code>.opencode/skills/</code></td>
+<td>项目</td>
+<td>只会在你启动 omp 的目录中查找。</td>
+</tr>
+<tr>
+<td>已安装的插件</td>
+<td>两者皆可</td>
+<td>插件可以捆绑技能。参见<a href="plugins.html">插件与市场</a>。</td>
+</tr>
+<tr>
+<td><code>skills.customDirectories</code> 中的文件夹</td>
+<td>两者皆可</td>
+<td>你在设置中列出的任何其他文件夹。</td>
+</tr>
+</tbody></table>
+</div>
+<p>omp 不会读取其他智能体主目录中的技能，例如 <code>~/.claude/skills/</code> 或 <code>~/.codex/skills/</code>。将你需要的技能复制到 <code>~/.omp/agent/skills/</code>。</p>
+<p>当两个不同的技能名称相同时，其中一个保留原名称，另一个仍可通过 <code>&lt;namespace&gt;/&lt;name&gt;</code> 访问，例如 <code>/skill:my-plugin/postgres</code>。你编写的技能优先于从注册表安装的技能，而 <code>skills.customDirectories</code> 中的技能优先于默认位置中的技能。omp 会打印一条警告，并列出这两个路径。</p>
+<blockquote>
+<p>**警告：**项目技能是存储库的一部分，因此你克隆的存储库可能会带入相关指令。依赖技能之前，请先阅读该技能及其脚本。技能以你当前会话已有的权限运行。</p>
+</blockquote>
+<h2 id="install-skills-from-the-registry">从注册表安装技能</h2>
+<p>omp 有一个公共技能注册表：<code>https://skills.omp.sh</code>。在会话中搜索并安装：</p>
+<pre><code class="language-text">/skills search postgres
+/skills install @alice/pdf-tools
+/skills installed
+/skills update
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/skills search &lt;query&gt;</code></td>
+<td>搜索注册表。</td>
+</tr>
+<tr>
+<td><code>/skills install &lt;@scope/name&gt;</code></td>
+<td>安装到此项目。添加 <code>-g</code> 可安装到你的用户目录。添加 <code>@&lt;range&gt;</code> 可锁定版本范围。</td>
+</tr>
+<tr>
+<td><code>/skills installed</code></td>
+<td>列出已安装的注册表技能。</td>
+</tr>
+<tr>
+<td><code>/skills update</code></td>
+<td>在其版本范围内更新已安装的技能。指定软件包名称可只更新这些软件包。</td>
+</tr>
+</tbody></table>
+</div>
+<p>项目安装信息会记录在 <code>.omp/skills.json</code> 中。提交该文件后，队友无需提供参数，运行 <code>omp skill install</code> 即可获得相同的技能。</p>
+<p>如果技能附带脚本，omp 会在安装前询问 <strong>Install skill with scripts?</strong>。</p>
+<p>也可以在 shell 中执行相同的操作：</p>
+<pre><code class="language-sh">omp skill search &quot;pdf&quot; --sort downloads
+omp skill install @alice/pdf-tools
+omp skill install -g @alice/pdf-tools@^1.2
+omp skill update
+omp skill uninstall @alice/pdf-tools
+omp skill list
+</code></pre>
+<p><code>omp skill list</code> 会列出当前目录中的会话将加载的技能，以及任何警告。不带参数运行 <code>omp skill</code> 可查看完整操作列表，其中包括用于分享你自己技能的 <code>publish</code>。</p>
+<h2 id="learned-skills">学到的技能</h2>
+<p>开启自动学习后，omp 可以为自己编写技能。智能体完成任务后，omp 会提示它记录学到的内容，这可能会创建新技能或改进现有技能。自动学习仍处于实验阶段，默认关闭。可在 <code>/settings</code> 中开启 <strong>Auto-Learn (experimental)</strong>，也可以运行：</p>
+<pre><code class="language-sh">omp config set autolearn.enabled true
+</code></pre>
+<p>学到的技能存储在 <code>~/.omp/agent/managed-skills/</code> 中，与您编写的技能分开存放。omp 创建技能时会显示通知。若名称相同，你编写的技能始终优先于学到的技能。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/skills learned</code></td>
+<td>列出学到的技能，以及每个技能的创建和更新时间、来源会话和项目。</td>
+</tr>
+<tr>
+<td><code>/skills forget &lt;name&gt;</code></td>
+<td>删除一个学到的技能。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="control-which-skills-load">控制加载哪些技能</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在本次会话中停止向模型列出技能</td>
+<td><code>/skillful off</code>。通过 <code>/skillful on</code> 重新开启。</td>
+</tr>
+<tr>
+<td>默认停止列出技能</td>
+<td>将 <code>skillful</code> 设为 <code>false</code>。</td>
+</tr>
+<tr>
+<td>单次运行时不加载任何技能</td>
+<td><code>omp --no-skills</code></td>
+</tr>
+<tr>
+<td>单次运行时只加载部分技能</td>
+<td><code>omp --skills &#39;git-*,postgres&#39;</code></td>
+</tr>
+<tr>
+<td>关闭某个技能</td>
+<td>在 <code>/extensions</code> 中将其关闭，或将 <code>skill:&lt;name&gt;</code> 添加到 <code>disabledExtensions</code> 设置中。</td>
+</tr>
+<tr>
+<td>保留第三方技能，但仅手动调用</td>
+<td>将其名称添加到 <code>skills.manualSkills</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>关闭列表后，模型不会知道有哪些技能，从而节省上下文。<code>/skill:&lt;name&gt;</code> 仍然有效。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>skillful</code></td>
+<td><code>true</code></td>
+<td>在系统提示词中列出可用技能。</td>
+</tr>
+<tr>
+<td><code>skills.enabled</code></td>
+<td><code>true</code></td>
+<td>完全开启或关闭技能加载。</td>
+</tr>
+<tr>
+<td><code>skills.enableSkillCommands</code></td>
+<td><code>true</code></td>
+<td>将每个技能注册为一个 <code>/skill:&lt;name&gt;</code> 命令。</td>
+</tr>
+<tr>
+<td><code>skills.includeSkills</code></td>
+<td><code>[]</code></td>
+<td>要加载的名称模式。留空表示全部加载。</td>
+</tr>
+<tr>
+<td><code>skills.ignoredSkills</code></td>
+<td><code>[]</code></td>
+<td>要排除的名称模式。</td>
+</tr>
+<tr>
+<td><code>skills.manualSkills</code></td>
+<td><code>[]</code></td>
+<td>要加载但对模型隐藏的名称模式。</td>
+</tr>
+<tr>
+<td><code>skills.customDirectories</code></td>
+<td><code>[]</code></td>
+<td>要扫描技能的其他文件夹。</td>
+</tr>
+<tr>
+<td><code>autolearn.enabled</code></td>
+<td><code>false</code></td>
+<td>允许 omp 创建和改进学到的技能。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="when-changes-take-effect">更改何时生效</h2>
+<p>每次使用技能时，omp 都会从磁盘读取其正文，因此对操作指南的编辑会在下次运行时生效。</p>
+<p>会话期间添加的技能会在你首次按名称调用它时被发现。若要刷新模型看到的列表和 <code>/skill:</code> 补全项，请运行 <code>/reload keep</code> 或启动新会话。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>技能从不自动触发。</td>
+<td>重写其 <code>description</code>，用你惯用的措辞描述任务。检查 <code>/skillful</code> 是否已开启，以及该技能是否设置了 <code>hide: true</code>。</td>
+</tr>
+<tr>
+<td>找不到 <code>.omp/skills/</code> 中的技能。</td>
+<td>在其 frontmatter 中添加 <code>description</code>。检查 <code>SKILL.md</code> 是否只嵌套了一层文件夹。</td>
+</tr>
+<tr>
+<td>未提供 <code>/skill:&lt;name&gt;</code>。</td>
+<td>运行 <code>/reload keep</code>。检查 <code>skills.enableSkillCommands</code> 是否为 <code>true</code>，并确认该技能已在 <code>/extensions</code> 中开启。</td>
+</tr>
+<tr>
+<td>缺少来自 <code>~/.claude/skills/</code> 的技能。</td>
+<td>omp 不会读取该文件夹。将技能复制到 <code>~/.omp/agent/skills/</code>。</td>
+</tr>
+<tr>
+<td>两个技能同名。</td>
+<td>警告会指出两个路径。重命名其中一个，或使用第二个技能的 <code>&lt;namespace&gt;/&lt;name&gt;</code> 形式调用。</td>
+</tr>
+<tr>
+<td><code>/skills install</code> 失败，并显示 <strong>This directory is not a project root; pass --global to install for your user.</strong></td>
+<td>在项目内运行，或添加 <code>-g</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="context-files.html">上下文文件</a>：适用于每项任务的指令</li>
+<li><a href="prompt-templates.html">提示词模板和关键词</a>：通过输入命令来运行的提示词</li>
+<li><a href="plugins.html">插件和市场</a>：安装包含技能的软件包</li>
+<li><a href="memory.html">记忆</a>：omp 在会话之间还能记住的内容</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="context-files.html" rel="prev" class="prev">← 上下文文件</a>
+    <a href="prompt-templates.html" rel="next" class="next">提示词模板和关键词 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

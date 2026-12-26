@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="让强大的模型规划并启动任务，然后将剩余工作交给速度更快、成本更低的模型。">
+<title>预先规划 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html" aria-current="page">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 预先规划</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html" aria-current="page">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 04</span><strong>模型与账户</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>预先规划</h1>
+    <p class="lede">让强大的模型规划并启动任务，然后将剩余工作交给速度更快、成本更低的模型。</p>
+  </header>
+  <article class="article"><p>许多任务需要先完成最费脑力的部分：找到正确的文件、理解设计、确定方案。之后，剩下的编辑就是常规操作。Prewalk 在这个节点拆分任务。当前模型读取代码、列出待办事项并完成第一次编辑。随后，omp 将会话切换到一个更快的模型，由它逐项完成待办事项。</p>
+<p>每个任务只交接一次，而且交接在同一个会话中进行，因此更快的模型能看到规划模型做过的所有工作。</p>
+<p>Prewalk 不同于<a href="plan.html">计划模式</a>，后者要求你在进行任何编辑之前批准计划；也不同于回退机制，后者只在模型失败时才切换模型。Prewalk 默认关闭。</p>
+<h2 id="try-it-on-one-task">在单个任务中试用</h2>
+<p>发送任务之前，运行：</p>
+<pre><code class="language-text">/prewalk
+</code></pre>
+<p>omp 会确认目标模型：</p>
+<pre><code class="language-text">Prewalk on: switching to openai/gpt-5-mini at the next edit/write (todo-gated).
+</code></pre>
+<p>现在发送你的提示词。当前模型会拟定计划并列出待办事项。当它首次编辑文件时，omp 会切换模型并通知你：</p>
+<pre><code class="language-text">Prewalk: switched to openai/gpt-5-mini after first edit call.
+</code></pre>
+<p>目标默认是你的 <code>smol</code> 角色。要为本次交接选择其他目标，请指定模型名称，或用 <code>@</code> 指定角色：</p>
+<pre><code class="language-text">/prewalk openai/gpt-5-mini
+/prewalk @task
+</code></pre>
+<h2 id="when-the-handoff-happens">何时发生交接</h2>
+<p>以下两件事必须按顺序发生：</p>
+<ol>
+<li>规划模型列出待办事项。omp 会提醒它先做规划。</li>
+<li>规划模型首次编辑或写入文件。</li>
+</ol>
+<p>omp 会在第二步结束时切换模型。读取文件、搜索和运行命令都不会触发交接。</p>
+<p>切换后，本次 Prewalk 即告结束。会话会继续使用目标模型，直到你更换模型或运行 <code>/prewalk restart</code>。</p>
+<p>如果你在切换过程中自行选择模型或思考级别，则以你的选择为准，omp 会提示 <strong>Prewalk: cancelled the switch …</strong>。</p>
+<h2 id="prewalk-commands">Prewalk 命令</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/prewalk</code></td>
+<td>准备从当前模型交接到 <code>prewalk.into</code>。</td>
+</tr>
+<tr>
+<td><code>/prewalk &lt;model-or-role&gt;</code></td>
+<td>改为准备交接到指定目标。</td>
+</tr>
+<tr>
+<td><code>/prewalk restart</code></td>
+<td>交接后，返回规划模型（<code>prewalk.from</code>）并重新准备交接。在下一个大型任务之前使用。</td>
+</tr>
+<tr>
+<td><code>/prewalk restart &lt;from&gt; &lt;into&gt;</code></td>
+<td>作用相同，但可以仅为本次命令指定规划模型和目标。</td>
+</tr>
+<tr>
+<td><code>/prewalk off</code></td>
+<td>取消待执行的交接。当前模型不变。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="use-prewalk-for-every-session">在每个会话中使用 Prewalk</h2>
+<p>在 <code>/settings</code>（<strong>Model</strong> 选项卡）中开启 <strong>Enable Prewalk</strong>，或在 shell 中设置：</p>
+<pre><code class="language-sh">omp config set prewalk.enabled true
+</code></pre>
+<p>此后，每个新会话启动时都会做好交接准备。要用一个模型规划、另一个模型执行，请在 <code>~/.omp/agent/config.yml</code> 中设置交接的两端：</p>
+<pre><code class="language-yaml">prewalk:
+  enabled: true
+  from: &quot;@slow&quot;
+  into: &quot;@default&quot;
+</code></pre>
+<p><code>/new</code> 会开启新一轮：omp 返回规划模型并重新准备交接。恢复旧会话不会重新准备交接。</p>
+<p>如果只想对本次启动生效，请改用命令行选项：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--prewalk</code></td>
+<td>为本次会话准备 Prewalk 交接。</td>
+</tr>
+<tr>
+<td><code>--prewalk-into &lt;model-or-role&gt;</code></td>
+<td>为本次会话准备 Prewalk 交接，并使用指定目标。</td>
+</tr>
+<tr>
+<td><code>--no-prewalk</code></td>
+<td>启动时不启用 Prewalk，即使 <code>prewalk.enabled</code> 已开启。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="let-omp-decide-per-task">让 omp 逐个判断任务</h2>
+<p>并非所有任务都适合 Prewalk。只改一行的修复没有值得为之安排交接的规划阶段，而棘手的并发缺陷则需要全程使用能力较强的模型。使用 <code>prewalk.auto</code> 后，omp 会判断你发送的每个新任务，只在任务适合时准备交接。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>prewalk.auto</code></th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>off</code>（默认）</td>
+<td>从不判断任务。</td>
+</tr>
+<tr>
+<td><code>suggest</code></td>
+<td>判断每个任务并显示结果，但不做任何更改。</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>如果任务适合，就准备从当前模型交接到 <code>prewalk.autoTarget</code>。</td>
+</tr>
+<tr>
+<td><code>escalate</code></td>
+<td>如果任务适合，就先将任务转给 <code>prewalk.from</code> 进行规划，再从该模型交接。</td>
+</tr>
+</tbody></table>
+</div>
+<p>先用 <code>suggest</code> 看看 omp 如何判断你的提示词：</p>
+<pre><code class="language-text">Auto-prewalk: prewalk 0.84
+Auto-prewalk: primary (prewalk 0.18)
+Auto-prewalk: direct (prewalk 0.06)
+Auto-prewalk: prewalk 0.55 (below threshold)
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>判断结果</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prewalk</code></td>
+<td>最费脑力的部分在前，剩余工作的范围明确。适合交接。</td>
+</tr>
+<tr>
+<td><code>primary</code></td>
+<td>全程都需要较强的推理能力。继续使用当前模型。</td>
+</tr>
+<tr>
+<td><code>direct</code></td>
+<td>无需规划：只是一个问题，或一项要求明确的小改动。</td>
+</tr>
+</tbody></table>
+</div>
+<p>只有当 <code>prewalk</code> 得分最高且至少达到 0.70 时，omp 才会准备交接。拿不准时，omp 不会采取行动，因为交接错了比错过一次交接代价更大。</p>
+<p>一次自动交接只适用于一个任务。当你发送下一个任务时，omp 会返回上一个任务开始时使用的模型，再次进行判断。如果你在交接后自行选择了模型，会话会继续使用你选定的模型。</p>
+<p><code>prewalk.autoTarget</code> 用于设置自动交接的目标。默认使用你的 <code>smol</code> 角色。</p>
+<blockquote>
+<p><strong>注意：</strong> 自动模式需要一个判定模型：这种模型专门用于返回带评分的判断结果，并且必须分配给 <code>judge</code> 角色。将聊天模型分配给该角色并不满足要求。没有判定模型时，omp 不会进行判断，也不会显示结果。参见<a href="roles.html">模型与角色</a>。</p>
+</blockquote>
+<h2 id="escalate-hard-tasks-to-a-stronger-model">将复杂任务升级到能力更强的模型</h2>
+<p>使用 <code>escalate</code>，你可以用快速模型处理日常工作，只在任务确有需要时借助能力更强的模型进行规划：</p>
+<pre><code class="language-yaml">prewalk:
+  auto: escalate
+  from: &quot;anthropic/claude-opus-4-5&quot;
+  autoTarget: &quot;@initial&quot;
+</code></pre>
+<p>当任务适合时：</p>
+<ol>
+<li>omp 会在任务开始前切换到 <code>prewalk.from</code> 中指定的模型。</li>
+<li>该模型拟定计划并完成第一次编辑。</li>
+<li>omp 将任务交接给 <code>prewalk.autoTarget</code>。特殊值 <code>@initial</code> 表示“此任务开始时使用的模型和思考级别”，因此会话最终会回到你的日常模型。</li>
+</ol>
+<p>不适合交接的任务会全程使用你的日常模型。</p>
+<p><code>@initial</code> 仅在 <code>escalate</code> 下有效。在 <code>on</code> 下，omp 会发出一次警告，并改为交接到你的 <code>smol</code> 角色。</p>
+<h2 id="use-prewalk-in-subagents">在子智能体中使用 Prewalk</h2>
+<p>子智能体有自己的 Prewalk 开关，独立于会话的开关。打开 <code>/agents</code>，选中一个智能体后按 <code>Enter</code>，即可开启或关闭该智能体的 Prewalk，或为其指定目标模型。要只为通用型 <code>task</code> 智能体开启 Prewalk，请在 <code>/settings</code> 中启用 <strong>Generic Task Prewalk</strong>（<code>task.prewalk</code>）。参见<a href="subagents.html">子智能体</a>。</p>
+<h2 id="settings">设置</h2>
+<p>以下设置都位于 <code>/settings</code> 的 <strong>Model</strong> 选项卡下的 <strong>Prewalk</strong> 部分。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prewalk.enabled</code></td>
+<td><code>false</code></td>
+<td>在每个新会话中准备 Prewalk 交接。</td>
+</tr>
+<tr>
+<td><code>prewalk.into</code></td>
+<td><code>@smol</code></td>
+<td><code>/prewalk</code>、<code>--prewalk</code> 和 <code>prewalk.enabled</code> 交接到的模型或角色。</td>
+</tr>
+<tr>
+<td><code>prewalk.from</code></td>
+<td><code>@default</code></td>
+<td>用于规划的模型或角色。<code>/prewalk restart</code> 会返回到它，<code>escalate</code> 会用它进行规划。</td>
+</tr>
+<tr>
+<td><code>prewalk.auto</code></td>
+<td><code>off</code></td>
+<td>逐个判断任务：<code>off</code>、<code>suggest</code>、<code>on</code> 或 <code>escalate</code>。</td>
+</tr>
+<tr>
+<td><code>prewalk.autoTarget</code></td>
+<td><code>@smol</code></td>
+<td>自动交接的目标模型或角色。<code>@initial</code> 会交接回起始模型（仅限 <code>escalate</code>）。</td>
+</tr>
+</tbody></table>
+</div>
+<p>以 <code>@</code> 开头的值表示角色。其他值都表示模型，例如 <code>openai/gpt-5-mini</code>。</p>
+<h2 id="limits">限制</h2>
+<ul>
+<li><strong>每个任务只交接一次。</strong> Prewalk 不会在同一个任务中来回切换。</li>
+<li><strong>以你的选择为准。</strong> 通过 <code>/prewalk</code>、<code>--prewalk</code> 或 <code>prewalk.enabled</code> 准备的交接绝不会被自动交接取代。<code>/prewalk off</code> 和 <code>--no-prewalk</code> 也会阻止自动模式在会话中生效，直到 <code>/new</code>。</li>
+<li><strong>只判断你自己发送的任务。</strong> 自动模式会跳过引导消息、“ok”之类的简短回复、计划模式和子智能体。</li>
+<li><strong>目标必须可用。</strong> 如果目标模型没有有效的登录凭据，omp 会发出警告并继续使用当前模型。</li>
+</ul>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>修复方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>未启用预先切换：…</strong></td>
+<td>目标未解析为可用模型。检查 <code>smol</code> 中的 <code>/model</code> 角色，或使用 <code>/prewalk &lt;model-or-role&gt;</code> 指定目标。</td>
+</tr>
+<tr>
+<td><strong>未启用自动预先切换：目标 …</strong></td>
+<td><code>prewalk.autoTarget</code> 未解析为可用模型。修正此设置或它指向的角色。</td>
+</tr>
+<tr>
+<td><strong>预先切换：目标 … 已与当前模型和思考级别相同；无需切换。</strong></td>
+<td>规划模型与目标相同。请先切换到更强的模型，或选择其他目标。</td>
+</tr>
+<tr>
+<td><strong>预先切换：已为 … 启用，等待首次编辑/写入。</strong></td>
+<td>已有待处理的交接。发送任务，或运行 <code>/prewalk off</code> 取消交接。</td>
+</tr>
+<tr>
+<td><code>prewalk.auto</code> 已启用，但始终没有任何报告。</td>
+<td>未为 <code>judge</code> 角色分配裁判模型。</td>
+</tr>
+<tr>
+<td>模型始终没有切换。</td>
+<td>交接会等待待办列表，然后等待首次编辑。只读取内容或回答问题的任务不会触发交接。</td>
+</tr>
+<tr>
+<td>恢复的会话未启用预先切换。</td>
+<td><code>prewalk.enabled</code> 只会为新会话启用预先切换。在恢复的会话中运行 <code>/prewalk</code>。</td>
+</tr>
+<tr>
+<td>下一项任务仍使用快速模型。</td>
+<td>你手动启用的交接不会自动撤销。运行 <code>/prewalk restart</code>，返回规划模型并启用下一次交接。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="roles.html">模型与角色</a>：设置预先切换使用的 <code>default</code>、<code>smol</code>、<code>slow</code> 和 <code>judge</code> 角色</li>
+<li><a href="plan.html">计划模式</a>：在进行任何编辑之前审查并批准计划</li>
+<li><a href="usage.html">速度、用量与成本</a>：其他在速度与成本之间权衡的方法</li>
+<li><a href="subagents.html">子智能体</a>：在 <code>/agents</code> 中为每个智能体启用预先切换</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="custom-models.html" rel="prev" class="prev">← 自定义和本地模型</a>
+    <a href="files.html" rel="next" class="next">文件和 shell →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

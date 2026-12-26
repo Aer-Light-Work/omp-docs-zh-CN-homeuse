@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在 macOS、Linux 或 Windows 上安装 omp，保持其更新，并彻底卸载。">
+<title>安装与更新 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details open>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html" aria-current="page">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 安装与更新</summary><nav class="contents-groups" aria-label="文档"><details open>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html" aria-current="page">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 01</span><strong>入门</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>安装与更新</h1>
+    <p class="lede">在 macOS、Linux 或 Windows 上安装 omp，保持其更新，并彻底卸载。</p>
+  </header>
+  <article class="article"><p>omp 以预构建的独立二进制文件形式分发，也可通过 Homebrew、Bun、Nix 和 mise 安装。默认使用独立二进制文件安装，因为这种方式会使用 SHA-256 校验和验证下载内容，并通过二进制增量补丁自行更新。</p>
+<h2 id="supported-platforms">支持的平台</h2>
+<ul>
+<li><strong>macOS：</strong> Apple Silicon（<code>arm64</code>）和 Intel（<code>x86_64</code>）</li>
+<li><strong>Linux：</strong> <code>x86_64</code> 和 <code>arm64</code>，均支持 glibc 和 musl（Alpine）</li>
+<li><strong>Windows：</strong> <code>x86_64</code> 和 <code>arm64</code>，需要 Windows PowerShell 5.1 或 PowerShell 7+</li>
+<li><strong>Bun / 源码安装：</strong> 需要 Bun 1.4.4 或更高版本</li>
+</ul>
+<p><strong>注意：</strong> 在 Alpine Linux 或其他使用 musl 的发行版上，预构建的 musl 二进制文件会动态链接 <code>libstdc++</code> 和 <code>libgcc</code>。请在运行 omp 前安装它们：<code>apk add libstdc++ libgcc</code>。</p>
+<h2 id="install-omp">安装 omp</h2>
+<h3 id="standalone-binary-recommended">独立二进制文件（推荐）</h3>
+<p>在 macOS 或 Linux 上：</p>
+<pre><code class="language-sh">curl -fsSL https://omp.sh/install | sh
+</code></pre>
+<p>在 Windows 上（PowerShell）：</p>
+<pre><code class="language-powershell">irm https://omp.sh/install.ps1 | iex
+</code></pre>
+<p>安装程序会将 <code>omp</code> 放入 macOS 和 Linux 上的 <code>~/.local/bin/omp</code>（在 Windows 上则放入 <code>%LOCALAPPDATA%\omp\omp.exe</code>，并将该目录添加到你的用户 <code>PATH</code> 中）。如需安装到其他目录，请设置 <code>PI_INSTALL_DIR</code>。</p>
+<p>安装程序只会安装构建清单由 Stencil 的发布密钥签名的版本，并根据该清单验证二进制文件；在 macOS 和 Linux 上，此验证需要 <code>openssl</code>。</p>
+<p>如需固定到指定的发布标签（19.4.11 或更高版本；更早的版本没有签名的清单）：</p>
+<pre><code class="language-sh"># macOS / Linux
+curl -fsSL https://omp.sh/install | sh -s -- --binary --ref v19.4.11
+</code></pre>
+<pre><code class="language-powershell"># Windows (PowerShell)
+&amp; ([scriptblock]::Create((irm https://omp.sh/install.ps1))) -Binary -Ref v19.4.11
+</code></pre>
+<p>如需改用 Bun 从源码安装（必要时安装 Bun，并支持使用分支或提交引用）：</p>
+<pre><code class="language-sh">curl -fsSL https://omp.sh/install | sh -s -- --source
+</code></pre>
+<pre><code class="language-powershell">&amp; ([scriptblock]::Create((irm https://omp.sh/install.ps1))) -Source
+</code></pre>
+<h3 id="package-managers">软件包管理器</h3>
+<p><strong>Homebrew（macOS 和 Linux）：</strong></p>
+<pre><code class="language-sh">brew install can1357/tap/omp
+</code></pre>
+<p><strong>Bun（全局软件包）：</strong></p>
+<pre><code class="language-sh">bun install -g @oh-my-pi/pi-coding-agent
+</code></pre>
+<p><strong>Nix：</strong></p>
+<pre><code class="language-sh"># Run the prebuilt release on Linux or macOS (x86_64 and ARM64)
+nix run github:can1357/oh-my-pi/nix-release
+
+# Install into your active profile (Nix &lt; 2.30: nix profile install)
+nix profile add github:can1357/oh-my-pi/nix-release
+
+# Compile from source instead. Replace main with a beta tag or commit to pin it.
+nix run github:can1357/oh-my-pi/main
+</code></pre>
+<p>如需跟踪稳定版本，请将此输入添加到你的 flake：</p>
+<pre><code class="language-nix">inputs.omp.url = &quot;github:can1357/oh-my-pi/nix-release&quot;;
+</code></pre>
+<p>提交你的 <code>flake.lock</code>，以便在不同机器上使用同一版本。运行 <code>nix flake update omp</code> 即可升级，无需修改 URL。</p>
+<p>发布版和源码版的 flake 均提供 <code>packages.&lt;system&gt;.omp</code>、<code>overlays.default</code>、<code>nixosModules.default</code> 和 <code>homeManagerModules.default</code>（后者提供 <code>programs.omp.enable</code> 和 <code>programs.omp.settings</code>）。</p>
+<p><strong>mise（固定版本）：</strong></p>
+<pre><code class="language-sh">mise use -g github:can1357/oh-my-pi
+</code></pre>
+<h3 id="verify-the-install">验证安装</h3>
+<pre><code class="language-sh">omp --version
+</code></pre>
+<p>如果 shell 提示找不到 <code>omp</code>，请运行安装程序输出的 <code>PATH</code> 命令，打开新的终端，然后再次运行 <code>omp --version</code>。</p>
+<h3 id="shell-completions">Shell 补全</h3>
+<p>omp 直接根据当前的命令元数据为 <code>zsh</code>、<code>bash</code> 和 <code>fish</code> 生成补全项，其中包括模型目录中的名称，以及供 <code>--resume</code> 使用的磁盘上保存的会话：</p>
+<pre><code class="language-sh"># zsh — add to ~/.zshrc
+eval &quot;$(omp completions zsh)&quot;
+
+# bash — add to ~/.bashrc
+eval &quot;$(omp completions bash)&quot;
+
+# fish
+omp completions fish &gt; ~/.config/fish/completions/omp.fish
+</code></pre>
+<h2 id="first-run-setup">首次运行设置</h2>
+<p>首次在交互式终端中运行 <code>omp</code> 时，将启动包含六个步骤的设置向导：</p>
+<ol>
+<li><strong>登录服务提供商</strong> — 连接一个或多个支持 OAuth 或订阅的服务提供商；如果使用 API 密钥环境变量，请按 <code>Esc</code>。</li>
+<li><strong>选择默认模型</strong> — 确认自动选中的模型，或搜索其他模型。</li>
+<li><strong>选择字形模式</strong> — 根据终端的显示效果选择 <strong>Nerd Font</strong>、<strong>Unicode</strong> 或 <strong>ASCII</strong>。</li>
+<li><strong>选择输入区布局</strong> — 选择提示词输入区和状态行的布局。</li>
+<li><strong>选择主题</strong> — 预览并保存配色主题（<strong>Match terminal</strong>、<strong>Titanium</strong>、<strong>Light</strong>、<strong>Colorblind colors</strong>、<strong>ANSI-safe</strong> 或 <strong>Browse all…</strong>）。</li>
+<li><strong>让 omp 保持最新</strong> — 选择 <strong>Update automatically</strong> 或 <strong>Notify me</strong>。</li>
+</ol>
+<p>你可以随时在 shell 中使用 <code>omp setup</code>，或在会话中使用 <code>/setup</code>，重新运行向导。</p>
+<p>如需安装 Python <code>eval</code> 内核或本地语音功能所需的可选依赖，请运行：</p>
+<pre><code class="language-sh">omp setup python
+omp setup speech
+</code></pre>
+<p>添加 <code>--check</code>（或 <code>--json</code>）可查看依赖状态而不执行安装。</p>
+<h2 id="update-omp">更新 omp</h2>
+<p>运行 <code>omp update</code> 检查并安装最新版本：</p>
+<pre><code class="language-sh">omp update
+</code></pre>
+<p><code>omp update</code> 会检测当前运行的可执行文件是如何安装的，并通过相同的方式更新：独立二进制文件使用二进制增量补丁，通过软件包管理器安装的版本则使用 <code>brew</code>、<code>mise</code>、<code>bun</code> 或 <code>npm</code>。通过 Nix 安装的版本和检出的源码则分别通过 Nix 或 git 更新。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp update</code></td>
+<td>安装当前频道的最新版本</td>
+</tr>
+<tr>
+<td><code>omp update --check</code>（<code>-c</code>）</td>
+<td>检查是否有更新的版本，但不安装</td>
+</tr>
+<tr>
+<td><code>omp update --force</code>（<code>-f</code>）</td>
+<td>即使已是最新版本也重新安装</td>
+</tr>
+<tr>
+<td><code>omp update --plugins</code>（<code>-l</code>）</td>
+<td>更新已安装的插件（可结合 <code>--check</code> 试运行）</td>
+</tr>
+<tr>
+<td><code>omp update --canary</code></td>
+<td>切换到 <code>canary</code> 频道并更新</td>
+</tr>
+<tr>
+<td><code>omp update --stable</code></td>
+<td>切换回 <code>stable</code> 频道并更新</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="auto-update-settings">自动更新设置</h3>
+<p>在 <code>/settings</code> 的 <strong>Startup &amp; Updates</strong> 下或在 <code>~/.omp/agent/config.yml</code> 中配置更新行为：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>startup.checkUpdate</code></td>
+<td><code>true</code></td>
+<td>启动时检查是否有更新的 omp 版本，有则显示通知</td>
+</tr>
+<tr>
+<td><code>update.auto</code></td>
+<td><code>false</code></td>
+<td>启动时在后台下载并安装更新；下次启动时运行新版本</td>
+</tr>
+<tr>
+<td><code>update.channel</code></td>
+<td><code>stable</code></td>
+<td>发布频道（<code>stable</code> 或 <code>canary</code>）</td>
+</tr>
+<tr>
+<td><code>marketplace.autoUpdate</code></td>
+<td><code>notify</code></td>
+<td>启动时检查插件更新（<code>off</code>、<code>notify</code> 或 <code>auto</code>）</td>
+</tr>
+<tr>
+<td><code>startup.changelogMode</code></td>
+<td><code>summary</code></td>
+<td>更新后显示发行说明的方式（<code>summary</code>、<code>expanded</code> 或 <code>hidden</code>）</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="uninstall-omp">卸载 omp</h2>
+<p>运行安装脚本时传入 <code>--uninstall</code>（macOS/Linux）或 <code>-Uninstall</code>（Windows）：</p>
+<pre><code class="language-sh">curl -fsSL https://omp.sh/install | sh -s -- --uninstall
+</code></pre>
+<pre><code class="language-powershell">&amp; ([scriptblock]::Create((irm https://omp.sh/install.ps1))) -Uninstall
+</code></pre>
+<p>卸载程序会移除独立二进制文件（<code>~/.local/bin/omp</code> 或 <code>$PI_INSTALL_DIR/omp</code>；在 Windows 上则移除 <code>%LOCALAPPDATA%\omp\omp.exe</code> 和安装程序添加的用户 <code>PATH</code> 条目），也会移除通过 Bun 或 npm 全局安装的 <code>@oh-my-pi/pi-coding-agent</code>。如果你是通过 Homebrew 安装的，请运行 <code>brew uninstall omp</code>。</p>
+<p>omp 将会话、设置、凭据、缓存和已创建的工作树存储在 <code>~/.omp</code> 中（或 <code>$HOME/$PI_CONFIG_DIR</code>；如果运行过 <code>omp config init-xdg</code>，还包括 <code>$XDG_*_HOME/omp</code>）。卸载默认保留这些状态数据：交互式运行时会在删除前询问，而 <code>curl ... | sh</code> 本身绝不会删除状态数据。传入 <code>--purge</code>（PowerShell：<code>-Purge</code>）可卸载并删除 omp 的所有状态数据，无需确认。</p>
+<h2 id="terminal-requirements">终端要求</h2>
+<ul>
+<li><strong>颜色：</strong> 任何支持 24 位色（真彩色）的终端都能完整呈现主题。使用基本终端时，可以在主题选择步骤中或在 <code>/settings</code> 中选择 <strong>ANSI-safe</strong>。</li>
+<li><strong>字体：</strong> Nerd Font 可显示文件图标和边框字形。如果字形显示异常，请在 <code>omp setup</code> 或 <code>/settings</code> 中切换到 <strong>Unicode</strong> 或 <strong>ASCII</strong>。</li>
+<li><strong>键盘快捷键：</strong> 能够转发带修饰键的 Enter 按键事件的终端（Kitty、Ghostty、WezTerm、iTerm2、Tern）支持使用 <code>Shift+Enter</code> 换行，并使用 <code>Ctrl+Enter</code> 发送后续消息或确认批准。如果终端无法区分这些组合键，请使用以下内置替代快捷键：<ul>
+<li>换行：<code>Ctrl+J</code> 或 <code>Alt+Enter</code></li>
+<li>发送后续消息或批准待处理的工具调用（Windows Terminal）：<code>Ctrl+Q</code></li>
+<li>将消息移出队列（在 macOS Terminal.app 中，Option 键用于组合输入字符）：<code>Shift+Up</code></li>
+<li>在 Windows 上，如果 <code>Ctrl+V</code> 被拦截，则使用以下快捷键粘贴剪贴板图像：<code>Alt+V</code></li>
+</ul>
+</li>
+<li><strong>原生界面功能：</strong> 在 <a href="tern.html">Tern</a> 中运行 omp 可使用实时子智能体卡片、行内计划评论，以及在分割窗格中创建会话分支。</li>
+</ul>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>安装后出现 <code>omp: command not found</code></td>
+<td>使用安装程序输出的那一行，将 <code>~/.local/bin</code>（或 <code>$PI_INSTALL_DIR</code>）添加到 <code>PATH</code>，然后打开一个新的 shell</td>
+</tr>
+<tr>
+<td>在 Alpine 上，独立二进制文件因缺少 <code>libstdc++</code> 或 <code>libgcc</code> 而退出</td>
+<td>运行 <code>apk add libstdc++ libgcc</code>，然后重新启动 <code>omp</code></td>
+</tr>
+<tr>
+<td><code>PATH</code> 中的另一个 <code>omp</code> 二进制文件优先于新安装的版本被找到</td>
+<td>运行 <code>which -a omp</code>（macOS/Linux）或 <code>where.exe omp</code>（Windows），移除旧版本，或将 <code>~/.local/bin</code> 在 <code>PATH</code> 中的位置提前</td>
+</tr>
+<tr>
+<td><code>omp update</code> 提示无法自行更新</td>
+<td>通过管理此次安装的软件包管理器更新（<code>nix</code>、<code>brew</code>，或在从源码检出安装时使用 <code>git pull</code>）</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="quickstart.html">快速入门</a>：登录、选择模型并完成第一个任务。</li>
+<li><a href="providers.html">服务提供商</a>：连接 OAuth 账户、API 密钥和本地模型服务器。</li>
+<li><a href="keybindings.html">键位绑定</a>：查看所有默认快捷键，并为终端重新绑定组合键。</li>
+<li><a href="tern.html">Tern</a>：使用 omp 的原生终端查看实时卡片和窗格。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="index.html" rel="prev" class="prev">← 概览</a>
+    <a href="quickstart.html" rel="next" class="next">快速入门 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

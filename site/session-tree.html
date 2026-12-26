@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="回退到较早的轮次，在会话内切换分支，或分叉到单独的会话，而不会丢失之前的工作。">
+<title>会话树 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html" aria-current="page">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 会话树</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html" aria-current="page">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 03</span><strong>会话与上下文</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>会话树</h1>
+    <p class="lede">回退到较早的轮次，在会话内切换分支，或分叉到单独的会话，而不会丢失之前的工作。</p>
+  </header>
+  <article class="article"><p>每个 omp 会话都是一棵树，而不是一份线性对话记录。当你退回到较早的消息并尝试另一个方向时，omp 会将原路径完整地保留在新路径旁边，让你可以放心尝试，而不丢失先前的工作。</p>
+<p>要查看当前会话文件并跳转到其中的任意位置，请运行：</p>
+<pre><code class="language-text">/tree
+</code></pre>
+<h2 id="rewind-branch-tree-or-fork">回退、分支、树形导航，还是派生？</h2>
+<p>根据你想要的是新会话文件还是同一文件内的分支来选择命令：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要…</th>
+<th>使用</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在<strong>新会话</strong>中回退到较早的轮次，保持当前会话不变</td>
+<td><code>/rewind</code>（别名 <code>/branch</code>），或在输入框为空时按两次 <code>Escape</code></td>
+<td>打开全屏对话记录回退选择器；创建截至所选位置的新会话。如果选中的是用户提示词，则将其恢复到编辑器中，并显示带有 <strong>Undo</strong> 操作的浮动提示。</td>
+</tr>
+<tr>
+<td>在<strong>同一会话文件内</strong>切换路径或尝试其他方向</td>
+<td><code>/tree</code></td>
+<td>打开树形导航器，在当前会话中移动活动端点，同时将所有分支保留在同一张树形图中。</td>
+</tr>
+<tr>
+<td>立即克隆整个当前会话，作为检查点</td>
+<td><code>/fork</code></td>
+<td>将当前会话（包括树和制品）复制到新会话，并立即切换过去。</td>
+</tr>
+<tr>
+<td>在新的终端窗格或窗口中并排打开派生会话</td>
+<td><code>/fork pane</code>、<code>/fork window</code> 或 <code>/fork tab</code></td>
+<td>派生当前会话，并在终端复用器或 <a href="tern.html">Tern</a> 的新窗格或窗口中打开副本。</td>
+</tr>
+</tbody></table>
+</div>
+<p>输入框为空时，按两次 <code>Escape</code> 的行为由 <code>doubleEscapeAction</code> 决定：<code>rewind</code>（默认）、<code>tree</code> 或 <code>none</code>。可在 <code>/settings</code> 的 <strong>Interaction → Input</strong> 下更改此设置。</p>
+<h2 id="rewind-a-transcript-rewind-or-branch">回退对话记录（<code>/rewind</code> 或 <code>/branch</code>）</h2>
+<p>运行 <code>/rewind</code>（或 <code>/branch</code>），或在输入框为空时按两次 <code>Escape</code>。回退选择器会用实际的对话记录卡片展示你的分支，让你准确看出是从哪里开始出了问题。</p>
+<ul>
+<li><code>Up</code> / <code>Down</code>：逐条浏览用户提示词和助手回复。</li>
+<li><code>Left</code> / <code>Right</code>：在用户轮次之间跳转；如果某个轮次存在分叉，则可移入同级分支所在的列。</li>
+<li><code>Ctrl+O</code>：就地展开或折叠工具卡片。</li>
+<li><code>f</code>：按关键词筛选轮次（会加载完整的分支历史）。</li>
+<li><code>a</code>：加载所有更早的历史记录（打开较长的分支时，初始仅加载最近约 600 条条目）。</li>
+<li><code>Enter</code>：从高亮位置创建新会话。</li>
+</ul>
+<p>选择一条<strong>用户提示词</strong>会在新会话中保留该提示词<strong>之前</strong>的所有内容，并将该提示词（连同图片附件）恢复到输入框中，以便修改后重新发送。选择一条<strong>助手回复</strong>则会将你定位到该回复之后，输入框保持为空。</p>
+<p>如果原会话已保存到磁盘，回退确认的浮动提示会提供 <strong>Undo</strong> 操作，让你直接跳回原会话。之后也可以使用 <code>/resume</code> 重新打开原会话。</p>
+<h2 id="navigate-branches-in-place-tree">在当前会话中浏览分支（<code>/tree</code>）</h2>
+<p><code>/tree</code> 将整个会话显示为一棵由父子条目组成的树。</p>
+<pre><code class="language-text">• You: Investigate the failing build
+  • Assistant: The failure starts in authentication
+    ├─ • You: Patch the token refresh path
+    │    • Assistant: Tests now pass
+    └─ [baseline] You: First check whether the cache is stale
+         Assistant: The cache is healthy
+</code></pre>
+<ul>
+<li><strong>当前活动路径</strong>上的每个条目都用圆点（<code>•</code>）标记。</li>
+<li>标签（<code>[baseline]</code>）可用作书签，方便以后跳转。</li>
+<li>层级很深时会自动压缩缩进，确保消息文本清晰可读。</li>
+</ul>
+<h3 id="what-pressing-enter-does">按下 <code>Enter</code> 会发生什么</h3>
+<ul>
+<li><strong>用户消息</strong>：将活动端点移到该消息之前，并将其文本和图片附件恢复到空白输入框中。提交后会在原轮次旁创建一个同级分支。</li>
+<li><strong>助手消息或其他条目</strong>：直接定位到该条目，输入框保持为空，下一条提示词将从这里继续。</li>
+<li><strong>先前对 <code>ask</code> 问题的回答</strong>：重新打开原问题表单；提交新回答会创建一个同级分支，同时保留旧回答。</li>
+<li><strong>当前端点</strong>：关闭导航器并提示 <strong>Already at this point</strong>（但如果当前叶节点是对 <code>ask</code> 问题的回答，仍可重新作答）。</li>
+</ul>
+<h3 id="carry-context-across-a-branch-switch">切换分支时携带上下文</h3>
+<p>当 <code>branchSummary.enabled</code> 为 <code>true</code>（默认值为 <code>false</code>）时，在 <code>/tree</code> 中按下 <code>Enter</code> 会询问如何处理即将离开的路径：</p>
+<ul>
+<li><strong>No summary</strong>：仅使用所选路径上的上下文继续。</li>
+<li><strong>Summarize</strong>：生成即将离开的路径的摘要，并附到新分支上。</li>
+<li><strong>Summarize with custom prompt</strong>：告诉 omp 摘要应保留哪些内容。</li>
+</ul>
+<p>按 <code>Shift+Enter</code> 可直接生成摘要并切换，无需等待询问（即使 <code>branchSummary.enabled</code> 为 <code>false</code> 也有效）。在生成摘要期间按 <code>Escape</code> 可取消并返回树状视图。</p>
+<h3 id="tree-navigation-keys-and-filters">树形导航按键和筛选器</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Up</code> / <code>Down</code></td>
+<td>移动一个可见行（到达首尾后循环）。</td>
+</tr>
+<tr>
+<td><code>Alt+Up</code> / <code>Alt+Down</code></td>
+<td>跳转到上一个或下一个用户或助手轮次。</td>
+</tr>
+<tr>
+<td><code>PageUp</code> / <code>PageDown</code>，或 <code>Left</code> / <code>Right</code></td>
+<td>翻动一页。</td>
+</tr>
+<tr>
+<td><code>Home</code> / <code>End</code></td>
+<td>跳转到第一个或最后一个可见行。</td>
+</tr>
+<tr>
+<td>输入文本（<code>Backspace</code> 用于删除）</td>
+<td>对可见的消息、标签、角色和工具片段执行模糊搜索。</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>切换到高亮条目。</td>
+</tr>
+<tr>
+<td><code>Shift+Enter</code></td>
+<td>为即将离开的路径生成摘要，然后切换。</td>
+</tr>
+<tr>
+<td><code>Shift+L</code></td>
+<td>为高亮条目添加、编辑或清除标签（搜索框为空时）。</td>
+</tr>
+<tr>
+<td><code>Ctrl+O</code> / <code>Ctrl+Shift+O</code></td>
+<td>向前或向后循环切换筛选器。</td>
+</tr>
+<tr>
+<td><code>Alt+D</code>、<code>Alt+T</code>、<code>Alt+U</code>、<code>Alt+L</code>、<code>Alt+A</code></td>
+<td>分别直接跳转到 <code>default</code>、<code>no-tools</code>、<code>user-only</code>、<code>labeled-only</code> 或 <code>all</code>。</td>
+</tr>
+<tr>
+<td><code>Escape</code> / <code>Ctrl+C</code></td>
+<td>如果有正在进行的搜索，先清除搜索；否则关闭 <code>/tree</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>你也可以在 <code>keybindings.yml</code> 中绑定 <code>app.tree.previousBranch</code> 和 <code>app.tree.nextBranch</code>（默认未绑定），以便在可见分支之间直接跳转。使用 <code>treeFilterMode</code> 设置初始筛选器（默认值为 <code>default</code>）。</p>
+<h2 id="fork-into-an-independent-session-fork">派生为独立会话（<code>/fork</code>）</h2>
+<p>运行 <code>/fork</code> 会将整个当前会话（包括树、历史记录和制品）复制为一个新保存的会话，并立即切换过去。与 <code>/rewind</code> 不同，<code>/fork</code> 不会要求你选择较早的轮次，而是直接为当前位置创建快照。</p>
+<ul>
+<li><code>/fork</code>：克隆会话并在当前终端中切换过去。</li>
+<li><code>/fork pane</code>：克隆会话并在新窗格中打开。</li>
+<li><code>/fork window</code>（或 <code>/fork tab</code>）：克隆会话并在新窗口或标签页中打开。</li>
+<li><code>omp --fork &lt;session-id-or-jsonl&gt;</code>：在 shell 中将已保存的会话派生到当前项目。</li>
+</ul>
+<p><code>/fork</code> 要求会话已保存（使用 <code>--no-session</code> 时不可用），且无法在回复正在流式输出时运行。</p>
+<h2 id="compaction-and-recovering-from-a-wrong-move">压缩与误操作恢复</h2>
+<p><a href="context.html">压缩</a>会对一条路径上发送给模型的内容生成摘要，不会将树展平，也不会删除原有轮次。跳转到压缩边界之前的位置，即可从未经压缩的历史记录继续。</p>
+<p>如果在 <code>/tree</code> 中跳错了位置，不会丢失任何内容：</p>
+<ol>
+<li>再次运行 <code>/tree</code>。</li>
+<li>搜索易于辨认的文本，或按 <code>Alt+L</code> 跳转到先前设置的标签。</li>
+<li>高亮原路径的端点，然后按 <code>Enter</code>。</li>
+</ol>
+<h2 id="settings">设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>doubleEscapeAction</code></td>
+<td><code>rewind</code></td>
+<td>在空白输入框中按两次 <code>Escape</code> 时打开的内容：<code>rewind</code>、<code>tree</code> 或 <code>none</code>。</td>
+</tr>
+<tr>
+<td><code>treeFilterMode</code></td>
+<td><code>default</code></td>
+<td>打开 <code>/tree</code> 时的初始筛选条件（<code>default</code>、<code>no-tools</code>、<code>user-only</code>、<code>labeled-only</code>、<code>all</code>）。</td>
+</tr>
+<tr>
+<td><code>branchSummary.enabled</code></td>
+<td><code>false</code></td>
+<td>在 <code>/tree</code> 中使用 <code>Enter</code> 切换分支时，询问是否总结被放弃的分支。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="sessions.html">会话</a>：恢复、重命名、置顶、移动、导出和分享已保存的会话。</li>
+<li><a href="context.html">上下文与压缩</a>：压缩摘要与分支摘要的区别。</li>
+<li><a href="using.html">使用 omp</a>：日常引导、排队和提问插话。</li>
+<li><a href="keybindings.html">键位绑定</a>：绑定 <code>app.tree.previousBranch</code>、<code>app.tree.nextBranch</code> 和会话快捷键。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="sessions.html" rel="prev" class="prev">← 会话</a>
+    <a href="context.html" rel="next" class="next">上下文与压缩 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="将重复使用的提示词保存为斜杠命令，并用一个词启用内置模式。">
+<title>提示词模板和关键词 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html" aria-current="page">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 提示词模板和关键词</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html" aria-current="page">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 08</span><strong>自定义</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>提示词模板和关键词</h1>
+    <p class="lede">将重复使用的提示词保存为斜杠命令，并用一个词启用内置模式。</p>
+  </header>
+  <article class="article"><p>提示词模板是一种会成为斜杠命令的 Markdown 文件。输入命令后，文件中的文本会在填入参数后作为你的消息发送。你可以为反复提出的请求编写模板，例如审查清单、发布摘要或测试计划。</p>
+<p>魔法关键词是内置词，例如 <code>ultrathink</code>，它会改变 omp 处理该词所在消息的方式。关键词不需要你定义，直接输入即可。</p>
+<p>两者都只在你输入时生效。如果你希望模型自行采用某些指令，请编写<a href="skills.html">技能</a>。</p>
+<h2 id="create-a-template">创建模板</h2>
+<p>在项目中创建 <code>.omp/prompts/review-change.md</code>：</p>
+<pre><code class="language-md">---
+description: Review one area of the project for correctness
+---
+
+Review the code related to $1.
+
+Focus on: $@[2:]
+
+List concrete findings first, with file and line references. Then list
+remaining risks and missing tests. Do not change files.
+</code></pre>
+<p>在该项目中启动新会话，然后输入：</p>
+<pre><code class="language-text">/review-change authentication &quot;error handling&quot; tests
+</code></pre>
+<p>文件名会成为命令 <code>/review-change</code>。omp 会将 <code>$1</code> 替换为 <code>authentication</code>，将 <code>$@[2:]</code> 替换为 <code>error handling tests</code>，然后将结果作为你的消息发送。当你输入 <code>/</code> 时，<code>description</code> 会显示在命令旁边。</p>
+<h2 id="where-templates-go">模板的存放位置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>作用域</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目</td>
+<td>启动 omp 的目录中的 <code>.omp/prompts/</code></td>
+</tr>
+<tr>
+<td>用户</td>
+<td><code>~/.omp/agent/prompts/</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>这些文件夹或其子文件夹中的任何 <code>.md</code> 文件都会成为命令。只有文件名起作用：<code>prompts/frontend/review.md</code> 和 <code>prompts/backend/review.md</code> 都会定义 <code>/review</code>，因此请为每个文件使用唯一的名称。</p>
+<p>如果文件没有 <code>description</code>，omp 就会显示正文的第一行。</p>
+<p>模板在会话启动时加载。添加或编辑模板后，请启动新会话。</p>
+<h2 id="pass-arguments">传递参数</h2>
+<p>命令名后的文本按空格拆分为参数。引号会将多个词保留在同一个参数中，而引号本身会被移除。</p>
+<p>以 <code>/review-change payments &quot;retry behavior&quot; tests</code> 为例：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>占位符</th>
+<th>替换结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>$1</code>、<code>$2</code>、<code>$3</code></td>
+<td><code>payments</code>、<code>retry behavior</code>、<code>tests</code></td>
+</tr>
+<tr>
+<td><code>$@</code> 或 <code>$ARGUMENTS</code></td>
+<td><code>payments retry behavior tests</code></td>
+</tr>
+<tr>
+<td><code>$@[2:]</code></td>
+<td>从第二个参数开始的所有内容：<code>retry behavior tests</code></td>
+</tr>
+<tr>
+<td><code>$@[2:1]</code></td>
+<td>从第二个参数开始，只取一个参数：<code>retry behavior</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>位置从 1 开始编号。没有对应参数的占位符会变为空。</p>
+<p>如果模板完全没有参数占位符，omp 会在提示词末尾空一行，再附上你在命令后输入的所有内容。即使模板只有 <code>Summarize the requested part of this project.</code>，运行 <code>/summarize src/auth</code> 时也仍会收到 <code>src/auth</code>。</p>
+<p>词内的撇号会原样保留，例如 <code>don&#39;t</code> 中的撇号。不支持反斜杠转义；要传递含有一种引号的参数，请用另一种引号将它括起来。</p>
+<h2 id="add-defaults-and-conditions">添加默认值和条件</h2>
+<p>除了简单替换，模板还支持 Jinja 风格的标签。可以使用以下值：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>包含的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>args</code></td>
+<td>参数列表。<code>args[0]</code> 是第一个参数。</td>
+</tr>
+<tr>
+<td><code>arguments</code></td>
+<td>用空格连接起来的所有参数。<code>ARGUMENTS</code> 与之相同。</td>
+</tr>
+</tbody></table>
+</div>
+<pre><code class="language-md">---
+description: Draft a test plan for a feature
+---
+
+Draft a test plan for {{ args[0] | default(&quot;the current change&quot;) }}.
+
+{% if args %}
+Cover these areas:
+{% for area in args %}
+- {{ area }}
+{% endfor %}
+{% endif %}
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>语法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{{ value }}</code></td>
+<td>插入一个值。</td>
+</tr>
+<tr>
+<td><code>{{ value | default(&quot;text&quot;) }}</code></td>
+<td>在值缺失或为空时插入文本。</td>
+</tr>
+<tr>
+<td><code>{{ args | join(&quot;, &quot;) }}</code></td>
+<td>用分隔符连接列表中的各项。</td>
+</tr>
+<tr>
+<td><code>{{ args | length }}</code></td>
+<td>统计列表中的项数。</td>
+</tr>
+<tr>
+<td><code>{% if args %}</code>、<code>{% else %}</code>、<code>{% endif %}</code></td>
+<td>仅在条件成立时包含某一部分。</td>
+</tr>
+<tr>
+<td><code>{% for a in args %}</code>、<code>{% endfor %}</code></td>
+<td>对每一项重复某一部分。</td>
+</tr>
+<tr>
+<td><code>{# note #}</code></td>
+<td>不会包含在提示词中的注释。</td>
+</tr>
+</tbody></table>
+</div>
+<p>注意这两种编号方式：<code>$1</code> 表示第一个参数，<code>args[0]</code> 也是。</p>
+<p>模板以前使用 Handlebars 语法。<code>{{#if args}}</code> 这样的块已不再有效，会导致命令报错并停止。请按以下方式改写：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>旧语法</th>
+<th>新语法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{{#if a}}</code> ... <code>{{else}}</code> ... <code>{{/if}}</code></td>
+<td><code>{% if a %}</code> ... <code>{% else %}</code> ... <code>{% endif %}</code></td>
+</tr>
+<tr>
+<td><code>{{#unless a}}</code> ... <code>{{/unless}}</code></td>
+<td><code>{% if not a %}</code> ... <code>{% endif %}</code></td>
+</tr>
+<tr>
+<td><code>{{#each xs}}</code> ... <code>{{/each}}</code></td>
+<td><code>{% for x in xs %}</code> ... <code>{% endfor %}</code></td>
+</tr>
+<tr>
+<td><code>{{arg 1}}</code></td>
+<td><code>{{ args[0] }}</code> 或 <code>$1</code></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="use-a-commands-folder-instead">改用 commands 文件夹</h2>
+<p>omp 也会将 <code>commands</code> 文件夹中的 Markdown 文件转换为斜杠命令。这些文件使用相同的占位符和标签。如果你需要以下任一功能，可以选择这个文件夹：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th><code>prompts/</code></th>
+<th><code>commands/</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>位置</td>
+<td><code>.omp/prompts/</code>、<code>~/.omp/agent/prompts/</code></td>
+<td><code>.omp/commands/</code>、<code>~/.omp/agent/commands/</code></td>
+</tr>
+<tr>
+<td>子文件夹</td>
+<td>扫描</td>
+<td>不扫描</td>
+</tr>
+<tr>
+<td>项目文件夹和用户文件夹中存在同名文件</td>
+<td>用户文件优先</td>
+<td>项目文件优先</td>
+</tr>
+<tr>
+<td>在命令名后显示提示</td>
+<td>否</td>
+<td>在前置元数据中使用 <code>argument-hint</code></td>
+</tr>
+<tr>
+<td>作为旁支问题运行</td>
+<td>否</td>
+<td>在前置元数据中使用 <code>side: true</code></td>
+</tr>
+<tr>
+<td>无需启动新会话即可识别新文件</td>
+<td>否</td>
+<td>是，使用 <code>/reload keep</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>omp 也会读取其他智能体使用的命令文件：启动 omp 的目录中的 <code>.claude/commands/</code> 和 <code>.opencode/commands/</code>，以及项目目录或主目录中的 <code>.agents/commands/</code>。插件也可以打包提供命令。</p>
+<p>带有 <code>side: true</code> 的命令会作为旁支问题得到回答。回答不会写入会话记录，而且你可以在某个轮次进行期间运行该命令，而不引导该轮次。它适用于有关当前会话的只读问题：</p>
+<pre><code class="language-md">---
+description: Situation report for this session
+argument-hint: &quot;[focus]&quot;
+side: true
+---
+
+Give a situation report. Focus on $ARGUMENTS if given, otherwise the whole session.
+</code></pre>
+<p>当多个来源使用同一命令名时，omp 按以下顺序选用：内置命令、扩展添加的命令、<code>commands</code> 中的文件，最后是 <code>prompts</code> 中的文件。</p>
+<h2 id="magic-keywords">魔法关键词</h2>
+<p>在提示词的任意位置输入下列任一词。omp 会为该消息添加隐藏指令，而该词仍会显示在你发送的内容中。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ultrathink</code></td>
+<td>要求仔细地逐步推理。开启自动思考时，还会将该轮次的思考级别调至模型支持的最高级别。</td>
+</tr>
+<tr>
+<td><code>chillax</code></td>
+<td>要求简短推理。如果模型支持按消息设置思考级别，还会将其调至模型支持的最低级别。</td>
+</tr>
+<tr>
+<td><code>orchestrate</code></td>
+<td>指示 omp 确定整个任务的范围，将相互独立的部分交给子智能体并行处理，检查每个阶段，并持续执行直到完成请求。</td>
+</tr>
+<tr>
+<td><code>workflowz</code></td>
+<td>指示 omp 用代码编写多智能体工作流。适合大范围调研、审查和迁移。</td>
+</tr>
+<tr>
+<td><code>jevify</code></td>
+<td>指示 omp 用一个固定问题对长列表进行单批次分类，然后仅读取被标记的条目。适合提交审计和日志初筛。</td>
+</tr>
+</tbody></table>
+</div>
+<pre><code class="language-text">ultrathink about the failure modes before changing this API
+chillax, the fix is a one-line config change
+orchestrate the migration described in docs/plan.md
+workflowz an adversarial review of the authentication changes
+jevify the last 200 commits for changes unrelated to the refactor
+</code></pre>
+<p>输入关键词时，提示词编辑器会为该词显示动画，让你知道它已被识别。</p>
+<p>关键词仅对包含它的消息生效，不影响后续消息。有一个例外：如果你设置了固定的思考级别，<code>chillax</code> 会将其调低，直到你再次更改。若在同一条消息中同时使用 <code>ultrathink</code> 和 <code>chillax</code>，则由 <code>chillax</code> 决定思考级别。</p>
+<h3 id="when-a-keyword-counts">关键词何时生效</h3>
+<p>匹配规则很严格，以免代码和文件名意外触发关键词。</p>
+<ul>
+<li>使用完全一致的小写拼写。<code>Ultrathink</code> 不生效。</li>
+<li>关键词必须是独立的词。标点符号和引号可以紧挨着它：<code>orchestrate,</code> 会生效。<code>orchestrated</code>、<code>orchestrate.ts</code> 和 <code>orchestrate()</code> 不会生效。</li>
+<li>行内代码、围栏代码块或 HTML 标签中的关键词会被忽略。</li>
+<li>提示词模板中的关键词会生效，因为 omp 检查的是展开后的提示词。</li>
+<li><code>orchestrate</code> 需要子智能体，<code>jevify</code> 需要 eval 工具，<code>workflowz</code> 两者都需要。如果关键词所需的工具未启用，该关键词不会生效。</li>
+</ul>
+<h3 id="turn-keywords-off">关闭关键词</h3>
+<p>打开 <code>/settings</code>，进入 <strong>Interaction</strong>，然后选择 <strong>Magic Keywords</strong>。也可以使用 shell：</p>
+<pre><code class="language-sh">omp config set magicKeywords.enabled false      # all keywords
+omp config set magicKeywords.ultrathink false   # one keyword
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>magicKeywords.enabled</code></td>
+<td><code>true</code></td>
+<td>开启或关闭所有关键字。</td>
+</tr>
+<tr>
+<td><code>magicKeywords.ultrathink</code></td>
+<td><code>true</code></td>
+<td>开启或关闭 <code>ultrathink</code>。</td>
+</tr>
+<tr>
+<td><code>magicKeywords.chillax</code></td>
+<td><code>true</code></td>
+<td>开启或关闭 <code>chillax</code>。</td>
+</tr>
+<tr>
+<td><code>magicKeywords.orchestrate</code></td>
+<td><code>true</code></td>
+<td>开启或关闭 <code>orchestrate</code>。</td>
+</tr>
+<tr>
+<td><code>magicKeywords.workflow</code></td>
+<td><code>true</code></td>
+<td>开启或关闭 <code>workflowz</code>。请注意，该键没有 <code>z</code>。</td>
+</tr>
+<tr>
+<td><code>magicKeywords.jevify</code></td>
+<td><code>true</code></td>
+<td>开启或关闭 <code>jevify</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="troubleshooting">故障排查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入 <code>/</code> 时模板没有出现。</td>
+<td>检查文件是否以 <code>.md</code> 结尾，且位于你启动 omp 的目录的 <code>.omp/prompts/</code> 中，或位于 <code>~/.omp/agent/prompts/</code> 中。然后启动新会话。</td>
+</tr>
+<tr>
+<td>另一个命令隐藏了模板。</td>
+<td>内置命令、扩展命令或 <code>commands</code> 文件使用了相同名称。重命名模板。</td>
+</tr>
+<tr>
+<td>项目模板没有覆盖你的用户模板。</td>
+<td>在 <code>prompts/</code> 中，用户文件优先。重命名其中一个，或将项目文件移至 <code>.omp/commands/</code>，此时项目文件优先。</td>
+</tr>
+<tr>
+<td>运行模板失败，并显示 <strong>不再支持 Handlebars 语法</strong>。</td>
+<td>将块标签替换为上表中的 Jinja 风格形式。</td>
+</tr>
+<tr>
+<td>包含空格的参数被拆分。</td>
+<td>将其用引号括起来：<code>/review-change auth &quot;error handling&quot;</code>。</td>
+</tr>
+<tr>
+<td><code>$@</code> 重复了第一个参数。</td>
+<td><code>$@</code> 表示所有参数。其余参数请使用 <code>$@[2:]</code>。</td>
+</tr>
+<tr>
+<td>关键字不起作用。</td>
+<td>检查拼写，并确认它单独出现。检查 <code>magicKeywords.enabled</code> 和关键字自身的设置是否均为 <code>true</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="skills.html">技能</a>：模型会自行加载的操作手册</li>
+<li><a href="slash.html">斜杠命令</a>：内置命令</li>
+<li><a href="extension-authoring.html">编写扩展</a>：运行代码而不是发送提示词的命令</li>
+<li><a href="subagents.html">子智能体</a>：<code>orchestrate</code> 会委派任务的对象</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="skills.html" rel="prev" class="prev">← 技能</a>
+    <a href="ttsr.html" rel="next" class="next">流规则 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

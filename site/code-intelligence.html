@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="为 omp 配置项目已在使用的语言服务器和调试器，让它安全地重命名、发现类型错误并检查正在运行的程序。">
+<title>代码智能与调试 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html" aria-current="page">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 代码智能与调试</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html" aria-current="page">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 05</span><strong>工具与功能</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>代码智能与调试</h1>
+    <p class="lede">为 omp 配置项目已在使用的语言服务器和调试器，让它安全地重命名、发现类型错误并检查正在运行的程序。</p>
+  </header>
+  <article class="article"><p>omp 可以与两类开发工具交互：</p>
+<ul>
+<li><strong>语言服务器</strong>（LSP）告诉 omp 符号的含义：它在哪里定义、哪些地方引用了它、文件中有哪些错误，以及哪些修复有效。可用它们进行重命名、影响分析和诊断。</li>
+<li><strong>调试适配器</strong>（DAP）让 omp 运行实际程序或附加到程序上，使程序暂停并查看实时值。当答案取决于运行时状态时，可使用它们。</li>
+</ul>
+<p>两者默认均已启用，通常无需配置 omp。omp 不会替你安装服务器或调试器，而是使用在项目中或你的 <code>PATH</code> 上找到的工具。</p>
+<h2 id="get-a-language-server-working">启用语言服务器</h2>
+<ol>
+<li>在项目中或全局安装适用于你的语言的语言服务器。例如：<code>typescript-language-server</code>、<code>rust-analyzer</code>、<code>gopls</code>、<code>pyright</code>、<code>clangd</code>。</li>
+<li>在包含项目标记（如 <code>package.json</code>、<code>Cargo.toml</code> 或 <code>go.mod</code>）的文件夹中启动 omp。</li>
+<li>提出你的需求：</li>
+</ol>
+<pre><code class="language-text">Rename issueToken to mintToken across the project. Show me the affected files first.
+</code></pre>
+<p>运行 <code>/session</code> 查看 omp 找到了哪些服务器。<strong>LSP Servers</strong> 部分列出了每个服务器、它支持的文件类型及以下状态之一：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>available</code></td>
+<td>已找到。omp 首次需要时会启动它。</td>
+</tr>
+<tr>
+<td><code>connecting</code></td>
+<td>正在启动。</td>
+</tr>
+<tr>
+<td><code>ready</code></td>
+<td>正在运行。</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>启动失败。状态后会显示原因。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="what-language-servers-add">语言服务器提供的功能</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>让 omp 执行的操作</th>
+<th>执行结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示定义、类型或实现</td>
+<td>omp 会查询服务器，而不是根据文本猜测。</td>
+</tr>
+<tr>
+<td>在修改前查找所有引用</td>
+<td>你会得到一份涵盖整个项目的影响清单。</td>
+</tr>
+<tr>
+<td>重命名符号</td>
+<td>服务器会计算需要进行的修改。同名但无关的代码不会被修改；导入和重新导出会更新。</td>
+</tr>
+<tr>
+<td>移动或重命名文件</td>
+<td>文件会被移动，指向该文件的导入会被重写。</td>
+</tr>
+<tr>
+<td>解释文件为何无法编译</td>
+<td>omp 会读取服务器针对单个文件、glob 模式匹配的文件或整个工作区给出的诊断信息。</td>
+</tr>
+<tr>
+<td>应用快速修复</td>
+<td>omp 会列出服务器提供的代码操作，并应用你选中的操作，例如添加缺失的导入。</td>
+</tr>
+<tr>
+<td>搜索符号</td>
+<td>可按文件搜索，也可在整个工作区中搜索。</td>
+</tr>
+</tbody></table>
+</div>
+<p>在 omp 编辑时，语言服务器也会在后台工作：</p>
+<ul>
+<li>omp 写入文件后会收到该文件的诊断信息，因此能发现刚刚引入的类型错误。</li>
+<li>启用 <code>lsp.formatOnWrite</code> 后，每次写入文件后，都会由对应的服务器对文件进行格式化。</li>
+</ul>
+<p>语言服务器无法识别动态字符串查找、注释或工作区之外的代码。大范围修改后，也应让 omp 运行编译器和测试。</p>
+<h3 id="how-servers-are-found">如何查找服务器</h3>
+<p>omp 内置了 50 多种服务器的定义，涵盖 TypeScript 和 JavaScript、Python、Rust、Go、C 和 C++、Java、Kotlin、C#、Swift、Ruby、PHP、Elixir、Zig、Lua、Dart、Terraform、YAML、JSON、HTML、CSS 等语言和格式，还包括 <code>eslint</code>、<code>biome</code> 和 <code>ruff</code> 等代码检查工具。只有同时满足以下两个条件，才会使用某个服务器：</p>
+<ol>
+<li>该服务器的某个项目标记直接位于 omp 启动时所在的文件夹内。不会搜索父文件夹。</li>
+<li>其可执行文件位于项目本地的 bin 目录中（例如 <code>node_modules/.bin</code> 或 Python 虚拟环境中的 bin 目录），或可在你的 <code>PATH</code> 中找到。优先使用项目本地的可执行文件。</li>
+</ol>
+<p>服务器在首次使用时启动，同一项目中的 omp 实例会让服务器保持运行，供彼此使用。</p>
+<h3 id="change-or-add-a-server">修改或添加服务器</h3>
+<p>将覆盖配置写入项目中的 <code>.omp/lsp.json</code>，或写入适用于所有项目的 <code>~/.omp/agent/lsp.json</code>。也支持 YAML（<code>lsp.yaml</code>）。配置条目会按服务器名称与内置定义合并，因此只需填写有变化的内容。</p>
+<pre><code class="language-json">{
+  &quot;servers&quot;: {
+    &quot;eslint&quot;: { &quot;disabled&quot;: true },
+    &quot;gopls&quot;: {
+      &quot;settings&quot;: { &quot;gopls&quot;: { &quot;staticcheck&quot;: true } }
+    },
+    &quot;my-language-server&quot;: {
+      &quot;command&quot;: &quot;my-language-server&quot;,
+      &quot;args&quot;: [&quot;--stdio&quot;],
+      &quot;fileTypes&quot;: [&quot;.xyz&quot;],
+      &quot;rootMarkers&quot;: [&quot;.xyz-project&quot;]
+    }
+  }
+}
+</code></pre>
+<p>新服务器需要 <code>command</code>、<code>fileTypes</code> 和 <code>rootMarkers</code>。像 <code>settings</code> 这样的对象会整体替换内置值，因此请写入所有要保留的内容。修改文件或安装服务器后，请让 omp 重新加载语言服务器，或启动新会话。</p>
+<h2 id="debug-a-running-program">调试正在运行的程序</h2>
+<p>如果仅靠阅读代码无法解决问题，就使用调试器：例如，某个值意外变化、某个分支只在一种输入下执行、进程卡住，或线程相互干扰。</p>
+<pre><code class="language-text">Debug etl/transform.py with sample.csv. Break on line 58 when i == 3,
+show the locals and the running total, and explain where the bad value comes from.
+</code></pre>
+<p>omp 根据文件类型和项目标记选择适配器，启动程序并控制其执行。调试活动会以调试卡片的形式显示在会话记录中，其中包括适配器、状态、暂停原因、当前栈帧和源代码位置。</p>
+<h3 id="what-omp-can-do-in-a-debug-session">omp 在调试会话中能做什么</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动</td>
+<td>带参数启动程序，或按进程 ID 或主机和端口附加到程序</td>
+</tr>
+<tr>
+<td>断点</td>
+<td>设置和移除行断点和函数断点（可带条件），以及指令断点和数据断点</td>
+</tr>
+<tr>
+<td>控制</td>
+<td>继续、暂停、单步跳过、单步进入、单步跳出、终止</td>
+</tr>
+<tr>
+<td>检查</td>
+<td>查看线程、堆栈跟踪、作用域、变量、程序输出、已加载的模块和源文件</td>
+</tr>
+<tr>
+<td>求值</td>
+<td>在暂停时的栈帧中对表达式求值</td>
+</tr>
+<tr>
+<td>底层操作</td>
+<td>反汇编、读取和写入内存</td>
+</tr>
+</tbody></table>
+</div>
+<p>同一时间只能有一个活动的调试会话。程序停下时确实处于暂停状态：它会继续持有已获取的锁，并且不再处理请求，直到 omp 恢复执行或终止程序。对表达式求值可能会调用代码并改变状态，因此在需要避免这种情况时，请明确说“检查但不求值”。</p>
+<p>给 omp 提供路径，而不是 shell 命令。如果目标需要构建，请让它先构建：</p>
+<pre><code class="language-text">Build the server, then launch build/server with --config test/fixtures/dev.toml.
+Stop in parseConfig and show the arguments.
+</code></pre>
+<pre><code class="language-text">Attach lldb-dap to PID 48120. Pause it, list all threads, and tell me which one is blocking shutdown.
+</code></pre>
+<h3 id="install-a-debug-adapter">安装调试适配器</h3>
+<p>适配器是需要单独安装的程序。omp 能启动以下适配器：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>语言</th>
+<th>适配器名称</th>
+<th>所需工具</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C、C++、Rust</td>
+<td><code>gdb</code></td>
+<td><code>PATH</code> 上支持 DAP 的 <code>gdb</code></td>
+</tr>
+<tr>
+<td>C、C++、Objective-C、Swift、Rust、Zig</td>
+<td><code>lldb-dap</code></td>
+<td><code>lldb-dap</code>（位于 <code>PATH</code> 上）</td>
+</tr>
+<tr>
+<td>C、C++、Rust、Zig</td>
+<td><code>codelldb</code></td>
+<td><code>codelldb</code>（位于 <code>PATH</code> 上）</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>debugpy</code></td>
+<td><code>python</code>（位于 <code>PATH</code> 上），且已安装 <code>debugpy</code> 包</td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>dlv</code></td>
+<td><code>go install github.com/go-delve/delve/cmd/dlv@latest</code></td>
+</tr>
+<tr>
+<td>Ruby</td>
+<td><code>rdbg</code></td>
+<td><code>gem install debug</code></td>
+</tr>
+<tr>
+<td>JavaScript、TypeScript</td>
+<td><code>js-debug-adapter</code></td>
+<td>vscode-js-debug 服务器；见下文</td>
+</tr>
+<tr>
+<td>C#、F#</td>
+<td><code>netcoredbg</code></td>
+<td><code>netcoredbg</code>（位于 <code>PATH</code> 上）</td>
+</tr>
+<tr>
+<td>Kotlin</td>
+<td><code>kotlin-debug-adapter</code></td>
+<td><code>kotlin-debug-adapter</code>（位于 <code>PATH</code> 上）</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td><code>php-debug-adapter</code></td>
+<td><code>php-debug-adapter</code>（位于 <code>PATH</code> 上）</td>
+</tr>
+<tr>
+<td>Bash</td>
+<td><code>bash-debug-adapter</code></td>
+<td><code>bash-debug-adapter</code>（位于 <code>PATH</code> 上）</td>
+</tr>
+<tr>
+<td>Dart、Flutter</td>
+<td><code>dart-debug-adapter</code>、<code>flutter-debug-adapter</code></td>
+<td>Dart SDK（<code>dart</code> 位于 <code>PATH</code> 上）</td>
+</tr>
+<tr>
+<td>Elixir</td>
+<td><code>elixir-ls-debugger</code></td>
+<td><code>elixir-ls-debugger</code>（位于 <code>PATH</code> 上）</td>
+</tr>
+</tbody></table>
+</div>
+<p>在请求中指定适配器名称，即可覆盖自动选择结果。对于没有文件扩展名的原生可执行文件，omp 会先尝试 <code>gdb</code>，再尝试 <code>lldb-dap</code>。Go 可以调试包目录；其他适配器需要指定文件。</p>
+<p><strong>JavaScript 和 TypeScript。</strong> <code>js-debug-adapter</code> 不是 npm 包。请从 <a href="https://github.com/microsoft/vscode-js-debug/releases">vscode-js-debug 发布页面</a>下载 <code>js-debug-dap</code> 归档文件并解压，确保存在以下文件：</p>
+<pre><code class="language-text">~/.local/opt/js-debug/src/dapDebugServer.js
+</code></pre>
+<p>通过 Neovim 的 Mason 安装的 <code>js-debug-adapter</code> 也能被找到。如果安装在其他位置，请在启动 omp 前将 <code>JS_DEBUG_DAP_SERVER</code> 设置为 <code>dapDebugServer.js</code> 的路径。</p>
+<h3 id="change-or-add-an-adapter">修改或添加适配器</h3>
+<p>将覆盖配置写入项目中的 <code>.omp/dap.json</code>，或写入适用于所有项目的 <code>~/.omp/agent/dap.json</code>。配置条目会按名称与内置适配器定义合并。以下配置让 Python 使用项目的虚拟环境：</p>
+<pre><code class="language-json">{
+  &quot;adapters&quot;: {
+    &quot;debugpy&quot;: {
+      &quot;command&quot;: &quot;.venv/bin/python&quot;,
+      &quot;launchDefaults&quot;: { &quot;justMyCode&quot;: true }
+    }
+  }
+}
+</code></pre>
+<p><code>launchDefaults</code> 和 <code>attachDefaults</code> 用于存放提示词无法表达的适配器专用选项，例如源映射设置或主类。新适配器至少需要一个 <code>command</code>；如果希望 omp 自动选择它，还需要 <code>fileTypes</code> 和 <code>rootMarkers</code>。</p>
+<blockquote>
+<p><strong>注意：</strong> <code>/debug</code> 和 <code>omp debug</code> 的用途不同：它们收集有关 omp 本身的诊断信息。参见<a href="troubleshooting.html">故障排除</a>。</p>
+</blockquote>
+<h2 id="settings">设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lsp.enabled</code></td>
+<td><code>true</code></td>
+<td>启用或禁用语言服务器支持，包括查找、诊断和格式化。</td>
+</tr>
+<tr>
+<td><code>lsp.lazy</code></td>
+<td><code>true</code></td>
+<td>在首次使用时启动服务器，而不是在会话开始时启动。</td>
+</tr>
+<tr>
+<td><code>lsp.shared</code></td>
+<td><code>true</code></td>
+<td>允许同一项目中的 omp 实例复用已启动的服务器。</td>
+</tr>
+<tr>
+<td><code>lsp.diagnosticsOnWrite</code></td>
+<td><code>true</code></td>
+<td>在 omp 写入文件后返回诊断信息。</td>
+</tr>
+<tr>
+<td><code>lsp.diagnosticsOnEdit</code></td>
+<td><code>false</code></td>
+<td>在每次定向编辑后也返回诊断信息。</td>
+</tr>
+<tr>
+<td><code>lsp.diagnosticsDeduplicate</code></td>
+<td><code>true</code></td>
+<td>隐藏 omp 已经看到过的该文件的诊断信息。</td>
+</tr>
+<tr>
+<td><code>lsp.formatOnWrite</code></td>
+<td><code>false</code></td>
+<td>写入文件后，使用对应的服务器格式化文件。</td>
+</tr>
+<tr>
+<td><code>lsp.requestTimeout</code></td>
+<td><code>10</code></td>
+<td>等待服务器响应的秒数。如果服务器启动较慢，请调高此值。</td>
+</tr>
+<tr>
+<td><code>debug.enabled</code></td>
+<td><code>true</code></td>
+<td>让 omp 可以使用调试器。</td>
+</tr>
+</tbody></table>
+</div>
+<p>可在 <code>/settings</code> 的 <strong>Files → LSP</strong> 和 <strong>Tools → Available Tools</strong> 下更改这些设置，也可在配置文件中更改。参见<a href="settings.html">设置</a>。若要仅在本次运行中关闭语言服务器：</p>
+<pre><code class="language-sh">omp --no-lsp
+</code></pre>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/session</code> 中未列出任何服务器</td>
+<td>在包含项目标记的文件夹中启动 omp；omp 不会搜索父文件夹。检查服务器能否从 shell 启动，例如运行 <code>command -v rust-analyzer</code>。</td>
+</tr>
+<tr>
+<td>服务器一直处于 <code>available</code> 状态</td>
+<td>这是正常现象。服务器会在 omp 首次需要它时启动。若要在会话开始时启动服务器，请将 <code>lsp.lazy</code> 设为 <code>false</code>。</td>
+</tr>
+<tr>
+<td>服务器显示 <code>error</code></td>
+<td>在 shell 中运行该服务器的命令，查看失败原因，然后让 omp 重新加载语言服务器。</td>
+</tr>
+<tr>
+<td>大型项目的诊断信息迟迟不返回，甚至完全不返回</td>
+<td>服务器仍在建立索引。请调高 <code>lsp.requestTimeout</code>。</td>
+</tr>
+<tr>
+<td>使用了错误的 Python 或 JavaScript 服务器</td>
+<td>系统中安装了多个服务器。请在 <code>.omp/lsp.json</code> 中禁用不需要的服务器。</td>
+</tr>
+<tr>
+<td>重命名时遗漏了字符串键或注释</td>
+<td>语言服务器只会重命名代码符号。让 omp 搜索剩余文本。</td>
+</tr>
+<tr>
+<td><strong>adapter &#39;debugpy&#39; is not available: python not found in PATH</strong></td>
+<td>将 <code>python</code> 加入 <code>PATH</code>，或在 <code>.omp/dap.json</code> 中设置适配器的 <code>command</code>。</td>
+</tr>
+<tr>
+<td><strong>adapter &#39;…&#39; is not available: configured command &#39;…&#39; did not resolve</strong></td>
+<td>你的 <code>dap.json</code> 中的 <code>command</code> 不存在。请修正路径。</td>
+</tr>
+<tr>
+<td>断点始终未命中</td>
+<td>检查路径和行号是否对应实际运行的代码。使用调试符号重新构建；如果是生成的 JavaScript，请检查源映射。</td>
+</tr>
+<tr>
+<td>omp 无法启动第二个调试会话</td>
+<td>同一时间只能有一个调试会话处于活动状态。先让 omp 终止当前会话。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="editing.html">编辑代码</a>：无需语言服务器的定向编辑和代码转换</li>
+<li><a href="files.html">文件与 shell</a>：文本搜索和语义搜索</li>
+<li><a href="settings.html">设置</a>：配置文件的位置及其合并方式</li>
+<li><a href="tools.html">内置工具</a>：启用或禁用 <code>lsp</code> 和 <code>debug</code> 工具</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="editing.html" rel="prev" class="prev">← 编辑代码</a>
+    <a href="web.html" rel="next" class="next">Web 和浏览器 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

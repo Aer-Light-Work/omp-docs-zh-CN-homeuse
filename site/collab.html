@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="让队友加入你的实时会话，将终端画面广播给观众，或录制会话以便日后回放。">
+<title>协作与流式传输 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html" aria-current="page">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 协作与流式传输</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html" aria-current="page">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 06</span><strong>智能体与协作</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>协作与流式传输</h1>
+    <p class="lede">让队友加入你的实时会话，将终端画面广播给观众，或录制会话以便日后回放。</p>
+  </header>
+  <article class="article"><p>omp 有三种方式向其他人展示会话。它们在谁能操作以及哪些内容会离开你的计算机方面有所不同。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一起处理一个会话。队友可以发送提示词并中断。</td>
+<td><code>/collab</code></td>
+</tr>
+<tr>
+<td>让其他人旁观会话，而不触碰会话。</td>
+<td><code>/collab view</code></td>
+</tr>
+<tr>
+<td>向观众直播你的终端，并提供聊天功能。</td>
+<td><code>omp stream</code></td>
+</tr>
+<tr>
+<td>录制会话，以便稍后回放或发布。</td>
+<td><code>/record</code>，然后使用 <code>omp play</code> 或 <code>omp clip</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>若要发送对话快照而不是实时视图，请使用 <code>/share</code>。请参阅<a href="sessions.html">会话</a>。</p>
+<h2 id="share-a-live-session">分享实时会话</h2>
+<p>在你想要分享的会话中，运行：</p>
+<pre><code class="language-text">/collab
+</code></pre>
+<p>omp 会输出两种加入方式，以及浏览器链接的二维码：</p>
+<pre><code class="language-text">Collab session started!
+ • Join from another terminal: omp join &quot;mgAYTZwEnpRQtca0CTgn-Q.gdJUbTovD94ofDaa8YvhY0-ty16w4fn8PgB6PLnoA30&quot;
+ • or any web browser: my.omp.sh/#mgAYTZwEnpRQtca0CTgn-Q.gdJUbTovD94ofDaa8YvhY0-ty16w4fn8PgB6PLnoA30
+</code></pre>
+<p>将其中一种方式发送给队友。他们可以通过三种方式加入：</p>
+<ul>
+<li><strong>从 shell 中：</strong> <code>omp join &quot;&lt;link&gt;&quot;</code></li>
+<li><strong>从正在运行的 omp 会话中：</strong> <code>/join &lt;link&gt;</code></li>
+<li><strong>从浏览器中：</strong> 打开网页链接。无需安装 omp。</li>
+</ul>
+<p>omp 中的访客会在自己的终端中看到同一个会话，包括实时输出、工具调用和状态行。智能体和所有工具仍在你的计算机上运行。当访客运行 <code>/leave</code>，或你停止分享时，他们之前的会话会恢复。</p>
+<p>若要停止，请运行 <code>/collab stop</code>。</p>
+<h2 id="choose-what-guests-can-do">选择访客可以执行的操作</h2>
+<p>链接决定访问权限级别。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>链接来源</th>
+<th>访客可以</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/collab</code></td>
+<td>阅读整个会话、发送提示词、使用 <code>Esc</code> 中断智能体、回答智能体提出的问题，以及在 Agent Hub 中引导、终止或恢复你的子智能体。</td>
+</tr>
+<tr>
+<td><code>/collab view</code></td>
+<td>实时阅读所有内容，包括子智能体的转录记录。他们不能发送提示词、中断或控制智能体。</td>
+</tr>
+</tbody></table>
+</div>
+<p>访客发送的提示词会连同他们的名字一起出现在所有人的转录记录中。使用 <code>collab.displayName</code> 设置你的名字；默认值是你的 OS 用户名。</p>
+<p>访客不能更改模型、执行压缩、恢复会话，或在你的计算机上运行 shell 命令。这些操作由主机保留。尝试操作只读链接的访客会看到 <strong>This collab link is read-only</strong>。</p>
+<p>只读房间处于活动状态时运行 <code>/collab</code>，会将其替换为完全控制房间。使用旧链接的访客需要新的链接。</p>
+<h2 id="collab-commands">协作命令</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/collab</code></td>
+<td>以完全控制权限开始分享，或再次显示当前链接。</td>
+</tr>
+<tr>
+<td><code>/collab view</code></td>
+<td>开始只读分享，或输出当前房间的只读链接。</td>
+</tr>
+<tr>
+<td><code>/collab &lt;relay&gt;</code></td>
+<td>通过指定的中继开始分享。</td>
+</tr>
+<tr>
+<td><code>/collab status</code></td>
+<td>显示链接和已连接人员。</td>
+</tr>
+<tr>
+<td><code>/collab list</code></td>
+<td>列出此计算机上所有正在分享的 omp 会话。不显示链接。</td>
+</tr>
+<tr>
+<td><code>/collab stop</code></td>
+<td>停止分享。</td>
+</tr>
+<tr>
+<td><code>/join &lt;link&gt;</code></td>
+<td>以访客身份加入共享会话。</td>
+</tr>
+<tr>
+<td><code>/leave</code></td>
+<td>以访客身份离开，或以主机身份停止分享。</td>
+</tr>
+</tbody></table>
+</div>
+<p>一个链接对应一个会话。如果你运行 <code>/new</code>、<code>/resume</code> 或 <code>/fork</code>，房间会关闭，访客会断开连接。他们绝不会通过旧链接看到其他会话。</p>
+<h2 id="share-every-session-automatically">自动分享每个会话</h2>
+<p>将 <code>collab.autoStart</code> 设为在每个交互式会话启动时托管该会话，无需运行 <code>/collab</code>：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>off</code>（默认）</td>
+<td>仅在你运行 <code>/collab</code> 时分享。</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>托管每个会话。只能发放只读链接。</td>
+</tr>
+<tr>
+<td><code>control</code></td>
+<td>托管每个会话。可以发放能向会话发送提示词的链接。</td>
+</tr>
+</tbody></table>
+</div>
+<p>若要获取自动启动会话的链接，请在该会话中运行 <code>/collab</code>，或从另一个终端请求链接：</p>
+<pre><code class="language-sh">omp collab list
+omp collab link &lt;instanceId&gt;
+omp collab link &lt;instanceId&gt; --view
+</code></pre>
+<p><code>omp collab list</code> 会显示每个分享会话的实例 ID、PID、目录和模型。<code>omp collab link</code> 会输出其中一个会话的浏览器链接；<code>--view</code> 会请求只读链接。两者都接受 <code>--json</code>。</p>
+<h2 id="livestream-your-terminal">直播你的终端</h2>
+<p><code>omp stream</code> 会将你的 omp 会话直播到 <code>live.omp.sh/&lt;username&gt;</code> 上的公共页面，并附带聊天栏。观众能看到终端显示的内容，但不能在会话中输入。</p>
+<p>直播需要 Stencil 账户，且仅限受邀用户注册。登录一次即可：在 omp 中运行 <code>/login</code> 并选择 <strong>Stencil</strong>。你的 Stencil 用户名就是你的频道。</p>
+<ol>
+<li><p>在你的项目目录中，启动直播：</p>
+<pre><code class="language-sh">omp stream --title &quot;Refactoring the parser&quot;
+</code></pre>
+</li>
+<li><p>在另一个终端中，于同一目录下启动 <code>omp</code>。直播期间启动的每个交互式会话都会作为独立窗格加入直播。它的状态行会显示 <strong>● LIVE</strong> 和观众人数。</p>
+</li>
+<li><p>在直播终端中按 <code>Ctrl+C</code> 下播。</p>
+</li>
+</ol>
+<p>启动 <code>omp stream</code> 时已经在运行的会话不会接入直播。请重新启动它们。</p>
+<p>直播终端是一个聊天控制台。输入消息并按 <code>Enter</code>，即可作为频道所有者聊天。<code>/title &lt;text&gt;</code> 可更改标题，<code>/quit</code> 可停止直播。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--title &lt;text&gt;</code></td>
+<td>目录名称</td>
+<td>直播标题，最多 120 个字符。</td>
+</tr>
+<tr>
+<td><code>--server &lt;url&gt;</code></td>
+<td><code>stream.serverUrl</code></td>
+<td>要使用的直播服务器。</td>
+</tr>
+<tr>
+<td><code>--no-tui</code></td>
+<td>关闭</td>
+<td>使用普通行日志，而不是全屏控制台。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="record-and-replay-a-session">录制并回放会话</h2>
+<p>在任意交互式会话中运行 <code>/record</code>，即可开始录制屏幕。状态行会显示 <strong>● REC</strong>。再次运行 <code>/record</code> 即可停止。omp 会输出文件的保存位置：</p>
+<pre><code class="language-text">Saved 4m12s recording to /tmp/omp-recordings/2026-09-22T10-00-00-1a2b3c4d.ompcast · replay: omp play · share: omp clip
+</code></pre>
+<p>录制文件保存在系统临时目录中的 <code>omp-recordings</code> 文件夹内。录制无需账户，且可与直播同时进行。</p>
+<p>在终端中回放：</p>
+<pre><code class="language-sh">omp play                      # newest recording
+omp play &lt;file&gt; -s 2 -i 1     # 2x speed, pauses capped at 1 second
+</code></pre>
+<p>播放期间，<code>Space</code> 可暂停和继续播放。按 <code>q</code>、<code>Esc</code> 或 <code>Ctrl+C</code> 退出。</p>
+<p>将录制内容作为片段发布到 <code>live.omp.sh</code>：</p>
+<pre><code class="language-sh">omp clip -t &quot;Streaming the lexer&quot; -d &quot;Rewrote the tokenizer live&quot;
+</code></pre>
+<p><code>omp clip</code> 会上传最新录制内容，或你指定的文件，并输出片段页面。它需要与 <code>omp stream</code> 相同的 Stencil 登录状态。</p>
+<h2 id="privacy">隐私</h2>
+<p><strong>协作。</strong> 会话数据在你的计算机上加密后才会发送。中继会在你和访客之间转发消息，但无法读取消息。密钥是链接的一部分，因此链接是保护会话的唯一屏障：</p>
+<ul>
+<li>任何拥有完整链接的人都可以阅读会话并操控你的智能体，而智能体会在你的计算机上运行工具。请像保护密码一样保护该链接。</li>
+<li>任何拥有只读链接的人都可以阅读会话中的所有内容，包括智能体显示的文件内容。</li>
+<li>访客加入时会收到之前的对话，而不仅仅是之后发生的内容。</li>
+<li>顾问转录记录不会发送给访客。</li>
+</ul>
+<p><strong>直播和录制。</strong> 观众看到的是渲染后的屏幕，而不是会话数据。每行内容离开会话前，omp 都会使用 <code>••••••</code> 遮蔽机密信息：</p>
+<ul>
+<li>名称看起来像机密信息的环境变量值，以及该目录的 <code>.env</code> 文件中的所有值；</li>
+<li><code>.omp/secrets.yml</code> 和 <code>~/.omp/agent/secrets.yml</code> 中的条目；</li>
+<li>常见凭据格式，例如服务提供商 API 密钥、JWT 和私钥块；</li>
+<li>任何匹配你添加到 <code>stream.redactPatterns</code> 中的模式的内容。</li>
+</ul>
+<blockquote>
+<p>**警告：**脱敏功能只能识别 omp 知道的机密。omp 从未见过的特殊格式令牌会显示出来。流是公开的，已发送的行无法撤回。你在流控制台中输入的聊天消息不会脱敏。</p>
+</blockquote>
+<p>屏幕上的其他所有内容对观看者都可见：你的提示词、文件内容、命令输出和路径。录制内容在捕获时也会以相同方式脱敏，因此片段上传的内容与录制文件中的内容完全一致。</p>
+<p>请参阅<a href="privacy.html">哪些内容会离开你的计算机</a>。</p>
+<h2 id="settings">设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>collab.relayUrl</code></td>
+<td><code>wss://my.omp.sh</code></td>
+<td>未传入中继时，<code>/collab</code> 使用的中继。</td>
+</tr>
+<tr>
+<td><code>collab.webUrl</code></td>
+<td>空</td>
+<td><code>/collab</code> 链接中使用的浏览器页面。留空时根据中继推导。</td>
+</tr>
+<tr>
+<td><code>collab.displayName</code></td>
+<td>OS 用户名</td>
+<td>向其他参与者显示的名称。</td>
+</tr>
+<tr>
+<td><code>collab.autoStart</code></td>
+<td><code>off</code></td>
+<td>承载每个交互式会话的主机：<code>off</code>、<code>view</code> 或 <code>control</code>。</td>
+</tr>
+<tr>
+<td><code>stream.serverUrl</code></td>
+<td><code>https://live.omp.sh</code></td>
+<td><code>omp stream</code> 和 <code>omp clip</code> 使用的服务器。</td>
+</tr>
+<tr>
+<td><code>stream.redactPatterns</code></td>
+<td>空</td>
+<td>要在流和录制内容中遮盖的额外正则表达式。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>此协作链接为只读</strong></td>
+<td>你使用的是仅供查看的链接。请让主机运行 <code>/collab</code> 并发送完整链接。</td>
+</tr>
+<tr>
+<td><strong>协作已结束：…</strong></td>
+<td>中继关闭了房间，或连接落后太多。再次运行 <code>/collab</code> 并将新链接发送给访客。启用 <code>collab.autoStart</code> 后，omp 会自动承载一个替代房间。</td>
+</tr>
+<tr>
+<td>访客的链接无法继续使用。</td>
+<td>主机切换了会话或停止了共享。链接不会沿用到其他会话。</td>
+</tr>
+<tr>
+<td><code>omp collab link</code> 因 <code>stale_generation</code> 而失败。</td>
+<td>自你列出会话后，该会话启动了一个新房间。再次运行 <code>omp collab list</code>。</td>
+</tr>
+<tr>
+<td><strong>stream: a stencil.so account is required: run omp and use /login → Stencil, sign in to Stencil in Tern, or set STENCIL_API_KEY</strong></td>
+<td>使用 <code>/login</code> 登录并选择 <strong>Stencil</strong>。</td>
+</tr>
+<tr>
+<td>会话没有显示在流中。</td>
+<td>它是在 <code>omp stream</code> 之前启动的，或是在其他目录中启动的。请在流所在目录中重新启动。</td>
+</tr>
+<tr>
+<td><strong>no recordings in …; start one with /record</strong></td>
+<td><code>omp play</code> 和 <code>omp clip</code> 没有找到可用内容。请先录制一个会话，或传入文件路径。</td>
+</tr>
+<tr>
+<td><strong>omp play needs an interactive terminal</strong></td>
+<td>请直接在终端中运行 <code>omp play</code>，不要通过管道运行。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="sessions.html">会话</a>：将已完成的对话作为链接分享或导出</li>
+<li><a href="privacy.html">哪些内容会离开你的计算机</a>：omp 发送的内容及其去向的完整说明</li>
+<li><a href="subagents.html">子智能体</a>：协作访客可使用的 Agent Hub</li>
+<li><a href="cli.html">CLI 参考</a>：<code>omp join</code>、<code>omp collab</code>、<code>omp stream</code>、<code>omp play</code> 和 <code>omp clip</code> 的所有标志</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="vibe.html" rel="prev" class="prev">← 氛围模式</a>
+    <a href="approvals.html" rel="next" class="next">工具审批 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

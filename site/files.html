@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="让 omp 读取项目中的任意文件、按文本或含义搜索文件，并运行命令，而不会让会话充斥大量输出。">
+<title>文件和 shell — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html" aria-current="page">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 文件和 shell</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html" aria-current="page">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 05</span><strong>工具与功能</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>文件和 shell</h1>
+    <p class="lede">让 omp 读取项目中的任意文件、按文本或含义搜索文件，并运行命令，而不会让会话充斥大量输出。</p>
+  </header>
+  <article class="article"><p>omp 直接处理你的实际项目，而不是粘贴进来的代码片段。它有四个文件工具（<code>read</code>、<code>grep</code>、<code>glob</code>、<code>find</code>）和一个 shell 工具（<code>bash</code>）。你无需亲自调用这些工具：只要描述你想做什么，omp 就会选择工具。本页介绍每个工具的用途，帮助你了解该怎么提问，以及如何解读结果。</p>
+<p>如需修改文件，请参阅<a href="editing.html">编辑代码</a>。</p>
+<h2 id="start-with-a-question">从一个问题开始</h2>
+<pre><code class="language-sh">cd my-project
+omp
+</code></pre>
+<pre><code class="language-text">Find where refresh tokens are created. Explain the flow and cite the files. Do not edit anything.
+</code></pre>
+<p>omp 会搜索项目，打开找到的文件中的相关部分，并在回答中附上路径和行号。每次工具调用都会在会话记录中显示为一张可展开的卡片。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想获取</th>
+<th>omp 使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件、文件夹、文档、数据库或 URL 的内容</td>
+<td><code>read</code></td>
+</tr>
+<tr>
+<td>字符串或正则表达式匹配的所有位置</td>
+<td><code>grep</code></td>
+</tr>
+<tr>
+<td>按名称或模式查找的文件</td>
+<td><code>glob</code></td>
+</tr>
+<tr>
+<td>实现某种你只能用语言描述的行为的代码</td>
+<td><code>find</code></td>
+</tr>
+<tr>
+<td>测试、构建、git、包管理器或其他任何操作</td>
+<td><code>bash</code></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="read-part-of-a-file">读取文件的一部分</h2>
+<p>omp 会分段读取大文件。对于 100 行及以上的源文件，首先返回的是大纲：保留声明，折叠较长的主体部分。随后，omp 会重新读取所需的行范围。如果回答看起来是基于大纲给出的，可以要求它读取具体的函数或行范围。</p>
+<p>如果想在提示词中指明确切位置，也可以使用同样的行选择器：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>选择器</th>
+<th>读取范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/app.ts:50-200</code></td>
+<td>第 50 行到第 200 行</td>
+</tr>
+<tr>
+<td><code>src/app.ts:50+150</code></td>
+<td>从第 50 行开始的 150 行</td>
+</tr>
+<tr>
+<td><code>src/app.ts:50-</code></td>
+<td>从第 50 行到文件末尾</td>
+</tr>
+<tr>
+<td><code>src/app.ts:-60</code></td>
+<td>最后 60 行</td>
+</tr>
+<tr>
+<td><code>src/app.ts:5-16,960-973</code></td>
+<td>同时读取多个行范围</td>
+</tr>
+<tr>
+<td><code>src/app.ts:raw</code></td>
+<td>逐字读取整个文件，不生成大纲</td>
+</tr>
+</tbody></table>
+</div>
+<p>要查看 omp 从某个路径实际获取的内容，请在 shell 中运行 <code>omp read &lt;path&gt;</code>。</p>
+<h2 id="read-documents-data-and-other-formats">读取文档、数据及其他格式</h2>
+<p><code>read</code> 不仅能处理文本。只需指定文件，并说明你想从中获取什么。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>omp 获取的内容</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件夹</td>
+<td>两层深的目录树，按从新到旧的顺序排列，并显示大小</td>
+<td><code>src/</code></td>
+</tr>
+<tr>
+<td>PDF、<code>.docx</code>、<code>.pptx</code>、<code>.xlsx</code>、<code>.epub</code></td>
+<td>转换为 Markdown 的文本</td>
+<td><code>report.pdf:50-100</code></td>
+</tr>
+<tr>
+<td>以图像形式读取的 PDF 页面</td>
+<td>渲染后的页面，适用于扫描件和版式查看</td>
+<td><code>report.pdf:page2.png</code></td>
+</tr>
+<tr>
+<td>Jupyter 笔记本</td>
+<td>可编辑的单元格，而不是原始 JSON</td>
+<td><code>analysis.ipynb</code></td>
+</tr>
+<tr>
+<td>图像</td>
+<td>图像本身，或有关图像的问题的答案</td>
+<td><code>shot.png?q=what error is shown</code></td>
+</tr>
+<tr>
+<td>以图像形式读取的 SVG</td>
+<td>栅格化后的图像</td>
+<td><code>logo.svg:img</code></td>
+</tr>
+<tr>
+<td>视频</td>
+<td>元数据和预览图；也可按索引或时间获取单帧</td>
+<td><code>demo.mp4:90s</code></td>
+</tr>
+<tr>
+<td>SQLite 数据库</td>
+<td>表、模式、行或查询结果</td>
+<td><code>cache.db:sessions?limit=5</code></td>
+</tr>
+<tr>
+<td>JSON 或 JSONL</td>
+<td><code>jq</code> 筛选器的结果</td>
+<td><code>data.json?q=.items[0]</code></td>
+</tr>
+<tr>
+<td>归档文件</td>
+<td>内容列表，或其中的某个文件</td>
+<td><code>release.tar.zst:config/prod.yml</code></td>
+</tr>
+<tr>
+<td>可执行文件</td>
+<td>文件元数据（格式、架构）</td>
+<td><code>build/server</code></td>
+</tr>
+<tr>
+<td>网页</td>
+<td>提取为干净文本的页面内容</td>
+<td><code>https://example.com/docs</code></td>
+</tr>
+<tr>
+<td>通过 SSH 访问的远程文件</td>
+<td>已配置主机上的 UTF-8 文件或文件夹</td>
+<td><code>ssh://staging/etc/nginx/nginx.conf</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="sqlite">SQLite</h3>
+<p>以 <code>.sqlite</code>、<code>.sqlite3</code>、<code>.db</code> 或 <code>.db3</code> 结尾的文件会作为数据库打开。读取操作绝不会修改这些文件。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>返回内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app.db</code></td>
+<td>各表及其行数</td>
+</tr>
+<tr>
+<td><code>app.db:users</code></td>
+<td>表的模式和五行示例数据</td>
+</tr>
+<tr>
+<td><code>app.db:users:42</code></td>
+<td>主键为 42 的行</td>
+</tr>
+<tr>
+<td><code>app.db:users?where=active=1&amp;order=created:desc&amp;limit=20</code></td>
+<td>筛选后的行，默认 20 行，最多 500 行</td>
+</tr>
+<tr>
+<td><code>app.db?q=SELECT count(*) FROM users</code></td>
+<td>查询结果</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="archives">归档文件</h3>
+<p>omp 可以列出和读取以下文件中的内容：基于 ZIP 的文件（<code>.zip</code>、<code>.jar</code>、<code>.apk</code>、<code>.whl</code> 等）、tar 归档文件（未压缩、gzip、bzip2、xz、zstd）、<code>.7z</code>、<code>.rar</code>、<code>.iso</code>、<code>.deb</code>、<code>.rpm</code>、<code>.asar</code>，以及 <code>.gz</code> 和 <code>.zst</code> 等单一压缩流。不会将任何内容解包到你的项目中。行选择器和 <code>jq</code> 筛选器也适用于归档文件内的文件。</p>
+<h3 id="images-and-video">图像和视频</h3>
+<p>支持最大 20 MiB 的图像。如果当前模型无法查看图像，omp 可以将图像相关问题转交给具备视觉能力的模型。处理视频需要你的 <code>PATH</code> 中有 <code>ffmpeg</code> 和 <code>ffprobe</code>。</p>
+<h2 id="search-the-project">搜索项目</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>查找内容</th>
+<th>提示词示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>grep</code></td>
+<td>匹配正则表达式的行。遵循 <code>.gitignore</code>。</td>
+<td>“找出对 <code>legacyAuth(</code> 的所有调用。”</td>
+</tr>
+<tr>
+<td><code>glob</code></td>
+<td>按模式匹配的文件和文件夹，按从新到旧的顺序排列。</td>
+<td>“列出 <code>packages/api</code> 下的所有 <code>*.test.ts</code> 文件。”</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>与自然语言描述相符的文件和行范围，每项都附有相关性评分。</td>
+<td>“重试延迟在哪里计算？”</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>find</code> 是语义搜索。它使用 <code>judge</code> 模型角色对候选项排序，因此仅当该角色对应专门用于评判的模型时才会启用；将 <code>find.enabled</code> 设为 <code>on</code>，即可搭配任意评判模型使用。低于约 0.4 的评分只能作为较弱的依据。也可以在 shell 中执行同样的搜索：</p>
+<pre><code class="language-sh">omp find &quot;where the retry delay is computed&quot; src/
+</code></pre>
+<p>搜索默认会跳过被忽略的文件和隐藏文件。如果答案位于构建输出、测试夹具或点文件中，请明确指定路径，并说明搜索范围包含被忽略的文件。</p>
+<h2 id="run-commands">运行命令</h2>
+<p>omp 使用 <code>bash</code> 工具运行 shell 命令，包括测试、构建、代码检查工具、git、包管理器和一次性脚本。命令在内置的 bash 引擎中运行，其中包含常用实用工具，因此同样的命令可以在 macOS、Linux 和 Windows 上运行。每条命令都从会话的工作目录启动。</p>
+<pre><code class="language-text">Run the unit tests for the parser package and fix the first failure.
+</code></pre>
+<p>如果想自己运行命令而不让 omp 执行，请在提示词中输入 <code>!</code>，后接要运行的命令。</p>
+<h3 id="long-running-commands">长时间运行的命令</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命令很快结束</td>
+<td>omp 会等待命令完成并读取输出。</td>
+</tr>
+<tr>
+<td>命令运行 60 秒后仍未结束</td>
+<td>大多数情况下，调用会返回一个作业 ID，命令则继续运行。</td>
+</tr>
+<tr>
+<td>想在后台启动作业</td>
+<td>使用 <code>cmd &amp;</code>。命令返回时，每个仍在运行的作业都会获得自己的 <code>proc://</code> ID，即使使用了 <code>nohup cmd &amp;</code> 或 <code>disown</code> 也是如此。使用 <code>wait</code> 获取其结果。</td>
+</tr>
+<tr>
+<td>开发服务器或文件监听器</td>
+<td>使用 <code>name</code> 启动受监控的服务，并使用 <code>ready</code> 等待服务启动。启用 <code>launch.enabled</code> 后，命名服务可在所有模式下运行。</td>
+</tr>
+<tr>
+<td>命令需要你输入</td>
+<td>omp 会在交互式 <strong>Console</strong> 浮层中打开该命令。你可以直接在其中输入。按 <code>Esc</code> 结束。</td>
+</tr>
+</tbody></table>
+</div>
+<p>会自行结束的命令可直接运行。默认的 300 秒超时适用于命令本身，不适用于该命令留下的仍在运行的 shell 作业。如果后台作业需要设置时限，请显式指定超时。调用转入后台后，可以使用 <code>notify</code> 接收匹配的输出行；它不会将调用转入后台。</p>
+<p>运行 <code>/jobs</code> 可列出后台作业，运行 <code>/jobs kill &lt;id&gt;</code> 可取消某个作业。交互式会话结束时会停止未注册的后台进程，即使使用了 <code>nohup</code> 也是如此。Print、JSON、RPC 和 ACP 不会执行此清理，也不提供 <code>o2ctl services</code>。仍在后台运行的 shell 内置命令会在 omp 退出时结束。有关等待后台任务的更多信息，请参阅<a href="subagents.html">子智能体</a>。</p>
+<h3 id="what-a-bash-card-shows">bash 卡片显示的内容</h3>
+<ul>
+<li>命令，包括在另一个文件夹中运行时的前导 <code>cd</code>。</li>
+<li>运行期间的实时输出，以及最终输出和非零退出代码（如有）<code>[exit code N]</code>。</li>
+<li>此调用是否读取了文件、写入了文件或运行了外部程序。</li>
+<li>命令修改的每个文件，显示在输出下方：对于已存在的文件显示差异；对于新建的文件显示其内容。</li>
+</ul>
+<p>在模型看到之前，git、npm 和 cargo 等工具的冗长输出会被精简。非常大的输出会截取开头和结尾；完整文本会与会话一同保存，omp 需要时可以翻阅。</p>
+<h3 id="control-what-the-shell-may-do">控制 shell 可以执行的操作</h3>
+<p>Shell 命令遵循你的审批模式。你也可以编写规则，指定允许、询问或拒绝特定命令 <code>bash.patterns</code>，并启用 <code>bash.gitGuard</code>，以拒绝会丢弃或移动主检出目录中工作的 git 命令。参见<a href="approvals.html">工具审批</a>。</p>
+<h2 id="settings">设置</h2>
+<p>在 <code>/settings</code> 或配置文件中更改这些设置。参见<a href="settings.html">设置</a>。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read.summarize.enabled</code></td>
+<td><code>true</code></td>
+<td>读取大型源文件时，如果未指定选择器，则返回概要。</td>
+</tr>
+<tr>
+<td><code>read.summarize.minTotalLines</code></td>
+<td><code>100</code></td>
+<td>短于此长度的文件会被完整读取。</td>
+</tr>
+<tr>
+<td><code>read.defaultLimit</code></td>
+<td><code>300</code></td>
+<td>开放式读取时返回的行数。</td>
+</tr>
+<tr>
+<td><code>grep.contextBefore</code>、<code>grep.contextAfter</code></td>
+<td><code>0</code></td>
+<td>每个匹配项周围的上下文行数。</td>
+</tr>
+<tr>
+<td><code>find.enabled</code></td>
+<td><code>auto</code></td>
+<td>用于语义搜索的 <code>auto</code>、<code>on</code> 或 <code>off</code>。</td>
+</tr>
+<tr>
+<td><code>find.timeoutMs</code></td>
+<td><code>20000</code></td>
+<td>一次 <code>find</code> 调用的时间预算。</td>
+</tr>
+<tr>
+<td><code>bash.enabled</code></td>
+<td><code>true</code></td>
+<td>为 omp 提供 shell 工具。</td>
+</tr>
+<tr>
+<td><code>launch.enabled</code></td>
+<td><code>true</code></td>
+<td>允许命名服务。</td>
+</tr>
+<tr>
+<td><code>bash.direnv</code></td>
+<td><code>auto</code></td>
+<td>为命令加载允许的 <code>.envrc</code>。<code>off</code> 会禁用它。</td>
+</tr>
+<tr>
+<td><code>shellMinimizer.enabled</code></td>
+<td><code>true</code></td>
+<td>精简冗长的命令输出。</td>
+</tr>
+<tr>
+<td><code>tools.maxTimeout</code></td>
+<td><code>0</code></td>
+<td>任何工具超时的秒数上限。<code>0</code> 表示无限制。</td>
+</tr>
+<tr>
+<td><code>pty.notify</code></td>
+<td><code>on</code></td>
+<td>交互式控制台等待输入时通知你。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="limits">限制</h2>
+<ul>
+<li>大于 20 MiB 的图像会被拒绝。</li>
+<li>通过 <code>ssh://</code> 进行的远程读取限制为 1 MiB，且需要 POSIX 主机。</li>
+<li>旧版 Office 格式（<code>.doc</code>、<code>.ppt</code>、<code>.xls</code>）和 <code>.rtf</code> 不会被转换。请先将它们另存为现代格式或 PDF。</li>
+<li>文件夹列表最多显示两层，每个子文件夹最多显示 12 个条目。要查看更多内容，请指定子文件夹。</li>
+<li>搜索结果有数量上限。请按文件夹或文件类型缩小范围，而不是要求显示所有结果。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>omp 找不到文件</td>
+<td>路径相对于 omp 启动所在的文件夹解析。请在项目根目录启动 omp，或提供完整路径。</td>
+</tr>
+<tr>
+<td>忽略文件夹中的文件未出现在搜索结果中</td>
+<td>指定文件夹名称，并说明忽略的文件也在范围内。</td>
+</tr>
+<tr>
+<td>答案漏掉了函数内部的代码</td>
+<td>omp 读取的是概要。请指定函数名称或行范围，或使用 <code>:raw</code>。</td>
+</tr>
+<tr>
+<td><code>find</code> 不可用</td>
+<td><code>judge</code> 角色没有合适的模型。将 <code>find.enabled</code> 设为 <code>on</code>，或使用 <code>grep</code>。参见<a href="roles.html">模型与角色</a>。</td>
+</tr>
+<tr>
+<td><code>find</code> 超时</td>
+<td>指定更小的文件夹，或提高 <code>find.timeoutMs</code>。</td>
+</tr>
+<tr>
+<td>PDF 几乎没有返回文本</td>
+<td>这是扫描件。请让 omp 将某一页作为图像读取，例如 <code>report.pdf:page3.png</code>。</td>
+</tr>
+<tr>
+<td>命令被中断</td>
+<td>命令已达到时间限制。请让 omp 使用更长的超时时间运行它。</td>
+</tr>
+<tr>
+<td>任务结束后后台进程仍在运行</td>
+<td>运行 <code>/jobs</code>，然后运行 <code>/jobs kill &lt;id&gt;</code> 或 <code>/jobs kill all</code>。</td>
+</tr>
+<tr>
+<td>网页返回空白</td>
+<td>网页需要 JavaScript 或登录。请让 omp 在浏览器中打开它。参见<a href="web.html">网页与浏览器</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="editing.html">编辑代码</a>：omp 如何修改它读取的文件</li>
+<li><a href="approvals.html">工具审批</a>：决定哪些读取、写入和命令需要你的确认</li>
+<li><a href="tools.html">内置工具</a>：所有工具，以及如何启用或禁用它们</li>
+<li><a href="subagents.html">子智能体</a>：后台任务与并行工作</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="prewalk.html" rel="prev" class="prev">← 预先规划</a>
+    <a href="editing.html" rel="next" class="next">编辑代码 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

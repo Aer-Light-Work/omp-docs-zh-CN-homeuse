@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="安装打包的技能、斜杠命令、智能体、工具和 MCP 服务器，并保持它们为最新版本。">
+<title>插件和市场 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html" aria-current="page">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 插件和市场</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html" aria-current="page">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 08</span><strong>自定义</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>插件和市场</h1>
+    <p class="lede">安装打包的技能、斜杠命令、智能体、工具和 MCP 服务器，并保持它们为最新版本。</p>
+  </header>
+  <article class="article"><p>插件是一种软件包，可一次性向 omp 添加多项内容：技能、斜杠命令、子智能体、规则、钩子、工具，以及 MCP 或语言服务器配置。如果你想要一组由他人维护的相关行为，可以安装插件。</p>
+<p>市场是插件目录，通常是 Git 仓库。添加一次市场后，即可通过短名称安装其中的插件。omp 读取与 Claude Code 相同的目录格式，因此 Claude Code 市场可以直接使用。</p>
+<blockquote>
+<p><strong>警告：</strong> 插件是受信任的代码。插件可以使用你的权限运行命令、读取文件和访问网络。omp 不会审核或隔离插件。只从你信任的发布者处安装。</p>
+</blockquote>
+<h2 id="install-your-first-plugin">安装你的第一个插件</h2>
+<p>在会话中，添加市场、浏览并安装插件：</p>
+<pre><code class="language-text">/marketplace add anthropics/claude-plugins-official
+/marketplace
+</code></pre>
+<p><code>/marketplace</code> 会打开浏览器，显示你添加的目录中的所有插件。选择一个即可安装。</p>
+<p>也可以按名称安装：</p>
+<pre><code class="language-text">/marketplace install code-review@claude-plugins-official
+/reload keep
+</code></pre>
+<p>插件名称始终为 <code>name@marketplace</code>。执行 <code>/reload keep</code> 后，该插件的技能和命令即可在当前会话中使用。</p>
+<p>也可以在 shell 中执行相同步骤：</p>
+<pre><code class="language-sh">omp plugin marketplace add anthropics/claude-plugins-official
+omp plugin discover claude-plugins-official
+omp plugin install code-review@claude-plugins-official
+</code></pre>
+<h2 id="choose-where-a-plugin-applies">选择插件的适用范围</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>标志</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户</td>
+<td><code>--scope user</code></td>
+<td>所有项目。这是默认范围。</td>
+</tr>
+<tr>
+<td>项目</td>
+<td><code>--scope project</code></td>
+<td>仅当前项目。</td>
+</tr>
+</tbody></table>
+</div>
+<pre><code class="language-text">/marketplace install --scope project code-review@claude-plugins-official
+</code></pre>
+<p>如果插件在两个范围内都已安装，omp 会加载项目范围的副本。已禁用的项目范围副本不会隐藏用户范围的副本。如果两个副本都存在，请传入 <code>--scope</code>，指定要启用、禁用、升级或卸载的副本。</p>
+<p>项目范围控制插件的加载位置，不会限制插件可以执行的操作。</p>
+<h2 id="add-a-marketplace">添加市场</h2>
+<p><code>/marketplace add</code> 接受以下来源：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GitHub 仓库</td>
+<td><code>anthropics/claude-plugins-official</code></td>
+</tr>
+<tr>
+<td>Git URL</td>
+<td><code>https://github.com/org/repo</code> 或 <code>git@github.com:org/repo.git</code></td>
+</tr>
+<tr>
+<td>以 <code>.json</code> 结尾的目录 URL</td>
+<td><code>https://plugins.example.com/marketplace.json</code></td>
+</tr>
+<tr>
+<td>本地目录</td>
+<td><code>./my-marketplace</code>、<code>~/my-marketplace</code> 或绝对路径</td>
+</tr>
+</tbody></table>
+</div>
+<p>添加市场只会获取其目录。只有安装插件时才会安装插件。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/marketplace list</code></td>
+<td>列出你添加的市场。</td>
+</tr>
+<tr>
+<td><code>/marketplace discover [marketplace]</code></td>
+<td>列出可用插件，可选仅显示某个市场中的插件。</td>
+</tr>
+<tr>
+<td><code>/marketplace update [name]</code></td>
+<td>获取某个市场或所有市场的最新目录。</td>
+</tr>
+<tr>
+<td><code>/marketplace remove &lt;name&gt;</code></td>
+<td>移除市场。已从该市场安装的插件会保留。</td>
+</tr>
+</tbody></table>
+</div>
+<p>omp 没有中央商店。<code>/marketplace discover</code> 只会搜索你添加的目录。请从发布者自己的站点或仓库获取市场来源。</p>
+<h2 id="install-from-npm-git-or-a-local-folder">从 npm、Git 或本地文件夹安装</h2>
+<p>插件不一定要来自市场。在 shell 中：</p>
+<pre><code class="language-sh">omp plugin install @scope/plugin@1.2.3
+omp plugin install &#39;github:org/repo#v1.4.0&#39;
+omp plugin install &#39;https://github.com/org/repo.git#v1.4.0&#39;
+omp plugin install ./path/to/plugin
+</code></pre>
+<p><code>gitlab:</code>、<code>bitbucket:</code>、<code>codeberg:</code> 和 <code>sourcehut:</code> 前缀的用法与 <code>github:</code> 相同。本地路径会建立链接，而非复制，因此文件夹中的编辑会在下次重新加载时生效。<code>omp plugin link &lt;path&gt;</code> 的作用相同。</p>
+<p>这些插件始终为所有项目安装。<code>--scope</code> 仅适用于市场插件。</p>
+<p>添加 <code>--dry-run</code> 可查看安装将执行的操作，而不做任何更改。<code>omp install &lt;source&gt;</code> 是 <code>omp plugin install</code> 的简写形式。</p>
+<h2 id="see-what-is-installed">查看已安装的插件</h2>
+<pre><code class="language-text">/plugins
+</code></pre>
+<p><code>/plugins</code> 会列出所有已安装插件及其版本、范围和是否已禁用。<code>/extensions</code> 会打开一个仪表板，显示 omp 发现的内容，例如技能、钩子、MCP 服务器和上下文文件，并列出每项内容的来源，还提供关闭开关。</p>
+<p>在 shell 中，<code>omp plugin list</code> 会打印相同的列表。添加 <code>--json</code> 可供脚本使用。</p>
+<h2 id="turn-a-plugin-off-and-on">关闭和启用插件</h2>
+<p>禁用插件可在不删除其文件或设置的情况下停止加载：</p>
+<pre><code class="language-text">/plugins disable code-review@claude-plugins-official
+/plugins enable code-review@claude-plugins-official
+</code></pre>
+<p>这两个命令都会刷新当前会话。在 shell 中，使用 <code>omp plugin disable &lt;plugin&gt;</code> 和 <code>omp plugin enable &lt;plugin&gt;</code>。</p>
+<p>部分 npm 插件包含可单独切换的可选功能：</p>
+<pre><code class="language-sh">omp plugin features @scope/plugin
+omp plugin features @scope/plugin --enable search,web
+omp plugin features @scope/plugin --disable web
+</code></pre>
+<p>要在安装时选择功能，请将它们放在方括号中并给参数加引号：<code>omp plugin install &#39;@scope/plugin[search,web]&#39;</code>。使用 <code>[*]</code> 选择所有功能，使用 <code>[]</code> 不选择任何功能。</p>
+<p>声明了设置的插件会将设置存储在 <code>omp plugin config</code> 中：</p>
+<pre><code class="language-sh">omp plugin config list @scope/plugin
+omp plugin config set @scope/plugin apiKey sk-example
+</code></pre>
+<h2 id="update-plugins">更新插件</h2>
+<p>更新市场和升级插件是两个独立步骤。前者会获取目录，后者会替换已安装的代码。</p>
+<pre><code class="language-text">/marketplace update
+/marketplace upgrade
+/reload keep
+</code></pre>
+<p><code>/marketplace upgrade</code> 会升级目录中有更新版本的所有市场插件。传入 <code>name@marketplace</code> 可升级单个插件。在 shell 中，<code>omp update --plugins</code> 的作用相同，<code>omp update --plugins --check</code> 会列出将要发生的更改。</p>
+<p>对于 npm 和 Git 插件，可按软件包名称升级，或安装特定版本：</p>
+<pre><code class="language-sh">omp plugin upgrade @scope/plugin
+omp plugin install @scope/plugin@1.3.0
+</code></pre>
+<p><code>upgrade</code> 会将 npm 插件更新到最新发布版本，并按你安装时使用的引用重新获取 Git 插件。</p>
+<p>omp 还会在启动时检查插件更新：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>marketplace.autoUpdate</code></td>
+<td><code>notify</code></td>
+<td><code>off</code> 不会进行检查。<code>notify</code> 会在启动时刷新目录，但不会安装任何内容；运行 <code>/marketplace upgrade</code> 以应用更新。<code>auto</code> 会检查并安装更新。</td>
+</tr>
+</tbody></table>
+</div>
+<p>如果你想在运行前查看每项更改，请使用 <code>off</code>。<code>auto</code> 允许发布者在不提示你的情况下向你推送新代码。</p>
+<h2 id="remove-a-plugin">移除插件</h2>
+<pre><code class="language-text">/marketplace uninstall code-review@claude-plugins-official
+</code></pre>
+<p>不带名称运行 <code>/marketplace uninstall</code> 会打开选择器。在 shell 中：</p>
+<pre><code class="language-sh">omp plugin uninstall code-review@claude-plugins-official
+omp plugin uninstall @scope/plugin
+</code></pre>
+<p>移除市场不会卸载其中的插件。如果你不再信任该来源，请先卸载这些插件。</p>
+<h2 id="reload-or-restart">重新加载或重启</h2>
+<p>对插件所做的更改不一定会应用到正在运行的会话。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你更改了</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>技能、斜杠命令、子智能体或 MCP 服务器</td>
+<td>运行 <code>/reload keep</code>。</td>
+</tr>
+<tr>
+<td>钩子、自定义工具或扩展代码</td>
+<td>重启 omp。</td>
+</tr>
+<tr>
+<td>任何内容，且从 shell 操作</td>
+<td>在打开的会话中运行 <code>/reload keep</code>，或重启这些会话。</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>/reload keep</code> 会重新加载技能、斜杠命令、任务智能体和 MCP 服务器，而不会破坏提示词缓存；模型会在下次提示词刷新时看到更改，或通过 <code>/reload</code> 立即看到更改。扩展钩子和工具只有在重启 omp 后才会更改。不确定时，请重启。</p>
+<h2 id="check-a-plugin-before-you-install-it">安装前检查插件</h2>
+<ul>
+<li>确认仓库或域名属于你预期的发布者。</li>
+<li>阅读市场的目录文件，并检查每个插件的来源。你信任的目录也可能指向他人的仓库。</li>
+<li>查看插件的钩子、服务器命令和扩展代码。</li>
+<li>先在项目范围内试用。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>修复方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>添加了市场，但没有出现任何插件</td>
+<td>运行 <code>/marketplace update &lt;name&gt;</code>，然后运行 <code>/marketplace discover &lt;name&gt;</code>。使用目录中声明的名称，该名称可能与仓库名称不同。</td>
+</tr>
+<tr>
+<td>找不到目录</td>
+<td>仓库根目录需要有 <code>.omp-plugin/marketplace.json</code> 或 <code>.claude-plugin/marketplace.json</code>。相对本地路径请以 <code>./</code> 开头。</td>
+</tr>
+<tr>
+<td>已安装的插件没有任何作用</td>
+<td>运行 <code>/marketplace installed</code> 确认名称和作用范围，然后运行 <code>/reload keep</code>。如果插件添加了钩子或工具，请重启 omp。</td>
+</tr>
+<tr>
+<td><code>/marketplace update</code> 没有更改插件</td>
+<td>它只会获取目录。请运行 <code>/marketplace upgrade name@marketplace</code>。</td>
+</tr>
+<tr>
+<td><code>omp plugin install name@marketplace</code> 会查找 npm 包</td>
+<td>先使用 <code>omp plugin marketplace add</code> 添加市场。使用 <code>omp plugin marketplace list</code> 检查名称。</td>
+</tr>
+<tr>
+<td>npm 插件加载失败</td>
+<td>运行 <code>omp plugin doctor</code> 检查插件目录和已安装的包。添加 <code>--fix</code>，让它修复能够修复的问题。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="extend.html">扩展 omp 的方式</a>：决定使用插件、技能、MCP 服务器还是扩展。</li>
+<li><a href="skills.html">技能</a>：大多数插件会附带的操作手册。</li>
+<li><a href="mcp.html">MCP 服务器</a>：插件可以添加的服务器。</li>
+<li><a href="extension-authoring.html">编写扩展</a>：构建并发布你自己的插件或市场。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="mcp.html" rel="prev" class="prev">← MCP 服务器</a>
+    <a href="themes.html" rel="next" class="next">主题和状态栏 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

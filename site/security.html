@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在后台对你的代码库执行只读漏洞审查，然后读取、检查并导出审查结果。">
+<title>安全扫描 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html" aria-current="page">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 安全扫描</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html" aria-current="page">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 07</span><strong>安全与隐私</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>安全扫描</h1>
+    <p class="lede">在后台对你的代码库执行只读漏洞审查，然后读取、检查并导出审查结果。</p>
+  </header>
+  <article class="article"><p>安全扫描是一种仅查找漏洞的审查：攻击者可控制的输入、攻击者可以利用的路径，以及攻击者可以造成的损害。它作为后台任务运行，绝不会编辑你的代码，并会保存扫描结果，方便你之后查看和比较。</p>
+<p>在发布前、身份验证或权限发生更改后，或者在解析不可信输入的代码上运行安全扫描。对于一般代码质量，请改用<a href="review.html">代码审查</a>。扫描结果干净并不能证明代码是安全的。</p>
+<h2 id="before-you-start">开始之前</h2>
+<p>安全扫描默认关闭，因为扫描会将代码仓库内容发送给你的模型服务提供商，并消耗你的配额。启用扫描：</p>
+<pre><code class="language-sh">omp config set security.enabled true
+</code></pre>
+<p>扫描还需要满足三项条件：</p>
+<ul>
+<li><strong>Git 代码仓库。</strong> 在代码仓库内运行 omp。</li>
+<li><strong>活动模型。</strong> 扫描使用你的会话当前选定的模型。</li>
+<li><strong>登录账号，而非 API 密钥。</strong> 模型的服务提供商必须通过 <code>/login</code> 使用账号登录进行连接。不接受 API 密钥。例如，ChatGPT 订阅可通过 <code>openai-codex</code> 服务提供商使用；使用 API 密钥的 <code>openai</code> 服务提供商则不行。</li>
+</ul>
+<p>如果你在该服务提供商处有多个账号，请在扫描前运行 <code>/session pin</code>，选择扫描要使用的账号。</p>
+<h2 id="run-a-scan">运行扫描</h2>
+<p>扫描整个代码仓库：</p>
+<pre><code class="language-text">/security scan
+</code></pre>
+<p>omp 会返回扫描 ID 和操作 ID：</p>
+<pre><code class="language-text">Security scan secscan_… started as &lt;operation-id&gt;.
+</code></pre>
+<p>扫描会在后台运行。等待扫描期间，可以继续在会话中工作。</p>
+<p>你也可以用自然语言提出请求：“扫描 <code>src/auth</code> 的安全性，并在扫描完成时告诉我。”</p>
+<h2 id="scope-the-scan">指定扫描范围</h2>
+<p>向 <code>/security scan</code> 添加选项，以审查整个代码仓库以外的范围。所有路径都相对于代码仓库根目录，即使你是在子文件夹中启动 omp。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你要审查的内容</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>整个代码仓库</td>
+<td><code>/security scan</code></td>
+</tr>
+<tr>
+<td>某些文件夹或文件</td>
+<td><code>/security scan --path src/auth --path src/session</code></td>
+</tr>
+<tr>
+<td>除某些路径外的所有内容</td>
+<td><code>/security scan --exclude vendor --exclude dist</code></td>
+</tr>
+<tr>
+<td>两个修订版本之间的更改</td>
+<td><code>/security scan --diff origin/main HEAD</code></td>
+</tr>
+<tr>
+<td>当前检出内容，包括未提交和未跟踪的文件</td>
+<td><code>/security scan --working-tree</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--path</code> 和 <code>--exclude</code> 可以重复使用，也可以进一步缩小 <code>--diff</code> 或 <code>--working-tree</code> 扫描的范围。排除项优先于包含项。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--path &lt;path&gt;</code></td>
+<td>仅审查此文件或文件夹。</td>
+</tr>
+<tr>
+<td><code>--exclude &lt;path&gt;</code></td>
+<td>不审查此文件或文件夹。</td>
+</tr>
+<tr>
+<td><code>--diff &lt;base&gt; &lt;head&gt;</code></td>
+<td>审查从 <code>&lt;base&gt;</code> 到 <code>&lt;head&gt;</code> 的更改。</td>
+</tr>
+<tr>
+<td><code>--working-tree</code></td>
+<td>审查当前检出内容。</td>
+</tr>
+<tr>
+<td><code>--knowledge-base &lt;file&gt;</code></td>
+<td>提供威胁模型、安全策略或架构说明供审查者阅读。可重复使用。</td>
+</tr>
+<tr>
+<td><code>--output &lt;dir&gt;</code></td>
+<td>也将结果写入此文件夹。此文件夹必须为空，且位于代码仓库之外。</td>
+</tr>
+<tr>
+<td><code>--archive-existing</code></td>
+<td>与 <code>--output</code> 一起使用时，将已有的非空文件夹移到一旁，而不是报错退出。</td>
+</tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>注意：</strong> 范围选项只限制审查和报告的内容，并非隐私边界。审查者可能会读取附近的代码以追踪调用路径，因此不要扫描包含你不希望服务提供商看到的材料的检出内容。</p>
+</blockquote>
+<h3 id="check-the-scope-before-you-start">开始前检查范围</h3>
+<p><code>/security plan</code> 接受相同的选项，但不会启动审查。它会检查范围并将其固定下来：</p>
+<pre><code class="language-text">/security plan --path src/auth --knowledge-base SECURITY.md
+</code></pre>
+<pre><code class="language-text">Security plan secplan_… is ready. Fingerprint: ….
+</code></pre>
+<p>稍后使用计划的 ID 启动完全相同的计划：</p>
+<pre><code class="language-text">/security scan secplan_…
+</code></pre>
+<p>计划会固定文件、模型以及创建计划时所用的账号。如果其中任何一项自创建计划后发生变化，计划就会过期，omp 将拒绝启动该计划。请创建新计划。</p>
+<h2 id="follow-a-running-scan">跟踪正在运行的扫描</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/security status</code></td>
+<td>显示 omp 知道的所有扫描操作</td>
+</tr>
+<tr>
+<td><code>/security status &lt;operation-id&gt;</code></td>
+<td>显示一个操作的阶段、时间、当前发现数以及任何错误</td>
+</tr>
+<tr>
+<td><code>/security cancel &lt;operation-id&gt;</code></td>
+<td>请求停止正在运行的扫描</td>
+</tr>
+</tbody></table>
+</div>
+<p>扫描会依次经过 <code>queued</code>、<code>preparing</code>、<code>reviewing</code> 和 <code>publishing</code> 阶段，最终结束于 <code>completed</code>、<code>partial</code>、<code>cancelled</code> 或 <code>failed</code>。<code>partial</code> 扫描在发布完整结果前就已结束；不要将其视为干净的扫描结果。</p>
+<p>取消需要一点时间。持续检查 <code>/security status</code>，直到阶段显示为 <code>cancelled</code>。</p>
+<h2 id="read-the-results">查看结果</h2>
+<p>结果按项目保存。列出扫描，然后打开其中一个：</p>
+<pre><code class="language-text">/security scans
+/security show &lt;scan-id&gt;
+</code></pre>
+<p><code>/security scans</code> 每个扫描显示一行，其中包含其 ID、状态和发现数量。接着打开所需内容：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>显示内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/security show security://scans/&lt;scan-id&gt;/findings</code></td>
+<td>所有发现及其严重级别和标题</td>
+</tr>
+<tr>
+<td><code>/security show security://scans/&lt;scan-id&gt;/findings/&lt;finding-id&gt;</code></td>
+<td>一个发现的所在位置、证据以及修复方法</td>
+</tr>
+<tr>
+<td><code>/security show security://scans/&lt;scan-id&gt;/report</code></td>
+<td>完整书面报告</td>
+</tr>
+<tr>
+<td><code>/security show security://scans/&lt;scan-id&gt;/coverage</code></td>
+<td>已审查内容、已跳过内容以及待解决问题</td>
+</tr>
+</tbody></table>
+</div>
+<p>严重级别为 <code>critical</code>、<code>high</code>、<code>medium</code>、<code>low</code> 或 <code>informational</code> 之一。</p>
+<p>除了发现之外，也要查看覆盖范围。发现很少且覆盖范围有限的扫描，能告诉你的内容也很有限。</p>
+<p>你也可以询问 omp 扫描结果：“解释上次安全扫描中的发现 <code>&lt;finding-id&gt;</code>，并向我展示相关代码。”</p>
+<h2 id="check-and-track-findings">检查和跟踪发现</h2>
+<p>发现是模型提出的一项结论。采取行动前，请先检查它。</p>
+<p><code>/security validate</code> 会让你当前的会话重新阅读所引用的代码，而不做任何更改，并记录该发现是否成立：</p>
+<pre><code class="language-text">/security validate &lt;scan-id&gt; &lt;finding-id&gt;
+</code></pre>
+<p>随后，该发现会被标记为 <code>validated</code>、<code>rejected</code> 或 <code>partial</code>；如果检查本身失败，则会标记为 <code>error</code>。尚未经过任何人检查的发现标记为 <code>unvalidated</code>。</p>
+<p>使用 <code>/security disposition</code> 记录你决定如何处理某项发现：</p>
+<pre><code class="language-text">/security disposition &lt;scan-id&gt; &lt;finding-id&gt; false_positive &quot;Input cannot cross the authenticated boundary&quot;
+/security disposition &lt;scan-id&gt; &lt;finding-id&gt; fixed &quot;Patched in the archive extraction path&quot;
+</code></pre>
+<p>处理状态包括 <code>open</code>、<code>false_positive</code>、<code>accepted_risk</code>、<code>fixed</code> 和 <code>wont_fix</code>。除 <code>open</code> 外，每种状态都需要填写原因。</p>
+<p>修复问题后，对相同范围再次运行扫描并进行比较：</p>
+<pre><code class="language-text">/security compare &lt;before-scan-id&gt; &lt;after-scan-id&gt;
+</code></pre>
+<p>比较结果会列出哪些发现未发生变化、哪些是新的，以及哪些已解决。</p>
+<h2 id="export-and-import">导出和导入</h2>
+<p>导出扫描结果以便分享或交给其他工具处理：</p>
+<pre><code class="language-text">/security export &lt;scan-id&gt; --output artifacts/results.sarif --format sarif
+/security export &lt;scan-id&gt; --output artifacts/security-report.md --format report
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bundle</code>（默认）</td>
+<td>将所有内容保存在一个 JSON 文件中</td>
+</tr>
+<tr>
+<td><code>sarif</code></td>
+<td>SARIF，供代码扫描工具使用</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Markdown 格式的书面报告</td>
+</tr>
+</tbody></table>
+</div>
+<p>从其他扫描器导入结果，以便将其与自己的结果一并保存：</p>
+<pre><code class="language-text">/security import artifacts/results.sarif
+</code></pre>
+<p><code>/security import</code> 接受 SARIF 文件或 Codex Security 结果文件夹。</p>
+<h2 id="use-codex-security-cloud-scans">使用 Codex Security 云端扫描</h2>
+<p>如果你的 ChatGPT 账号拥有 Codex Security，omp 可以启动其云端扫描，并将扫描发现导入同一存储区。这是一项独立服务，拥有自己的配额。omp 绝不会在两者之间自动切换。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/security cloud scans</code></td>
+<td>列出你账号的云端扫描配置</td>
+</tr>
+<tr>
+<td><code>/security cloud start --repo-id &lt;id&gt; --repo-url &lt;url&gt; --environment &lt;id&gt; --lookback &lt;days&gt;</code></td>
+<td>启动云端扫描。此操作会消耗你的云端扫描配额。</td>
+</tr>
+<tr>
+<td><code>/security cloud status &lt;configuration-id&gt;</code></td>
+<td>显示扫描进度</td>
+</tr>
+<tr>
+<td><code>/security cloud pull &lt;configuration-id&gt;</code></td>
+<td>将扫描发现导入此项目</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--lookback all</code> 会扫描完整历史记录。只有当检出内容中的 <code>origin</code> 远程仓库与云端扫描的代码仓库匹配时，才能拉取扫描结果。</p>
+<h2 id="what-a-scan-can-and-cannot-do">扫描能够做什么以及不能做什么</h2>
+<ul>
+<li><strong>它只读取，不写入。</strong> 扫描会话只能搜索和读取代码仓库，不能做其他操作。它不会运行 shell 命令、加载扩展或 MCP 服务器，也不会编辑文件。</li>
+<li><strong>它始终使用同一个模型和同一个账户。</strong> 如果某个模型或账户不可用，扫描不会切换到其他模型或账户，而是直接失败。</li>
+<li><strong>重启后无法继续。</strong> 如果扫描运行期间 omp 退出，扫描会被标记为 <code>failed</code>。请重新启动扫描。</li>
+<li><strong>发现结果属于敏感信息。</strong> 报告描述了如何攻击你的代码。请保护导出的文件，并记住，关闭 <code>security.enabled</code> 不会删除已存储的扫描结果。</li>
+</ul>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>安全功能已禁用。使用 /security 前，请启用 security.enabled。</strong></td>
+<td>运行 <code>omp config set security.enabled true</code>。</td>
+</tr>
+<tr>
+<td><code>Security: Security scans require a Git repository</code></td>
+<td>在 Git 代码仓库内启动 omp。</td>
+</tr>
+<tr>
+<td><code>Security: Security scan preflight requires an active model</code></td>
+<td>使用 <code>/model</code> 选择模型。</td>
+</tr>
+<tr>
+<td><code>Security: Security scans require a stored OAuth account for &lt;provider&gt;</code></td>
+<td>使用 <code>/login</code> 登录该服务提供商。仅有 API 密钥是不够的。或者切换到你已登录的服务提供商提供的模型。</td>
+</tr>
+<tr>
+<td><code>Security: Security output directory must be outside the scanned repository</code></td>
+<td>将 <code>--output</code> 指向代码仓库之外的文件夹。</td>
+</tr>
+<tr>
+<td>无法启动计划</td>
+<td>规划完成后，文件、模型或账户发生了变化。请重新运行 <code>/security plan</code>。</td>
+</tr>
+<tr>
+<td><strong>此项目没有存储任何安全扫描。</strong></td>
+<td>此处尚未完成或导入任何扫描。请检查 <code>/security status</code>，查看是否有正在运行的扫描。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="review.html">代码审查</a>：检查更改的正确性和质量</li>
+<li><a href="privacy.html">哪些内容会离开你的设备</a>：扫描会向你的服务提供商发送哪些内容</li>
+<li><a href="providers.html">服务提供商</a>：登录服务提供商</li>
+<li><a href="approvals.html">工具审批</a>：控制 omp 在常规会话中可以运行什么工具</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="secrets.html" rel="prev" class="prev">← 凭据与机密</a>
+    <a href="settings.html" rel="next" class="next">设置 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

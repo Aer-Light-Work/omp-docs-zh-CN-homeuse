@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="根据你想要更改的内容，选择合适的方式来自定义 omp。">
+<title>扩展 omp 的方式 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html" aria-current="page">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 扩展 omp 的方式</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html" aria-current="page">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 08</span><strong>自定义</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>扩展 omp 的方式</h1>
+    <p class="lede">根据你想要更改的内容，选择合适的方式来自定义 omp。</p>
+  </header>
+  <article class="article"><p>omp 有多种方式可以更改其行为，从 Markdown 指令文件到在智能体内部运行的 TypeScript。它们在触发者、使用的上下文量以及编写所需的工作量方面各不相同。从能满足需求的最简单方式开始。</p>
+<h2 id="choose-a-mechanism">选择一种机制</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>使用</th>
+<th>页面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>告诉 omp 项目如何构建、测试以及如何组织</td>
+<td>上下文文件（<code>AGENTS.md</code>）</td>
+<td><a href="context-files.html">上下文文件</a></td>
+</tr>
+<tr>
+<td>在整个会话中保持几条硬性规则生效</td>
+<td><code>RULES.md</code></td>
+<td><a href="context-files.html">上下文文件</a></td>
+</tr>
+<tr>
+<td>教授一种仅在任务需要时加载的工作流</td>
+<td>技能</td>
+<td><a href="skills.html">技能</a></td>
+</tr>
+<tr>
+<td>将你经常输入的提示词保存为 <code>/command</code></td>
+<td>提示词模板</td>
+<td><a href="prompt-templates.html">提示词模板和关键词</a></td>
+</tr>
+<tr>
+<td>在一条消息中要求更深入的思考或并行工作</td>
+<td>魔法关键词</td>
+<td><a href="prompt-templates.html#magic-keywords">提示词模板和关键词</a></td>
+</tr>
+<tr>
+<td>在模型写出特定错误的那一刻阻止它</td>
+<td>流规则</td>
+<td><a href="ttsr.html">流规则</a></td>
+</tr>
+<tr>
+<td>让 omp 访问外部服务或数据源</td>
+<td>MCP 服务器</td>
+<td><a href="mcp.html">MCP 服务器</a></td>
+</tr>
+<tr>
+<td>安装别人打包的内容</td>
+<td>插件</td>
+<td><a href="plugins.html">插件和市场</a></td>
+</tr>
+<tr>
+<td>在智能体事件上运行自己的代码，或添加工具和命令</td>
+<td>扩展</td>
+<td><a href="extension-authoring.html">编写扩展</a></td>
+</tr>
+<tr>
+<td>将某类工作交给使用独立模型和工具的专家</td>
+<td>子智能体</td>
+<td><a href="subagents.html">子智能体</a></td>
+</tr>
+<tr>
+<td>更改颜色、图标或状态栏</td>
+<td>主题</td>
+<td><a href="themes.html">主题和状态栏</a></td>
+</tr>
+<tr>
+<td>更改内置行为</td>
+<td>设置</td>
+<td><a href="settings.html">设置</a></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="compare-how-they-load">比较它们的加载方式</h2>
+<p>自定义的主要成本是上下文：模型在每次请求时都会读取的文本，会占用原本可用于你的工作的空间。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>由谁触发</th>
+<th>在上下文中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上下文文件</td>
+<td>无人；在会话开始时加载</td>
+<td>始终完整包含</td>
+</tr>
+<tr>
+<td><code>RULES.md</code></td>
+<td>无人；在会话开始时加载</td>
+<td>始终完整包含</td>
+</tr>
+<tr>
+<td>技能</td>
+<td>模型，或你使用 <code>/skill:&lt;name&gt;</code></td>
+<td>始终包含名称和描述；仅在使用时包含正文</td>
+</tr>
+<tr>
+<td>提示词模板</td>
+<td>你，通过输入其命令</td>
+<td>仅在运行时包含</td>
+</tr>
+<tr>
+<td>魔法关键词</td>
+<td>你，通过输入该词</td>
+<td>仅对该消息生效</td>
+</tr>
+<tr>
+<td>流规则</td>
+<td>模型自己的输出</td>
+<td>仅在规则触发时包含</td>
+</tr>
+<tr>
+<td>MCP 服务器</td>
+<td>模型，通过调用其工具</td>
+<td>包含工具描述；调用时包含结果</td>
+</tr>
+<tr>
+<td>子智能体</td>
+<td>模型，通过委派</td>
+<td>包含简短描述；工作在单独的上下文中进行</td>
+</tr>
+<tr>
+<td>扩展</td>
+<td>omp 内部事件</td>
+<td>其工具和钩子添加的内容</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="when-to-pick-each-one">何时选择各项机制</h2>
+<h3 id="context-files">上下文文件</h3>
+<p>对于几乎适用于项目中每项任务的信息，请使用上下文文件：构建命令、测试命令、目录结构和约定。这是新代码库首先要编写的内容。保持简短，因为每次请求都会发送其中的全部内容。如果某个部分只与一种任务有关，就把它移到技能中。</p>
+<h3 id="skills">技能</h3>
+<p>对于偶尔才需要的流程，请使用技能：如何发布版本、如何审查迁移、如何为某个包编写测试。omp 会向模型展示每项技能的名称和描述，只有在任务匹配时，模型才会读取完整的操作指南。技能可以在指令旁附带脚本和参考文件。</p>
+<h3 id="prompt-templates">提示词模板</h3>
+<p>如果你总是在输入相同的请求，请使用提示词模板。模板是一个 Markdown 文件，会变成斜杠命令并接受参数。在运行之前，它不会向会话添加任何内容。如果你希望模型自行判断指令是否适用，请改用技能。</p>
+<h3 id="magic-keywords">魔法关键词</h3>
+<p>如果你想针对某条消息采用不同的工作方式，而不更改设置，请使用魔法关键词。在提示词中输入 <code>ultrathink</code> 或 <code>orchestrate</code>，会仅为该轮次添加隐藏指令。这些关键词是内置的；你不能自定义。</p>
+<h3 id="stream-rules">流规则</h3>
+<p>对于可以用模式描述的错误，请使用流规则：被禁止的 API、不安全的 shell 片段，或模型总是重复的短语。在模型生成匹配内容之前，规则不会占用上下文；匹配后，omp 会停止输出并提供修正。如果你需要在错误发生之前就生效的指导，请改用上下文文件。</p>
+<h3 id="mcp-servers">MCP 服务器</h3>
+<p>如果 omp 需要访问代码库之外的内容，请使用 MCP 服务器：问题跟踪系统、数据库、设计工具。MCP 是一种开放协议，因此为其他智能体编写的服务器也能与 omp 配合使用。如果几个 shell 命令和指令就能完成任务，请改用技能。</p>
+<h3 id="plugins">插件</h3>
+<p>如果你想安装现成的组合包，请使用插件。插件可以将技能、命令、子智能体、MCP 服务器和扩展打包成一个单元，让你可以一起安装、更新和移除。插件来自市场；市场是你通过 <code>/marketplace add</code> 添加的目录。</p>
+<h3 id="extensions">扩展</h3>
+<p>如果 Markdown 不够用，请使用扩展。扩展是运行在 omp 内部的 TypeScript。它可以响应工具调用开始等事件，阻止或更改该调用，添加模型可以使用的工具，还可以添加带有自有逻辑的斜杠命令。扩展需要最多的工作，也最强大，因此最后再考虑使用它。</p>
+<h3 id="subagents">子智能体</h3>
+<p>如果你想让某类工作使用独立的上下文、模型和工具列表，请使用子智能体。omp 自带几个子智能体，你也可以将更多子智能体定义为 Markdown 文件。委派的工作不会填满主对话；只有结果会返回。</p>
+<h3 id="themes">主题</h3>
+<p>如果你想更改 omp 的外观，请使用主题。主题是用于设置颜色和符号的 JSON 文件。它们不会改变模型看到的内容或执行的操作。</p>
+<h2 id="where-the-files-go">文件放在哪里</h2>
+<p>大多数自定义内容都是放在两个位置之一的文件：适用于所有位置的用户目录，或适用于特定项目且可以提交的项目 <code>.omp</code> 目录。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>项目</th>
+<th>用户</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上下文文件</td>
+<td>代码库中的 <code>AGENTS.md</code></td>
+<td><code>~/.omp/agent/AGENTS.md</code></td>
+</tr>
+<tr>
+<td>技能</td>
+<td><code>.omp/skills/&lt;name&gt;/SKILL.md</code></td>
+<td><code>~/.omp/agent/skills/&lt;name&gt;/SKILL.md</code></td>
+</tr>
+<tr>
+<td>提示词模板</td>
+<td><code>.omp/prompts/&lt;name&gt;.md</code></td>
+<td><code>~/.omp/agent/prompts/&lt;name&gt;.md</code></td>
+</tr>
+<tr>
+<td>流规则</td>
+<td><code>.omp/rules/&lt;name&gt;.md</code></td>
+<td><code>~/.omp/agent/rules/&lt;name&gt;.md</code></td>
+</tr>
+<tr>
+<td>MCP 服务器</td>
+<td><code>.omp/mcp.json</code></td>
+<td><code>~/.omp/agent/mcp.json</code></td>
+</tr>
+<tr>
+<td>子智能体</td>
+<td><code>.omp/agents/&lt;name&gt;.md</code></td>
+<td><code>~/.omp/agent/agents/&lt;name&gt;.md</code></td>
+</tr>
+<tr>
+<td>扩展</td>
+<td><code>.omp/extensions/</code></td>
+<td><code>~/.omp/agent/extensions/</code></td>
+</tr>
+<tr>
+<td>主题</td>
+<td>无</td>
+<td><code>~/.omp/agent/themes/&lt;name&gt;.json</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>omp 还会读取一些为其他智能体编写的项目文件，例如 <code>CLAUDE.md</code> 和 <code>.claude/skills/</code>。它绝不会读取你主目录中属于其他智能体的文件。请参阅<a href="coming-from.html">从其他智能体迁移</a>。</p>
+<h2 id="see-what-is-loaded">查看已加载的内容</h2>
+<p>在会话中运行 <code>/extensions</code>。仪表板会列出 omp 找到的内容：上下文文件、技能、规则、命令、MCP 服务器和扩展，并显示各自的来源，以及它处于启用、禁用状态还是被另一个同名项目遮蔽。你可以在仪表板中关闭项目。</p>
+<p>运行 <code>/context</code>，查看每个已加载文件和技能占用的上下文窗口容量。</p>
+<p>安装或编辑插件后，运行 <code>/reload keep</code>。扩展代码需要重启后才能生效。</p>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="settings.html">设置</a>：在编写任何新内容之前更改内置行为</li>
+<li><a href="context-files.html">上下文文件</a>：大多数项目首先需要的自定义内容</li>
+<li><a href="plugins.html">插件和市场</a>：安装打包的自定义内容</li>
+<li><a href="extension-authoring.html">编写扩展</a>：使用 TypeScript 编写钩子、工具和命令</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="settings.html" rel="prev" class="prev">← 设置</a>
+    <a href="context-files.html" rel="next" class="next">上下文文件 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

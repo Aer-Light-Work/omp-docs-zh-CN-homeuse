@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="了解 omp 如何更改文件、如何审查每项更改，以及如何撤销更改。">
+<title>编辑代码 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html" aria-current="page">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 编辑代码</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html" aria-current="page">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 05</span><strong>工具与功能</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>编辑代码</h1>
+    <p class="lede">了解 omp 如何更改文件、如何审查每项更改，以及如何撤销更改。</p>
+  </header>
+  <article class="article"><p>omp 直接在工作树中编辑文件。这里没有暂存区，也没有影子副本：当编辑卡片显示差异时，该更改已经写入磁盘。除非你要求，否则 omp 永远不会创建 git 提交。</p>
+<p>它有四种修改代码的方式，并会根据你的请求选择一种：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>omp 使用</th>
+<th>适用于</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在已知位置进行更改</td>
+<td><code>edit</code></td>
+<td>大多数工作：几行代码、一个函数、一个代码块</td>
+</tr>
+<tr>
+<td>新建文件或完整重写</td>
+<td><code>write</code></td>
+<td>新文件、生成的内容</td>
+</tr>
+<tr>
+<td>在所有位置更改相同的代码结构</td>
+<td><code>ast_edit</code></td>
+<td>API 迁移和代码改写</td>
+</tr>
+<tr>
+<td>在整个项目中重命名实际符号</td>
+<td>语言服务器</td>
+<td>必须遵循导入和作用域的重命名。参见<a href="code-intelligence.html">代码智能与调试</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="ask-for-a-change">请求更改</h2>
+<pre><code class="language-text">In src/config.ts, replace the retired endpoint with the new one, update its tests, and run them.
+</code></pre>
+<p>好的请求会说明范围、预期结果以及哪些内容必须保持不变。omp 会先读取代码，然后进行编辑，并为每个已更改文件显示一张卡片，其中包含路径和彩色差异。展开卡片即可查看完整差异。</p>
+<p>若要一起查看所有更改，请运行 <code>/git</code> 或 <code>git diff</code>。参见<a href="commit.html">提交与 git</a>。</p>
+<h2 id="how-a-targeted-edit-stays-safe">定向编辑如何保持安全</h2>
+<ul>
+<li><strong>omp 只编辑它读过的内容。</strong> 每项编辑都绑定到 omp 上次看到的文件版本，以及它实际显示过的行。针对从未读取过的行进行的编辑会被拒绝。</li>
+<li><strong>会捕获过时的编辑。</strong> 如果你、格式化程序或另一个智能体在此期间更改了文件，omp 要么在已确定安全的情况下重新应用编辑，要么拒绝编辑并重新读取文件。</li>
+<li><strong>受保护的生成文件。</strong> 看起来是生成的文件（protoc、sqlc、swagger 等）会被拒绝修改，并提示 <strong>Cannot modify auto-generated file</strong>。请改为更改源文件或生成器，或关闭 <code>edit.blockAutoGenerated</code>。</li>
+<li><strong>随后会提供语言反馈。</strong> 语言服务器运行时，omp 会在写入文件后获取诊断信息，因此能立即发现类型错误。这不能替代构建或测试。</li>
+<li><strong>审批规则仍然适用。</strong> 在写入前需要确认的审批模式下，拒绝的编辑不会产生任何更改。参见<a href="approvals.html">工具审批</a>。在<a href="plan.html">计划模式</a>下，omp 可以写入计划，但不能写入项目文件。</li>
+</ul>
+<p>由 shell 命令或脚本（例如 <code>sed -i</code> 或代码生成器）更改的文件也会显示：每个文件都会作为单独的编辑卡片，显示在记录中的命令之后。</p>
+<h2 id="run-a-codemod">运行代码改写</h2>
+<p>结构化编辑按语法而非文本匹配代码，因此即使空白、注释和换行不同，也能正常生效。</p>
+<pre><code class="language-text">Across src/**/*.ts, replace calls to legacyWrap(...) with modernWrap(...), keeping every argument.
+Preview first, and apply only if every match is a call expression under src/.
+</code></pre>
+<p>结构化编辑在写入磁盘前总会先暂存：</p>
+<ol>
+<li>omp 以预览方式运行改写。卡片会列出文件、替换次数，以及更改前后的行，并带有 <strong>proposed</strong> 标记。此时尚未更改任何文件。</li>
+<li>omp 会根据你的条件检查预览，然后应用或丢弃它。后续卡片会显示 <strong>Accept:</strong> 或 <strong>Discard:</strong>，并附上一行原因。</li>
+</ol>
+<p>若要自行审核预览，请说“仅预览，不要应用”。omp 会丢弃提议；满意后再要求它重新运行代码改写。</p>
+<p>结构化匹配理解的是语法，而非含义。两个名称相同但无关的函数，在它看来是一样的。需要区分具体对象时，请改为通过语言服务器请求重命名。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>消息</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>No replacements made</strong></td>
+<td>没有匹配项。请让 omp 在一个具体示例上测试模式。</td>
+</tr>
+<tr>
+<td><strong>Limit reached; narrow paths.</strong></td>
+<td>搜索已达到文件数上限（1,000 个文件）并停止。计数不完整；请缩小文件夹或 glob 的范围。</td>
+</tr>
+<tr>
+<td><strong>Preview is stale / no longer matches</strong></td>
+<td>预览与应用之间文件发生了更改。请检查差异：部分替换可能已经写入。请重新生成预览。</td>
+</tr>
+<tr>
+<td>解析警告</td>
+<td>有语法错误的文件会被跳过。请修复或排除这些文件。</td>
+</tr>
+</tbody></table>
+</div>
+<p>默认情况下，关闭不进行改写的结构化搜索（<code>ast_grep</code>）。如果你也想让 omp 按语法搜索，请启用 <code>astGrep.enabled</code>。</p>
+<h2 id="resolve-merge-conflicts">解决合并冲突</h2>
+<p>描述你想要的结果，而不是机械地选择一侧：</p>
+<pre><code class="language-text">Resolve the conflicts in src/session.ts. Keep the retry behavior from our branch and the
+timeout validation from the incoming branch. Then run the session tests.
+</code></pre>
+<p>当 omp 读取带有冲突标记的文件时，会为每个冲突块分配一个编号，并可将其标记为 <code>conflict://1</code>、<code>conflict://2</code> 等。它可以读取某个冲突块的一侧（ours、theirs 或 base），并只替换该块，保留一侧、两侧，或采用手写的合并结果。你可以在后续请求中使用这些引用：</p>
+<pre><code class="language-text">Keep ours for conflict://1, keep theirs for conflict://3, and merge conflict://4 by hand so neither behavior is lost.
+</code></pre>
+<p>这些编号仅属于当前会话。如果某个冲突块在 omp 读取后发生了更改（例如合并中止或手动修复），omp 会使该编号失效，并重新读取文件，而不是覆盖错误的区域。</p>
+<h2 id="edit-notebooks-archives-and-databases">编辑笔记本、归档文件和数据库</h2>
+<ul>
+<li><strong>Jupyter 笔记本</strong>按单元格编辑，而不是作为原始 JSON 编辑。</li>
+<li><strong>归档文件：</strong> omp 可以在基于 <code>.zip</code> 的归档文件（<code>.jar</code>、<code>.war</code>、<code>.ear</code>、<code>.apk</code>）、<code>.tar</code>、<code>.tar.gz</code>、<code>.tar.zst</code> 和 <code>.asar</code> 中写入文件。其他归档格式为只读。</li>
+<li><strong>SQLite：</strong> omp 可以插入行，也可以根据行的键更新或删除行。</li>
+</ul>
+<p>归档文件和数据库的写入之后无法通过差异进行审核。如果文件不在版本控制之下，请保留备份。</p>
+<h2 id="undo-a-change">撤销更改</h2>
+<p>omp 不会为文件创建快照，也没有用于撤销编辑的命令。回退或分支对话只会改变 omp 的记忆，不会改变磁盘上的内容。请改用以下方法之一：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>你想要</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>撤回上一次更改</td>
+<td>请求：“还原你刚才对 <code>src/config.ts</code> 所做的更改。”omp 会撤销自己的编辑。</td>
+</tr>
+<tr>
+<td>丢弃工作树中的部分内容</td>
+<td>运行 <code>/git</code>，选择代码块或行，然后按 <code>x</code> 两次。按 <code>Delete</code> 两次可丢弃整个文件。</td>
+</tr>
+<tr>
+<td>返回到上一次提交</td>
+<td>使用 git，例如 <code>git restore &lt;path&gt;</code>。</td>
+</tr>
+<tr>
+<td>将有风险的工作与当前检出内容隔离</td>
+<td>先运行 <code>/wt</code>，将会话移入新的工作树。参见<a href="commit.html">提交与 git</a>。</td>
+</tr>
+<tr>
+<td>创建还原点</td>
+<td>进行大规模更改前先提交。<code>/commit</code> 只提交 omp 写入的内容。</td>
+</tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>**注意：**可选的 <code>checkpoint</code> 和 <code>rewind</code> 工具（<code>checkpoint.enabled</code>）可以让 omp 在自身上下文中压缩调查过程。它们不会还原文件。</p>
+</blockquote>
+<h2 id="choose-an-edit-mode">选择编辑模式</h2>
+<p><code>edit.mode</code> 用于选择 omp 表达定向编辑的方式。默认设置适用于大多数模型。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hashline</code></td>
+<td>默认。编辑会锚定到 omp 已读取的文件版本中的编号行。</td>
+</tr>
+<tr>
+<td><code>magic</code></td>
+<td>omp 用文字描述每项更改，并由快速模型编写实际补丁。使用 <code>edit.magic.model</code> 设置该模型。</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>移除编辑工具。omp 改为通过 shell 更改文件。</td>
+</tr>
+<tr>
+<td><code>replace</code>、<code>patch</code>、<code>apply_patch</code>、<code>sloppy</code></td>
+<td>其他编辑格式。只有在模型难以使用默认格式时才尝试其中一种。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="settings">设置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>edit.mode</code></td>
+<td><code>hashline</code></td>
+<td>编辑格式。参见上文。</td>
+</tr>
+<tr>
+<td><code>edit.blockAutoGenerated</code></td>
+<td><code>true</code></td>
+<td>拒绝编辑生成的文件。</td>
+</tr>
+<tr>
+<td><code>edit.enforceSeenLines</code></td>
+<td><code>true</code></td>
+<td>拒绝编辑 omp 未显示过的行。</td>
+</tr>
+<tr>
+<td><code>edit.fuzzyMatch</code></td>
+<td><code>true</code></td>
+<td>仅空白字符不同时，接受近乎完全匹配的内容。</td>
+</tr>
+<tr>
+<td><code>edit.autoRepair.enabled</code></td>
+<td><code>false</code></td>
+<td>编辑导致文件语法错误时，请求小型模型修复出错区域。</td>
+</tr>
+<tr>
+<td><code>astEdit.enabled</code></td>
+<td><code>true</code></td>
+<td>结构化重写。</td>
+</tr>
+<tr>
+<td><code>astGrep.enabled</code></td>
+<td><code>false</code></td>
+<td>结构化搜索。</td>
+</tr>
+<tr>
+<td><code>lsp.diagnosticsOnWrite</code></td>
+<td><code>true</code></td>
+<td>写入文件后返回诊断信息。</td>
+</tr>
+<tr>
+<td><code>lsp.diagnosticsOnEdit</code></td>
+<td><code>false</code></td>
+<td>还会在每次定向编辑后返回诊断信息。</td>
+</tr>
+<tr>
+<td><code>lsp.formatOnWrite</code></td>
+<td><code>false</code></td>
+<td>写入文件后，使用其语言服务器格式化文件。</td>
+</tr>
+</tbody></table>
+</div>
+<p>在 <code>/settings</code> 的 <strong>Files</strong> 和 <strong>Tools</strong> 中，或在配置文件中更改这些设置。参见 <a href="settings.html">设置</a>。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>因文件已更改而拒绝编辑</td>
+<td>其他程序写入了该文件。omp 会自行重新读取并重试；如果陷入循环，请先让它重新读取文件。</td>
+</tr>
+<tr>
+<td><strong>无法修改自动生成的文件</strong></td>
+<td>编辑生成器输入并重新生成。若要允许编辑，请关闭 <code>edit.blockAutoGenerated</code>。</td>
+</tr>
+<tr>
+<td>codemod 匹配了无关代码</td>
+<td>让 omp 放弃此次修改，然后在请求中补充导入来源、文件夹或外层函数，或者请求使用语言服务器重命名。</td>
+</tr>
+<tr>
+<td>codemod 跳过了某个文件</td>
+<td>文件存在语法错误，或使用了不受支持的语言。修复问题，或请求定向编辑。</td>
+</tr>
+<tr>
+<td>omp 表示 <code>conflict://</code> 引用未知</td>
+<td>自读取后，该代码块已发生更改。让 omp 重新读取文件。</td>
+</tr>
+<tr>
+<td>omp 使用 shell 命令而非编辑卡进行编辑</td>
+<td><code>edit.mode</code> 为 <code>none</code>，或编辑工具不在你的工具列表中。</td>
+</tr>
+<tr>
+<td>编辑后未运行格式化</td>
+<td><code>lsp.formatOnWrite</code> 默认处于关闭状态。将其开启，或让 omp 运行你的格式化工具。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="files.html">文件与 shell</a>：omp 编辑前如何读取和搜索</li>
+<li><a href="code-intelligence.html">代码智能与调试</a>：语言服务器提供的重命名、诊断信息和修复</li>
+<li><a href="commit.html">提交与 git</a>：检查工作树、放弃代码块并提交</li>
+<li><a href="approvals.html">工具审批</a>：写入前要求确认</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="files.html" rel="prev" class="prev">← 文件和 shell</a>
+    <a href="code-intelligence.html" rel="next" class="next">代码智能与调试 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

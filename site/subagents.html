@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="将一项工作拆分给多个并行智能体，观察它们的工作，并在不离开会话的情况下引导或停止每个智能体。">
+<title>子智能体 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html" aria-current="page">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 子智能体</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html" aria-current="page">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 06</span><strong>智能体与协作</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>子智能体</h1>
+    <p class="lede">将一项工作拆分给多个并行智能体，观察它们的工作，并在不离开会话的情况下引导或停止每个智能体。</p>
+  </header>
+  <article class="article"><p>子智能体是主智能体为一项任务启动的独立 omp 会话。它有自己的上下文窗口、自己的模型和自己的记录。任务完成后，结果会返回给主智能体，由主智能体整合工作。</p>
+<p>当一项工作可以拆分为彼此不依赖的部分时，使用子智能体：例如分三部分研究代码库、在不同软件包中进行编辑，或进行不应共享作者上下文的审查。小型或严格按顺序进行的工作留在主会话中。如果你希望主会话只负责协调，请改用 <a href="vibe.html">Vibe 模式</a>。</p>
+<h2 id="delegate-work">委派工作</h2>
+<p>用自然语言提出要求。说明各项工作、各自负责的文件，以及哪些内容不得更改：</p>
+<pre><code class="language-text">Migrate the three packages under packages/ to the new logger API in parallel.
+One subagent per package, each stays inside its own package directory.
+When they finish, run the full test suite yourself.
+</code></pre>
+<p>主智能体会为每个子智能体编写一项独立完整的任务说明，启动它们，并在它们运行期间继续工作。结果会分别返回。</p>
+<p>请注意两点：</p>
+<ul>
+<li><strong>子智能体看不到你的对话。</strong> 它会收到自己的任务说明、主智能体为整批任务编写的共享背景信息，以及项目的上下文文件。如果某项约束很重要，请在提示词中说明，以便主智能体传达给它。</li>
+<li><strong>有些模型只有在被要求时才会委派。</strong> 若要促使主智能体进行委派，请将 <code>task.eager</code> 设为 <code>preferred</code> 或 <code>always</code>（<code>/settings</code>、<strong>Tasks</strong> 标签页、<strong>Prefer Task Delegation</strong>）。</li>
+</ul>
+<h2 id="choose-an-agent">选择智能体</h2>
+<p>智能体是一个有名称的专家：包含指令、工具集和默认模型。在提示词中指定一个智能体，或让主智能体自行选择。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>智能体</th>
+<th>适用场景</th>
+<th>工具</th>
+<th>默认模型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>task</code></td>
+<td>通用多步骤工作。默认选项。</td>
+<td>全部</td>
+<td><code>task</code> 角色</td>
+</tr>
+<tr>
+<td><code>sonic</code></td>
+<td>无需太多推理的机械式编辑和数据收集。</td>
+<td>全部</td>
+<td><code>smol</code> 角色</td>
+</tr>
+<tr>
+<td><code>scout</code></td>
+<td>快速研究代码库并返回压缩摘要。</td>
+<td>读取、搜索和网页搜索。不可编辑。</td>
+<td><code>smol</code> 角色</td>
+</tr>
+<tr>
+<td><code>reviewer</code></td>
+<td>代码质量和安全审查。</td>
+<td>读取、搜索、shell 和语言服务器。无编辑工具。</td>
+<td><code>slow</code> 角色</td>
+</tr>
+<tr>
+<td><code>security-reviewer</code></td>
+<td>有证据支持的漏洞发现。</td>
+<td>读取、搜索和语言服务器。不可编辑。</td>
+<td>你的会话所用模型</td>
+</tr>
+</tbody></table>
+</div>
+<p>例如：“让 scout 梳理每处读取 <code>AUTH_TOKEN</code> 的位置，然后让 reviewer 检查差异。”智能体名称区分大小写。</p>
+<p>像 <code>smol</code> 和 <code>slow</code> 这样的角色指向你选择的模型。请参阅<a href="roles.html">模型和角色</a>。</p>
+<h3 id="run-a-subagent-on-a-specific-model">在指定模型上运行子智能体</h3>
+<p>在提示词中输入 <code>^</code>，选择模型，然后补完句子：</p>
+<pre><code class="language-text">Have ^ review this change while you keep fixing the tests.
+</code></pre>
+<p>输入 <code>^</code> 会打开模型选择器，并将你选择的模型作为标记插入。omp 会在该模型上运行通用子智能体。</p>
+<h2 id="watch-and-steer-subagents">查看和引导子智能体</h2>
+<p>子智能体运行期间，提示词上方固定显示的 <strong>Subagents</strong> 列表会列出每个正在运行的智能体。要查看完整情况，请打开 <strong>Agent Hub</strong>：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Alt+A</code> 或 <code>Ctrl+S</code></td>
+<td>打开或关闭 Agent Hub。</td>
+</tr>
+<tr>
+<td><code>/hub</code>（别名 <code>/subagents</code>）</td>
+<td>打开 Agent Hub 并显示活动日志。</td>
+</tr>
+<tr>
+<td>在空提示词上双击 <code>←</code></td>
+<td>当会话中有智能体可显示时，打开 Agent Hub。</td>
+</tr>
+</tbody></table>
+</div>
+<p>每一行都会显示智能体的状态、任务或当前活动、所用模型，以及费用、耗时、请求数、工具调用次数和 token 数。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>running</strong></td>
+<td>智能体正在进行一轮次。</td>
+</tr>
+<tr>
+<td><strong>idle</strong></td>
+<td>该轮次已结束。智能体仍保留在内存中，可继续处理后续任务。</td>
+</tr>
+<tr>
+<td><strong>parked</strong></td>
+<td>智能体在空闲一段时间后已保存到磁盘。打开或向它发送消息时，它会恢复。</td>
+</tr>
+<tr>
+<td><strong>aborted</strong></td>
+<td>智能体已终止。其记录会保留，你可以将其恢复。</td>
+</tr>
+</tbody></table>
+</div>
+<p>在 Hub 中：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>j</code> / <code>k</code>、<code>↑</code> / <code>↓</code></td>
+<td>选择智能体。</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>打开所选智能体。</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>在平铺列表与父子树之间切换。</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>按名称筛选智能体。</td>
+</tr>
+<tr>
+<td><code>1</code> / <code>2</code></td>
+<td>在智能体列表与活动日志之间切换。</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>在较窄的终端上显示详细信息面板。</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>恢复已停放或终止的智能体。</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>终止所选智能体。此操作会立即执行。</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>清除筛选条件，然后关闭 Hub。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="talk-to-one-subagent">与单个子智能体交谈</h3>
+<p>在某个智能体上按 <code>Enter</code> 以聚焦它。此时记录、状态栏和提示词都属于该子智能体：</p>
+<ul>
+<li>输入消息并按 <code>Enter</code>。正在运行的智能体会在下一步收到引导。空闲的智能体会开始后续轮次。已停放的智能体会先恢复。</li>
+<li>使用 <code>/switch</code> 或 <code>/effort</code> 更改其模型或思考级别。此更改只对该子智能体生效。</li>
+<li><code>/tools</code>、<code>/context</code>、<code>/stats</code> 和 <code>/dump</code> 等会话命令会报告当前聚焦的子智能体。</li>
+<li>在空提示词上按 <code>Esc</code>，或双击 <code>←</code>，即可返回主会话。此操作不会中断子智能体。</li>
+</ul>
+<p>若要在不离开主视图的情况下向子智能体发送消息，请以 <code>@</code> 开始撰写内容，选择智能体，然后在其后输入消息。</p>
+<p>优先向同一智能体发送后续任务，而不是启动新的智能体：它已经掌握了上下文。</p>
+<h3 id="adjust-the-pinned-list">调整固定列表</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>display.pinnedAgents</code></td>
+<td><code>collapsed</code></td>
+<td><code>collapsed</code> 显示带展开器的几行内容，<code>full</code> 列出所有智能体，<code>off</code> 隐藏列表。</td>
+</tr>
+<tr>
+<td><code>display.subagentLivePreview</code></td>
+<td><code>false</code></td>
+<td>在每行下方添加第二行，显示智能体当前的工具调用。</td>
+</tr>
+<tr>
+<td><code>tui.mouse</code></td>
+<td><code>false</code></td>
+<td>允许你点击子智能体卡片或固定行来聚焦该智能体。启用时，按住 <code>Shift</code> 并拖动即可选择文本。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="background-jobs-and-waiting">后台任务与等待</h2>
+<p>非阻塞子智能体作为后台任务运行。主智能体会立即获得任务 ID，并可在结果返回前继续工作。需要结果才能继续时，它会调用 <code>wait</code> 而不是轮询。较长的 shell 命令和 eval 单元格默认在前台运行 60 秒后也会转到后台；请参阅<a href="files.html">文件和 shell</a>。</p>
+<p>后台 shell 命令或 eval 单元格运行时，会在工作行下方显示为一行：显示其用途、最新输出行和已运行时长。最多显示两行，之后会显示 <code>+N more</code> 计数；当前轮次正在等待的任务会优先显示。</p>
+<p>如果等待时间结束，<code>wait</code> 可以显示包含新完整输出行的 <code>&lt;tail&gt;</code>。其中的 <code>src</code> 用于标识要读取的输出，<code>offset</code> 给出所显示首行的 1 起始行号。下一次等待时只会显示更新的行。之前捕获的行可能不再可用；对于重定向的输出，文件是完整来源。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/jobs</code></td>
+<td>显示正在运行和最近结束的后台任务。</td>
+</tr>
+<tr>
+<td><code>/jobs full</code></td>
+<td>同上，但显示完整命令行。</td>
+</tr>
+<tr>
+<td><code>/jobs kill &lt;id&gt;</code></td>
+<td>取消一个正在运行的任务。</td>
+</tr>
+<tr>
+<td><code>/jobs kill all</code></td>
+<td>取消所有正在运行的任务。</td>
+</tr>
+<tr>
+<td><code>/pause</code></td>
+<td>冻结所有智能体（主智能体、子智能体、顾问），直到你恢复运行。</td>
+</tr>
+</tbody></table>
+</div>
+<p>使用 <code>blocking: true</code> 的自定义智能体会内联返回结果。在混合批次中，其他智能体仍会在后台运行。</p>
+<h2 id="see-which-model-ran-a-subagent">查看子智能体使用了哪个模型</h2>
+<ul>
+<li>Agent Hub 会显示每个智能体的角色以及它解析到的模型。</li>
+<li>主智能体收到的每个结果都会注明为其提供服务的模型，以及该模型是否为回退模型，因此你可以询问“每个子智能体使用的是哪个模型？”</li>
+<li>若要在记录中的每个子智能体状态行上显示模型 ID，请启用 <code>task.showResolvedModelBadge</code>（<code>/settings</code>，<strong>Appearance</strong> 选项卡，<strong>Show Resolved Model Badge</strong>）。</li>
+</ul>
+<p>若要更改某个智能体的模型，请打开 <code>/agents</code>，选择该智能体并设置其模型。此设置优先于智能体自身的默认模型。</p>
+<h2 id="keep-parallel-edits-apart">将并行编辑分开</h2>
+<p>默认情况下，每个子智能体都会编辑与你相同的检出内容。这样速度快，但两个智能体编辑同一文件时可能会相互覆盖。为每个智能体分配不同的文件。</p>
+<p>如需更彻底地隔离，请让子智能体在仓库的独立副本中工作：</p>
+<ol>
+<li>打开 <code>/settings</code>，转到 <strong>Tasks</strong> 选项卡，并启用 <strong>Allow Isolated Subagents</strong>（<code>task.isolation.enabled</code>）。</li>
+<li>提出请求：“隔离运行这三个实现子智能体。”</li>
+</ol>
+<p>隔离按任务生效。主智能体会标记每个应使用独立副本的任务；其余任务仍在共享检出内容中进行。隔离的子智能体成功后，omp 会将其更改应用回你的检出内容。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>task.isolation.enabled</code></td>
+<td><code>false</code></td>
+<td>允许隔离任务。未标记为隔离的任务仍与你共享检出内容。</td>
+</tr>
+<tr>
+<td><code>task.isolation.apply</code></td>
+<td><code>true</code></td>
+<td>将成功的隔离更改应用到你的检出内容。关闭后，更改会保留为补丁或分支制品。</td>
+</tr>
+<tr>
+<td><code>task.isolation.merge</code></td>
+<td><code>patch</code></td>
+<td><code>patch</code> 应用合并后的差异。<code>branch</code> 按任务提交并合并。</td>
+</tr>
+<tr>
+<td><code>isolation.backend</code></td>
+<td><code>auto</code></td>
+<td>创建副本的方式。<code>auto</code> 会选择文件系统支持的最佳方式。</td>
+</tr>
+<tr>
+<td><code>worktree.base</code></td>
+<td>未设置</td>
+<td>隔离副本的存放位置。未设置时使用 <code>~/.omp/wt</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>限制：</p>
+<ul>
+<li>隔离需要 Git 仓库，且在<a href="plan.html">计划模式</a>下不可用。</li>
+<li>两个隔离的子智能体如果更改了相同的行，在应用更改时仍会冲突。请先划分文件所有权。</li>
+<li>隔离仅分开文件编辑，不是安全沙箱：隔离的子智能体仍可运行命令并访问网络。</li>
+</ul>
+<h2 id="let-subagents-start-their-own-subagents">允许子智能体启动自己的子智能体</h2>
+<p>默认情况下不允许。<code>task.maxRecursionDepth</code> 会从你的会话开始计算层级：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0</code></td>
+<td>完全不允许子智能体。</td>
+</tr>
+<tr>
+<td><code>1</code>（默认）</td>
+<td>你的会话可以启动子智能体。它们不能启动自己的子智能体。</td>
+</tr>
+<tr>
+<td><code>2</code>、<code>3</code></td>
+<td>再增加一层或两层。</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td>不限层级。</td>
+</tr>
+</tbody></table>
+</div>
+<p>只有当子智能体确实需要负责协调时，才提高此值。每增加一层，成本都会成倍增加。</p>
+<h2 id="limits-and-cost">限制和成本</h2>
+<p>每个子智能体都是独立的模型会话，因此并行工作会增加请求数和成本。Agent Hub 标题栏会汇总所有智能体的用量。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>task.maxConcurrency</code></td>
+<td><code>32</code></td>
+<td>同时运行的子智能体数量。超出的智能体会排队。<code>0</code> 表示不限制。</td>
+</tr>
+<tr>
+<td><code>task.softRequestBudget</code></td>
+<td><code>200</code></td>
+<td>omp 要求子智能体收尾前可以发出的请求数。达到预算的 1.5 倍时，omp 会停止它并获取其部分发现。<code>0</code> 会禁用此保护。<code>scout</code> 和 <code>sonic</code> 上限为 100。</td>
+</tr>
+<tr>
+<td><code>task.maxRuntimeMs</code></td>
+<td><code>0</code></td>
+<td>每个子智能体的墙钟时间限制，单位为毫秒。<code>0</code> 表示不限制。</td>
+</tr>
+<tr>
+<td><code>task.agentIdleTtlMs</code></td>
+<td><code>420000</code></td>
+<td>闲置的子智能体在被挂起前保留在内存中的时长（7 分钟）。<code>0</code> 会关闭计时器；<code>task.maxIdleAgents</code> 仍然生效。</td>
+</tr>
+<tr>
+<td><code>task.maxIdleAgents</code></td>
+<td><code>16</code></td>
+<td>同时保留在内存中的已完成子智能体数量。超过此数量时，最久未活动的子智能体会立即被挂起，不等闲置计时器结束。<code>0</code> 会取消此限制。</td>
+</tr>
+<tr>
+<td><code>task.maxRecursionDepth</code></td>
+<td><code>1</code></td>
+<td>允许的子智能体层级数。</td>
+</tr>
+<tr>
+<td><code>task.eager</code></td>
+<td><code>default</code></td>
+<td>推动主智能体进行委派的力度：<code>default</code>、<code>preferred</code> 或 <code>always</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<p>子智能体没有可向你提问的提示词，因此不会因单次调用审批而停止。请为每项任务限定范围，并优先使用 <code>scout</code> 这类只读智能体进行研究。参见<a href="approvals.html">工具审批</a>。</p>
+<h2 id="work-with-agents-in-other-omp-sessions">与其他 omp 会话中的智能体协作</h2>
+<p>在同一台机器上运行的 omp 会话可以互相发现。你的智能体可以读取另一个会话的智能体输出并向其发送消息，例如询问负责 API 的会话做了哪些更改。</p>
+<p>在提示词中输入 <code>@</code>，即可引用同一项目中的实时 omp 会话。输入 <code>@chat:</code> 可包含其他项目中的会话，这些会话会标注其文件夹。</p>
+<p>此功能默认开启。若要关闭，请将 <code>task.crossInstance</code> 设置为 <code>false</code>（<code>/settings</code>，<strong>Tasks</strong> 选项卡，<strong>Cross-Instance Agent Messaging</strong>）。</p>
+<h2 id="define-your-own-agents">定义自己的智能体</h2>
+<p>智能体定义是一个 Markdown 文件：先是包含名称、描述、工具和模型的 frontmatter，然后是指令。</p>
+<pre><code class="language-md">---
+name: release-auditor
+description: Check release readiness and report concrete blockers.
+tools: read, grep, glob, bash
+model: &quot;@slow&quot;
+---
+
+Inspect the assigned release scope. Report evidence and blockers. Do not edit files.
+</code></pre>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.omp/agents/*.md</code></td>
+<td>此项目。</td>
+</tr>
+<tr>
+<td><code>~/.omp/agent/agents/*.md</code></td>
+<td>你的所有项目。</td>
+</tr>
+</tbody></table>
+</div>
+<p>当两个定义具有相同名称时，项目文件优先于用户文件，且两者都优先于内置智能体。这样你就可以为某个仓库替换 <code>reviewer</code>。</p>
+<p>在 <code>/agents</code> 中管理智能体：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Space</code></td>
+<td>启用或禁用所选智能体。</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>设置智能体的模型、预先遍历或顾问。</td>
+</tr>
+<tr>
+<td><code>Ctrl+R</code></td>
+<td>编辑文件后重新加载定义。</td>
+</tr>
+<tr>
+<td><strong>New agent…</strong></td>
+<td>起草新的定义。</td>
+</tr>
+</tbody></table>
+</div>
+<p>你在 <code>/agents</code> 中所做的选择会保存到设置中，并优先于文件的 frontmatter。<a href="subagent-authoring.html">编写子智能体</a>介绍了所有 frontmatter 字段。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>修复方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>omp 自己完成工作，而不是进行委派。</td>
+<td>明确提出要求（“使用三个子智能体，每个子智能体负责一个包”），或将 <code>task.eager</code> 设置为 <code>preferred</code> 或 <code>always</code>。</td>
+</tr>
+<tr>
+<td>找不到指定名称的智能体。</td>
+<td>打开 <code>/agents</code>。检查名称是否完全一致（区分大小写），以及智能体是否已启用。编辑文件后按 <code>Ctrl+R</code>。</td>
+</tr>
+<tr>
+<td>子智能体一直处于排队状态。</td>
+<td>正在运行的智能体已达到 <code>task.maxConcurrency</code>，或者服务提供商正在限制请求速率。请稍候，或减少智能体数量。</td>
+</tr>
+<tr>
+<td>子智能体无法启动自己的子智能体。</td>
+<td><code>task.maxRecursionDepth</code> 默认为 <code>1</code>。将其设置为 <code>2</code> 或更高。</td>
+</tr>
+<tr>
+<td>主智能体无法隔离任务。</td>
+<td>开启 <code>task.isolation.enabled</code>，在 Git 仓库中运行，并退出计划模式。</td>
+</tr>
+<tr>
+<td><strong>无法准备隔离的子智能体执行：……</strong></td>
+<td>消息会指出原因：不是 Git 仓库，或未提交的更改过多，无法创建快照。提交更改或清理后重试。</td>
+</tr>
+<tr>
+<td>结果不完整。</td>
+<td>子智能体触及了请求预算或运行时间限制，或者已停止。在 Agent Hub 中打开它，并发送后续提示词，说明剩余工作。</td>
+</tr>
+<tr>
+<td>Agent Hub 为空。</td>
+<td>它只显示当前会话中的智能体。恢复启动这些智能体的会话。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="subagent-authoring.html">编写子智能体</a>：编写和调整你自己的智能体定义</li>
+<li><a href="vibe.html">Vibe 模式</a>：让主会话成为常驻工作者的全职指挥者</li>
+<li><a href="advisor.html">顾问</a>：为会话或某个智能体添加审核模型</li>
+<li><a href="roles.html">模型和角色</a>：选择 <code>task</code>、<code>smol</code> 和 <code>slow</code> 背后的模型</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="github.html" rel="prev" class="prev">← GitHub 和 GitLab</a>
+    <a href="advisor.html" rel="next" class="next">顾问 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

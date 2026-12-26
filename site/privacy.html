@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="了解 omp 向模型服务提供商和外部服务发送哪些数据、哪些数据保留在磁盘上，以及如何限制出站流量。">
+<title>离开你设备的数据 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html" aria-current="page">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 离开你设备的数据</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html" aria-current="page">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 07</span><strong>安全与隐私</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>离开你设备的数据</h1>
+    <p class="lede">了解 omp 向模型服务提供商和外部服务发送哪些数据、哪些数据保留在磁盘上，以及如何限制出站流量。</p>
+  </header>
+  <article class="article"><p>omp 在你的机器上本地运行。当你发送提示词时，omp 会<strong>直接</strong>与所选的模型服务提供商通信——除非你自行配置中继，否则模型请求不会经过 omp 中继。</p>
+<p>有两件事值得事先了解：</p>
+<ul>
+<li><strong>omp 不会在后台收集使用分析数据或崩溃报告遥测数据。</strong> 与 omp/Stencil 服务器通信的功能（Auto-QA 错误报告、会话共享、协作、直播、Spotlight）都会提示你授权或要求你主动启用，启动时的更新检查和模型目录获取除外，但这两项也都可以关闭。</li>
+<li><strong>关闭 omp 服务不会改变发送给模型服务提供商的内容。</strong> 提示词、上下文文件或工具结果中包含的任何内容都会发送到当前使用的模型端点（如果内容不得离开你的机器，请使用本地模型或启用秘密信息脱敏）。同样，<code>--offline</code> 会将辅助模型调用限制在当前使用的服务提供商内——它<strong>不是</strong>网络防火墙。</li>
+</ul>
+<h2 id="during-a-normal-session">普通会话期间</h2>
+<p>普通交互式会话期间可能发生以下网络数据传输：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据和目的地</th>
+<th>为什么要发送</th>
+<th>如何控制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提示词、附加的文件/图片、上下文文件（<code>AGENTS.md</code>、<code>CLAUDE.md</code>）和工具结果 → 当前使用的模型服务提供商（<code>api.anthropic.com</code>、<code>api.openai.com</code>、<code>generativelanguage.googleapis.com</code> 或自定义 <code>baseUrl</code>）</td>
+<td>生成回复所必需。</td>
+<td>使用本地引擎（<code>ollama</code>、<code>llama.cpp</code>、<code>lm-studio</code>、<code>apple</code>）、启用秘密信息脱敏（<code>secrets.enabled: true</code>），或传入 <code>--no-context-files</code>。</td>
+</tr>
+<tr>
+<td>服务提供商的 API 密钥或 OAuth 访问令牌（以及 OAuth 续期时的刷新令牌） → 你的模型服务提供商（或自定义 <code>baseUrl</code>/代理）</td>
+<td>对你的请求进行身份验证。</td>
+<td>使用 <code>omp auth-broker</code> 或 <code>omp auth-gateway</code>，避免在开发人员的机器上存放刷新令牌或访问令牌。</td>
+</tr>
+<tr>
+<td>匿名安装 ID（<code>~/.omp/install-id</code>，随机 UUID v4） → 需要设备/会话请求头的服务提供商（Codex、Anthropic 使用派生的设备 ID、OpenCode）、你的身份验证代理/网关，以及主动启用的 Auto-QA 报告</td>
+<td>用于协议兼容和去重。不包含主机名、用户名或硬件 ID。</td>
+<td>删除 <code>~/.omp/install-id</code> 以生成新的随机 UUID。</td>
+</tr>
+<tr>
+<td>模型元数据请求 → 已通过身份验证的服务提供商的 <code>/models</code> 端点和 <code>https://catalog.stencil.so/models.json.zstd</code></td>
+<td>使模型列表、上下文限制和定价保持最新。</td>
+<td>在本地缓存；使用 <code>disabledProviders</code> 隐藏不需要的服务提供商。</td>
+</tr>
+<tr>
+<td>版本检查（仅版本字符串和更新渠道） → <code>https://build.stencil.so</code>（独立二进制文件）或发行版注册表（软件包安装）</td>
+<td>有较新的 omp 版本可用时通知你。</td>
+<td>设置 <code>startup.checkUpdate: false</code>（默认值为 <code>true</code>）。后台自动安装（<code>update.auto</code>）默认为 <code>false</code>。</td>
+</tr>
+<tr>
+<td>插件更新检查（仅在安装了来自插件市场的插件时） → 已配置的插件注册表</td>
+<td>有插件更新时通知你。</td>
+<td>设置 <code>marketplace.autoUpdate: off</code>（默认值为 <code>notify</code>）。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="opt-in-and-tool-triggered-services">主动启用和由工具触发的服务</h2>
+<p>只有在你启用功能、明确授权或调用需要联网的工具时，才会发生以下数据传输：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>目的地</th>
+<th>默认行为</th>
+<th>发送哪些内容以及如何控制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>网页搜索与 URL 获取</strong>（<code>web_search</code>、<code>read &lt;url&gt;</code>）</td>
+<td>已配置的搜索/获取服务提供商，或无需密钥的第三方服务（Parallel、Exa、Firecrawl、Keenable、Perplexity、Jina reader、搜索引擎）</td>
+<td><code>providers.webKeyless: true</code>、<code>providers.fetch: auto</code></td>
+<td>搜索查询或请求的 URL。设置 <code>providers.webKeyless: false</code> 以仅使用你配置的服务，设置 <code>providers.fetch: local</code> 以直接获取网页而不使用第三方阅读器 API。</td>
+</tr>
+<tr>
+<td><strong>Auto-QA 工具错误报告</strong>（<code>report_issue</code>）</td>
+<td><code>https://qa.omp.sh/v1/grievances</code></td>
+<td>记录或推送前询问一次</td>
+<td>仅在你在授权弹窗中选择 Yes <strong>之后</strong>，才会发送简短的工具错误描述（主目录路径替换为 <code>~</code>，用户名替换为 <code>&lt;user&gt;</code>）和安装 ID。选择 No 会关闭此功能（<code>dev.autoqaConsent: denied</code>）。使用 <code>dev.autoqa: false</code> 或 <code>PI_AUTO_QA=0</code> 可直接禁用。</td>
+</tr>
+<tr>
+<td><strong>会话共享</strong>（<code>/share</code>、<code>omp share</code>）</td>
+<td><code>https://my.omp.sh/s</code>（<code>share.store: blob</code>）或私密 GitHub Gist（<code>share.store: gist</code>）</td>
+<td>主动启用（仅通过手动命令）</td>
+<td>上传端到端加密的会话快照；解密密钥保留在 URL 的 <code>#fragment</code> 中。在 <code>secrets.enabled: true</code> 时遵循 <code>share.redactSecrets: true</code>。设置 <code>share.serverUrl</code> 以自行托管。</td>
+</tr>
+<tr>
+<td><strong>实时协作</strong>（<code>/collab</code>）</td>
+<td><code>wss://my.omp.sh</code>（<code>collab.relayUrl</code>）</td>
+<td>主动启用（<code>collab.autoStart: off</code>）</td>
+<td>会话流量采用端到端 AES-256-GCM 加密；中继只能看到房间控制消息的信封，绝不会看到明文提示词或代码。设置 <code>collab.relayUrl</code> 以自行托管。</td>
+</tr>
+<tr>
+<td><strong>直播与片段</strong>（<code>omp stream</code>、<code>omp clip</code>）</td>
+<td><code>https://live.omp.sh</code>（需要登录 Stencil）</td>
+<td>主动启用（仅通过手动命令）</td>
+<td>发送渲染后的终端屏幕行（不含已脱敏的秘密信息和 <code>stream.redactPatterns</code>）以及直播聊天内容，而不是原始会话 JSONL。</td>
+</tr>
+<tr>
+<td><strong>Stencil Spotlight</strong>（<code>spotlight.experiment.enabled</code>）</td>
+<td><code>https://cloud.stencil.so/v1/spotlight</code></td>
+<td>关闭（<code>false</code>）</td>
+<td>对工具输出进行整形和排序的实验性功能。除非你主动启用，否则保持关闭；<code>--no-spotlight</code> 或 <code>--offline</code> 也会限制此功能。</td>
+</tr>
+<tr>
+<td><strong>MCP 服务器、GitHub/GitLab、Browser、LSP/语法、<code>agy</code></strong></td>
+<td>已配置的服务器、GitHub/GitLab API、访问的 URL、语法/二进制文件下载源</td>
+<td>仅在配置或调用时</td>
+<td>使用 <code>--no-tools</code>、<code>--no-lsp</code> 或 <code>tools.approval.&lt;tool&gt;: deny</code> 禁用外部工具和扩展。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="what-stays-on-your-machine">哪些数据保留在你的机器上</h2>
+<p>除非你明确共享这些数据、通过直播或协作传输它们，或将它们放入提示词发送给远程模型，否则以下数据会保留在本地磁盘上：</p>
+<ul>
+<li><strong>会话记录：</strong> <code>~/.omp/agent/sessions/</code>（JSONL 格式的对话历史）。</li>
+<li><strong>凭据与本地状态：</strong> <code>~/.omp/agent/agent.db</code>（Ask-and-remember 授权还使用 <code>approval-cache.db</code>）。</li>
+<li><strong>临时文件与溢写输出：</strong> <code>local://</code> 会话临时目录。</li>
+<li><strong>记忆数据库与统计信息：</strong> 本地记忆后端和 <code>/stats</code>（<code>omp stats</code>）仪表板（通过本地环回接口提供）。</li>
+<li><strong>项目文件：</strong> 只有在你或工具查看磁盘上的文件时，这些文件才会被读取；只有实际放入某个轮次的内容才会发送给模型服务提供商。</li>
+</ul>
+<h2 id="redact-secrets-before-they-leave-your-machine">在秘密信息离开你的机器之前进行脱敏</h2>
+<p>启用内置的秘密信息混淆功能（<code>secrets.enabled: true</code>，默认关闭），可在向任何模型服务提供商发送内容或执行 <code>/share</code> 上传之前，对提示词、工具结果和回放文本中的凭据进行脱敏：</p>
+<pre><code class="language-yaml"># ~/.omp/agent/config.yml
+secrets:
+  enabled: true
+</code></pre>
+<p>启用后，omp 会自动检测：</p>
+<ul>
+<li>名称匹配常见秘密信息模式（<code>KEY</code>、<code>SECRET</code>、<code>TOKEN</code>、<code>PASSWORD</code>、<code>PASS</code>、<code>AUTH</code>、<code>CREDENTIAL</code>、<code>PRIVATE</code>、<code>OAUTH</code>）且值至少有 8 个字符的环境变量，以及嵌入连接 URL 中的密码（例如 <code>DATABASE_URL</code>）；</li>
+<li>内置支持的凭据格式（GitHub、GitLab、OpenAI、Anthropic、AWS、Google、Slack、npm、Stripe、Hugging Face、SendGrid、JWT、Bearer 令牌和 PEM 私钥）；以及</li>
+<li>来自 <code>~/.omp/agent/secrets.yml</code>（全局）和 <code>.omp/secrets.yml</code>（项目）的自定义条目。</li>
+</ul>
+<p>自定义条目支持两种模式：</p>
+<ul>
+<li><code>obfuscate</code>（默认）：在发往服务提供商的文本中，用 <code>$$GITHUBTOKEN_3P8W5JH1TK2Q:L$$</code> 之类的确定性占位符替换秘密信息，并在本地执行工具前将工具参数恢复为真实值，在本地显示时也恢复真实值。</li>
+<li><code>replace</code>：使用固定字符串进行单向替换（永不恢复）。</li>
+</ul>
+<pre><code class="language-yaml"># .omp/secrets.yml
+- type: plain
+  content: github_pat_abc123def456
+  friendlyName: GitHub Token
+- type: regex
+  content: &quot;postgres://[^\\s]+&quot;
+  mode: replace
+  replacement: &quot;postgres://***&quot;
+</code></pre>
+<blockquote>
+<p><strong>注意：<strong>密钥混淆</strong>不会</strong>扫描静态系统提示词、静态工具定义或图像和 PDF 等二进制载荷。有关凭据存储和认证代理，请参阅<a href="secrets.html">凭据与密钥</a>。</p>
+</blockquote>
+<h2 id="restrict-outbound-traffic---offline-and-air-gapped-setups">限制出站流量（<code>--offline</code> 和气隙环境）</h2>
+<p>三个启动标志（及对应设置）可阻止辅助功能（例如 <code>find</code> 判断、Spotlight、技能压缩、作业小组件和记忆辅助工具）在后台调用<strong>第二个</strong>服务提供商：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>标志</th>
+<th>设置</th>
+<th>默认值</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--no-judge</code></td>
+<td><code>models.noJudge</code></td>
+<td><code>false</code></td>
+<td>将评审调用限制为当前模型的服务提供商。</td>
+</tr>
+<tr>
+<td><code>--no-spotlight</code></td>
+<td><code>models.noSpotlight</code></td>
+<td><code>false</code></td>
+<td>将 Spotlight 调用限制为当前模型的服务提供商。</td>
+</tr>
+<tr>
+<td><code>--offline</code></td>
+<td><code>models.offline</code></td>
+<td><code>false</code></td>
+<td>同时应用上述两项限制。</td>
+</tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>警告：</strong><code>--offline</code> 仅限制辅助模型路由。它<strong>不会</strong>阻止 <code>bash</code>、<code>eval</code>、<code>web_search</code>、<code>read &lt;url&gt;</code> 或 MCP 服务器建立网络连接。</p>
+</blockquote>
+<p>对于使用本地模型引擎（例如 <code>ollama</code> 或 <code>llama.cpp</code>）的锁定本地环境或气隙环境，请在 <code>~/.omp/agent/config.yml</code> 中组合这些设置：</p>
+<pre><code class="language-yaml">startup:
+  checkUpdate: false
+update:
+  auto: false
+marketplace:
+  autoUpdate: off
+models:
+  offline: true
+providers:
+  webKeyless: false
+  fetch: local
+dev:
+  autoqa: false
+tools:
+  approval:
+    web_search: deny
+    browser: deny
+</code></pre>
+<h2 id="verify-what-leaves-your-machine">验证哪些内容会离开你的机器</h2>
+<p>你可以直接在自己的机器上验证 omp 的网络行为：</p>
+<ol>
+<li>使用 <code>omp config get startup.checkUpdate</code>、<code>omp config get providers.webKeyless</code> 和 <code>omp config get secrets.enabled</code> 检查生效的设置。</li>
+<li>通过本地检查代理（<code>HTTPS_PROXY=http://127.0.0.1:8080 omp -p &quot;hello&quot;</code>）运行测试启动，或使用操作系统防火墙监控连接（<code>lsof -i</code>、Little Snitch 或 <code>tcpdump</code>）。</li>
+<li>检查 <code>~/.omp/agent/</code>，查看 omp 在本地保存了哪些内容。</li>
+</ol>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="secrets.html">凭据与密钥</a>：了解 API 密钥和 OAuth 令牌的存储、加密方式，以及如何通过认证代理或网关进行隔离。</li>
+<li><a href="approvals.html">工具审批</a>：管控 shell 命令、受限文件夹和可联网工具。</li>
+<li><a href="custom-models.html">自定义和本地模型</a>：使用 Ollama、llama.cpp 或 LM Studio 完全在本地运行模型。</li>
+<li><a href="collab.html">协作与流式传输</a>：自行托管协作中继，或查看实时会话如何加密流量。</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="approvals.html" rel="prev" class="prev">← 工具审批</a>
+    <a href="secrets.html" rel="next" class="next">凭据与机密 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

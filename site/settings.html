@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="查找设置所在的位置，从会话或 shell 更改设置，并了解哪个值优先。">
+<title>设置 — omp 文档</title>
+<link rel="stylesheet" href="paper.css">
+<script src="layout.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="book">
+<aside class="contents">
+  <div class="brand">
+    <a class="wordmark" href="https://omp.sh/">omp</a>
+    <div class="icon-links"><a href="https://discord.gg/4NMW9cdXZa" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 5 7a20 20 0 0 0-3 11l5 2 1-2m8-12 3 1a20 20 0 0 1 3 11l-5 2-1-2M6 17c4 2 8 2 12 0M8 7c2-1 6-1 8 0"/><circle cx="8.5" cy="13" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></a><a href="https://github.com/can1357/oh-my-pi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.06c-3.12.68-3.77-1.33-3.77-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.69.07-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/></svg></a></div>
+  </div>
+  <div class="desktop-contents"><div class="contents-title">文档</div><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html" aria-current="page">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></div>
+  <details class="mobile-contents"><summary>文档 · 设置</summary><nav class="contents-groups" aria-label="文档"><details>
+<summary><span class="roman" aria-hidden="true">I</span><span>入门</span></summary>
+<ul><li><a href="index.html">概览</a></li><li><a href="install.html">安装与更新</a></li><li><a href="quickstart.html">快速入门</a></li><li><a href="how-it-works.html">omp 的工作原理</a></li><li><a href="coming-from.html">从其他智能体迁移</a></li><li><a href="best-practices.html">最佳实践</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">II</span><span>使用 omp</span></summary>
+<ul><li><a href="using.html">使用 omp</a></li><li><a href="plan.html">计划模式</a></li><li><a href="goal.html">目标与循环</a></li><li><a href="tern.html">Tern</a></li><li><a href="voice.html">语音</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">III</span><span>会话与上下文</span></summary>
+<ul><li><a href="sessions.html">会话</a></li><li><a href="session-tree.html">会话树</a></li><li><a href="context.html">上下文与压缩</a></li><li><a href="memory.html">记忆</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IV</span><span>模型与账户</span></summary>
+<ul><li><a href="providers.html">服务提供商</a></li><li><a href="roles.html">模型与角色</a></li><li><a href="usage.html">速度、用量与成本</a></li><li><a href="custom-models.html">自定义和本地模型</a></li><li><a href="prewalk.html">预先规划</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">V</span><span>工具与功能</span></summary>
+<ul><li><a href="files.html">文件和 shell</a></li><li><a href="editing.html">编辑代码</a></li><li><a href="code-intelligence.html">代码智能与调试</a></li><li><a href="web.html">Web 和浏览器</a></li><li><a href="computer.html">桌面控制</a></li><li><a href="review.html">代码审查</a></li><li><a href="commit.html">提交与 git</a></li><li><a href="github.html">GitHub 和 GitLab</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VI</span><span>智能体与协作</span></summary>
+<ul><li><a href="subagents.html">子智能体</a></li><li><a href="advisor.html">顾问</a></li><li><a href="vibe.html">氛围模式</a></li><li><a href="collab.html">协作与流式传输</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">VII</span><span>安全与隐私</span></summary>
+<ul><li><a href="approvals.html">工具审批</a></li><li><a href="privacy.html">离开你设备的数据</a></li><li><a href="secrets.html">凭据与机密</a></li><li><a href="security.html">安全扫描</a></li></ul>
+</details><details open>
+<summary><span class="roman" aria-hidden="true">VIII</span><span>自定义</span></summary>
+<ul><li><a href="settings.html" aria-current="page">设置</a></li><li><a href="extend.html">扩展 omp 的方式</a></li><li><a href="context-files.html">上下文文件</a></li><li><a href="skills.html">技能</a></li><li><a href="prompt-templates.html">提示词模板和关键词</a></li><li><a href="ttsr.html">流规则</a></li><li><a href="mcp.html">MCP 服务器</a></li><li><a href="plugins.html">插件和市场</a></li><li><a href="themes.html">主题和状态栏</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">IX</span><span>开发与集成</span></summary>
+<ul><li><a href="extension-authoring.html">扩展编写</a></li><li><a href="subagent-authoring.html">编写子智能体</a></li><li><a href="mcp-authoring.html">编写 MCP 服务器</a></li><li><a href="headless.html">无头与 CI</a></li><li><a href="sdk.html">SDK</a></li><li><a href="rpc.html">RPC</a></li><li><a href="acp.html">编辑器 (ACP)</a></li></ul>
+</details><details>
+<summary><span class="roman" aria-hidden="true">X</span><span>参考与帮助</span></summary>
+<ul><li><a href="cli.html">CLI 参考</a></li><li><a href="slash.html">斜杠命令</a></li><li><a href="keybindings.html">键位绑定</a></li><li><a href="env.html">环境变量</a></li><li><a href="tools.html">内置工具</a></li><li><a href="session-format.html">会话格式</a></li><li><a href="troubleshooting.html">故障排除</a></li></ul>
+</details></nav></details>
+</aside>
+<main id="main" class="leaf">
+  <header class="page-header">
+    <div class="running">
+      <span class="roman">§ 08</span><strong>自定义</strong>
+      <div class="layout-switch" role="group" aria-label="页面宽度">
+        <button type="button" data-view="center" aria-pressed="true">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 3v10m16-10v10"/><rect x="6" y="3" width="8" height="10" rx="1"/></svg>居中
+        </button>
+        <button type="button" data-view="wide" aria-pressed="false">
+          <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="3" width="16" height="10" rx="1"/><path d="M7 8h6"/></svg>宽屏
+        </button>
+      </div>
+    </div>
+    <h1>设置</h1>
+    <p class="lede">查找设置所在的位置，从会话或 shell 更改设置，并了解哪个值优先。</p>
+  </header>
+  <article class="article"><p>omp 无需配置文件即可运行。每项设置都有内置默认值，只需在文件中写下你改动的设置。</p>
+<p>有两种方式可以更改设置：在会话中使用 <code>/settings</code> 面板，或在 shell 中使用 <code>omp config</code> 命令。两种方式都会将设置保存到同一个 YAML 文件 <code>~/.omp/agent/config.yml</code>。项目可以通过自己的 <code>.omp/config.yml</code> 覆盖其中的设置。</p>
+<pre><code class="language-sh">omp config set theme.dark catppuccin-macchiato   # change a value
+omp config get theme.dark                        # read the value in effect
+omp config reset theme.dark                      # go back to the default
+</code></pre>
+<h2 id="change-a-setting-in-a-session">在会话中更改设置</h2>
+<p>运行 <code>/settings</code>。面板将设置分到十个选项卡中：<strong>Appearance</strong>、<strong>Model</strong>、<strong>Interaction</strong>、<strong>Context</strong>、<strong>Memory</strong>、<strong>Files</strong>、<strong>Shell</strong>、<strong>Tools</strong>、<strong>Tasks</strong> 和 <strong>Providers</strong>。直接输入文字即可按名称搜索所有选项卡中的设置。</p>
+<p>更改会立即在当前会话中生效，并保存到全局配置。每个选项卡都会显示已更改的设置数量，已更改的设置行会显示该项的默认值。</p>
+<p>面板不会列出所有设置。没有预设选项的列表和数值可使用 <code>omp config</code> 编辑，也可直接在 YAML 文件中编辑。</p>
+<h2 id="change-a-setting-from-the-shell">在 shell 中更改设置</h2>
+<p>进入要纳入其项目设置的目录，然后运行 <code>omp config</code>。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>omp config list</code></td>
+<td>输出所有设置，以及各自的生效值和类型或允许值。</td>
+</tr>
+<tr>
+<td><code>omp config list --scope global</code></td>
+<td>仅输出全局文件中设置的值。要查看项目文件中的设置，请使用 <code>--scope project</code>。</td>
+</tr>
+<tr>
+<td><code>omp config get &lt;key&gt;</code></td>
+<td>输出单项设置的生效值。</td>
+</tr>
+<tr>
+<td><code>omp config set &lt;key&gt; &lt;value&gt;</code></td>
+<td>将一个值保存到全局配置。</td>
+</tr>
+<tr>
+<td><code>omp config reset &lt;key&gt;</code></td>
+<td>从全局配置中移除该键，以便使用默认值或其他层提供的值。</td>
+</tr>
+<tr>
+<td><code>omp config path</code></td>
+<td>输出 <code>config.yml</code> 所在的目录。</td>
+</tr>
+</tbody></table>
+</div>
+<p>将 <code>--json</code> 添加到 <code>list</code>、<code>get</code>、<code>set</code> 或 <code>reset</code>，即可获得机器可读的输出。不指定操作的 <code>omp config</code> 等同于 <code>omp config list</code>。</p>
+<p>键使用以点分隔的完整路径：应写成 <code>theme.dark</code>，而不是 <code>theme</code>。值会根据设置的类型解析：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>传入的值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开/关</td>
+<td><code>true</code>、<code>false</code>、<code>yes</code>、<code>no</code>、<code>on</code>、<code>off</code>、<code>1</code> 或 <code>0</code></td>
+</tr>
+<tr>
+<td>数值</td>
+<td>直接填写数字</td>
+</tr>
+<tr>
+<td>选项</td>
+<td><code>omp config list</code> 为该键显示的选项之一</td>
+</tr>
+<tr>
+<td>列表</td>
+<td>JSON 数组，例如 <code>omp config set disabledProviders &#39;[&quot;ollama&quot;]&#39;</code></td>
+</tr>
+<tr>
+<td>映射</td>
+<td>JSON 对象，例如 <code>omp config set tools.approval &#39;{&quot;bash&quot;:&quot;prompt&quot;}&#39;</code></td>
+</tr>
+<tr>
+<td>文本</td>
+<td>该行的剩余内容</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>set</code> 和 <code>reset</code> 始终写入全局文件。如果生效值仍由项目文件、叠加配置或环境变量提供，<code>set</code> 会指出具体来源。</p>
+<blockquote>
+<p><strong>注意：</strong> <code>omp config list</code> 会遮盖已保存的凭据。<code>omp config get</code> 会原样输出你查询的单个值，不做遮盖。</p>
+</blockquote>
+<h2 id="where-settings-live">设置的存放位置</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>作用域</th>
+<th>位置</th>
+<th>写入方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全局</td>
+<td><code>~/.omp/agent/config.yml</code></td>
+<td><code>/settings</code>、<code>omp config set</code>、<code>omp config reset</code> 或你的编辑器</td>
+</tr>
+<tr>
+<td>配置档案</td>
+<td><code>~/.omp/profiles/&lt;name&gt;/agent/config.yml</code></td>
+<td>在 <code>omp --profile &lt;name&gt;</code> 下运行相同的命令</td>
+</tr>
+<tr>
+<td>项目</td>
+<td>启动 omp 的目录中的 <code>.omp/config.yml</code></td>
+<td>你的编辑器</td>
+</tr>
+<tr>
+<td>单次运行</td>
+<td>通过 <code>--config &lt;file&gt;</code> 传入的任意 YAML 文件</td>
+<td>不保存</td>
+</tr>
+<tr>
+<td>单次运行</td>
+<td>命令行标志，例如 <code>--approval-mode</code> 和 <code>--motion</code></td>
+<td>不保存</td>
+</tr>
+</tbody></table>
+</div>
+<p>这些文件使用纯 YAML 格式。以点分隔的键会写成嵌套映射：</p>
+<pre><code class="language-yaml"># ~/.omp/agent/config.yml
+theme:
+  dark: titanium
+tools:
+  approvalMode: write
+defaultThinkingLevel: medium
+</code></pre>
+<p>配置档案是一套独立的配置，拥有自己的设置、登录状态和会话。它会替代全局作用域，而不会继承全局设置。要查看某个配置档案，请将标志放在命令前：<code>omp --profile work config list</code>。</p>
+<h2 id="which-value-wins">哪个值会生效</h2>
+<p>按优先级从低到高排列：</p>
+<ol>
+<li>内置默认值</li>
+<li>全局配置（或当前使用的配置档案中的配置）</li>
+<li>项目配置</li>
+<li>通过 <code>--config</code> 指定的叠加配置文件，按指定顺序应用</li>
+<li>设置所声明的环境变量</li>
+<li>本次运行的命令行标志</li>
+</ol>
+<p>各层按键合并。列表是例外：较高层的列表会替换较低层的列表，而不是在其基础上追加。</p>
+<pre><code class="language-yaml"># ~/.omp/agent/config.yml
+tools:
+  approvalMode: write
+disabledProviders: [anthropic, openai]
+
+# &lt;repo&gt;/.omp/config.yml
+tools:
+  approval:
+    bash: prompt
+disabledProviders: [groq]
+</code></pre>
+<p>在该仓库中，<code>tools.approvalMode</code> 仍为 <code>write</code>，bash 会先请求批准，只有 <code>groq</code> 被禁用。有三个规则列表的处理方式不同：<code>bash.patterns</code>、<code>bashInterceptor.patterns</code> 和 <code>toolInterceptor.rules</code> 中的项目条目会排在全局条目前面，而不是替换它们。</p>
+<h2 id="settings-most-people-change">大多数人会更改的设置</h2>
+<p>下表中的默认值均为内置值。<code>omp config get &lt;key&gt;</code> 会显示当前对你生效的值。</p>
+<h3 id="models-and-thinking">模型与思考</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>modelRoles</code></td>
+<td>未设置</td>
+<td>将 <code>default</code>、<code>smol</code> 或 <code>slow</code> 等角色映射到模型。参见<a href="roles.html">模型与角色</a>。</td>
+</tr>
+<tr>
+<td><code>defaultThinkingLevel</code></td>
+<td><code>high</code></td>
+<td>控制支持思考的模型的推理程度。</td>
+</tr>
+<tr>
+<td><code>hideThinkingBlock</code></td>
+<td><code>false</code></td>
+<td>隐藏回复中的思考块。</td>
+</tr>
+<tr>
+<td><code>disabledProviders</code></td>
+<td><code>[]</code></td>
+<td>即使已登录，也将这些服务提供商排除在模型选择范围之外。</td>
+</tr>
+<tr>
+<td><code>advisor.enabled</code></td>
+<td><code>false</code></td>
+<td>配对第二个模型来审查每个轮次。参见<a href="advisor.html">顾问</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="approvals-and-safety">审批与安全</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tools.approvalMode</code></td>
+<td><code>yolo</code></td>
+<td>控制哪些工具调用无需批准即可运行：<code>always-ask</code>、<code>always-ask-cached</code>、<code>write</code> 或 <code>yolo</code>。参见<a href="approvals.html">工具审批</a>。</td>
+</tr>
+<tr>
+<td><code>tools.approval</code></td>
+<td>空</td>
+<td>针对单个工具的覆盖设置，例如 <code>bash: prompt</code>。</td>
+</tr>
+<tr>
+<td><code>secrets.enabled</code></td>
+<td><code>false</code></td>
+<td>在将内容发送给服务提供商之前，遮盖已配置的机密信息和形似凭据的文本。参见<a href="secrets.html">凭据与机密信息</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="input-and-session-behavior">输入与会话行为</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>steeringMode</code></td>
+<td><code>one-at-a-time</code></td>
+<td>控制你在轮次进行期间发送的消息如何投递：<code>one-at-a-time</code> 或 <code>all</code>。</td>
+</tr>
+<tr>
+<td><code>followUpMode</code></td>
+<td><code>one-at-a-time</code></td>
+<td>控制轮次结束后如何投递排队的后续消息。</td>
+</tr>
+<tr>
+<td><code>interruptMode</code></td>
+<td><code>immediate</code></td>
+<td>控制引导消息是中断正在运行的工具（<code>immediate</code>），还是等待（<code>wait</code>）。</td>
+</tr>
+<tr>
+<td><code>doubleEscapeAction</code></td>
+<td><code>rewind</code></td>
+<td>控制按两次 Escape 键时执行的操作：<code>rewind</code>、<code>tree</code> 或 <code>none</code>。</td>
+</tr>
+<tr>
+<td><code>tui.vimMode</code></td>
+<td><code>false</code></td>
+<td>在提示词输入区启用 Vim 风格的编辑。</td>
+</tr>
+<tr>
+<td><code>composer.predictions</code></td>
+<td><code>true</code></td>
+<td>以淡色文字的形式为你的下一条消息提供建议。</td>
+</tr>
+<tr>
+<td><code>completion.notify</code></td>
+<td><code>on</code></td>
+<td>在轮次结束或计划就绪时通知你。</td>
+</tr>
+<tr>
+<td><code>autoResume</code></td>
+<td><code>false</code></td>
+<td>启动时重新打开当前目录中最近的会话。</td>
+</tr>
+<tr>
+<td><code>plan.defaultOnStartup</code></td>
+<td><code>false</code></td>
+<td>以计划模式启动每个会话。</td>
+</tr>
+<tr>
+<td><code>startup.quiet</code></td>
+<td><code>false</code></td>
+<td>跳过欢迎界面和启动消息。</td>
+</tr>
+<tr>
+<td><code>update.auto</code></td>
+<td><code>false</code></td>
+<td>启动时在后台安装更新。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="appearance">外观</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>默认值</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>theme.dark</code></td>
+<td><code>titanium</code></td>
+<td>在深色终端背景下使用的主题。</td>
+</tr>
+<tr>
+<td><code>theme.light</code></td>
+<td><code>light</code></td>
+<td>在浅色终端背景下使用的主题。</td>
+</tr>
+<tr>
+<td><code>symbolPreset</code></td>
+<td><code>unicode</code></td>
+<td>图标集：<code>unicode</code>、<code>nerd</code> 或 <code>ascii</code>。</td>
+</tr>
+<tr>
+<td><code>statusLine.preset</code></td>
+<td><code>default</code></td>
+<td>状态行布局。参见<a href="themes.html">主题与状态行</a>。</td>
+</tr>
+<tr>
+<td><code>tui.screen</code></td>
+<td><code>inline</code></td>
+<td><code>inline</code> 在 shell 提示符下方绘制界面；<code>fullscreen</code> 接管整个终端。</td>
+</tr>
+<tr>
+<td><code>display.toolActivity</code></td>
+<td><code>detailed</code></td>
+<td>工具调用在会话记录中的显示方式：<code>detailed</code>、<code>concise</code> 或 <code>hidden</code>。</td>
+</tr>
+<tr>
+<td><code>tui.motion</code></td>
+<td><code>full</code></td>
+<td>动画级别：<code>full</code>、<code>reduced</code> 或 <code>none</code>。</td>
+</tr>
+<tr>
+<td><code>terminal.showImages</code></td>
+<td><code>true</code></td>
+<td>在终端中内嵌显示图像。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="context-and-memory">上下文与记忆</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>compaction.enabled</code></td>
+<td><code>true</code></td>
+<td>对话变得很大时自动压缩。参见<a href="context.html">上下文与压缩</a>。</td>
+</tr>
+<tr>
+<td><code>compaction.thresholdPercent</code></td>
+<td><code>-1</code></td>
+<td>触发压缩的上下文窗口百分比。<code>-1</code> 会让 omp 自行决定。</td>
+</tr>
+<tr>
+<td><code>memory.backend</code></td>
+<td><code>off</code></td>
+<td>omp 在会话之间保存记忆的位置。参见<a href="memory.html">记忆</a>。</td>
+</tr>
+<tr>
+<td><code>contextFiles.extra</code></td>
+<td><code>[]</code></td>
+<td>要加载的额外指令文件名，例如 <code>AGENTS.local.md</code>。参见<a href="context-files.html">上下文文件</a>。</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="tools-and-agents">工具和智能体</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>edit.mode</code></td>
+<td><code>hashline</code></td>
+<td>模型使用的编辑工具变体。</td>
+</tr>
+<tr>
+<td><code>lsp.enabled</code></td>
+<td><code>true</code></td>
+<td>语言服务器：写入后运行诊断，并提供 <code>lsp</code> 工具。</td>
+</tr>
+<tr>
+<td><code>lsp.formatOnWrite</code></td>
+<td><code>false</code></td>
+<td>omp 写入文件后对其进行格式化。</td>
+</tr>
+<tr>
+<td><code>web_search.enabled</code></td>
+<td><code>true</code></td>
+<td>网络搜索工具。</td>
+</tr>
+<tr>
+<td><code>github.enabled</code></td>
+<td><code>false</code></td>
+<td>GitHub 工具。</td>
+</tr>
+<tr>
+<td><code>computer.enabled</code></td>
+<td><code>false</code></td>
+<td>桌面控制。参见<a href="computer.html">桌面控制</a>。</td>
+</tr>
+<tr>
+<td><code>task.maxRecursionDepth</code></td>
+<td><code>1</code></td>
+<td>子智能体可运行的代数。<code>0</code> 会关闭子智能体。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="find-any-other-setting">查找其他设置</h2>
+<p>上面的表格只列出了部分设置。要查找其余设置：</p>
+<ul>
+<li>在 <code>/settings</code> 中搜索。每行都有说明。</li>
+<li>运行 <code>omp config list</code> 并筛选结果：<code>omp config list | grep -i compaction</code>。</li>
+<li>如果要查看每个键及其类型和说明，请运行 <code>omp config list --json</code>。</li>
+</ul>
+<p>功能页面会在所控制行为的旁边说明其自身设置。键盘快捷键不是设置；参见<a href="keybindings.html">按键绑定</a>。</p>
+<h2 id="use-different-settings-in-one-project">在一个项目中使用不同的设置</h2>
+<p>在启动 omp 的目录中创建 <code>.omp/config.yml</code>：</p>
+<pre><code class="language-yaml"># &lt;repo&gt;/.omp/config.yml
+modelRoles:
+  default: anthropic/claude-sonnet-4-5
+
+tools:
+  approvalMode: write
+
+compaction:
+  thresholdPercent: 80
+</code></pre>
+<p>omp 只会读取你启动它所在目录中的项目设置。它不会搜索父目录。</p>
+<p>不要将凭据放入已提交的项目文件中。请使用登录、环境变量或未跟踪的覆盖文件。</p>
+<p>如果不使用项目文件，想按目录调整列表，可为 <code>disabledProviders</code> 或 <code>enabledModels</code> 添加带有 <code>path</code> 的条目：</p>
+<pre><code class="language-yaml"># ~/.omp/agent/config.yml
+disabledProviders:
+  - ollama                     # everywhere
+  - path: ~/clients/acme
+    providers: [openai]        # only under this directory
+</code></pre>
+<h2 id="try-settings-for-one-run">为单次运行试用设置</h2>
+<p>使用 <code>--config</code> 传入 YAML 文件。它只会应用于本次运行，且不会保存。</p>
+<pre><code class="language-sh">omp --config ./ci.yml &quot;diagnose this failure&quot;
+omp --config ./base.yml --config ./experiment.yml
+</code></pre>
+<p>后面的文件优先级高于前面的文件。覆盖文件必须存在，且必须是 YAML 映射，否则 omp 会在启动时停止。脚本也可以将 <code>PI_CONFIG_FILES</code> 设置为路径列表；这些文件会在任何 <code>--config</code> 文件之前加载。</p>
+<h2 id="when-edits-take-effect">编辑何时生效</h2>
+<p>正在运行的交互式会话会监视全局文件、项目文件和所有覆盖文件。在编辑器中或通过另一个终端中的 <code>omp config set</code> 所做的更改，会在短暂延迟后应用到会话。如果编辑后的文件无效，omp 会保留该文件上一次有效的值，并记录警告。</p>
+<p>有些操作只会在启动时执行，例如加载扩展。如果某项设置的更改看似没有效果，请重启 omp。</p>
+<h2 id="troubleshooting">故障排除</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目值没有生效。</td>
+<td>在包含 <code>.omp/config.yml</code> 的目录中启动 omp。然后在该目录运行 <code>omp config get &lt;key&gt;</code>，查看当前生效的值。</td>
+</tr>
+<tr>
+<td><code>omp config set</code> 打印出 <strong>项目设置会覆盖此处的值；请在该处编辑或删除它，才能应用已保存的值。</strong></td>
+<td>项目文件设置了相同的键。请编辑 <code>.omp/config.yml</code>。</td>
+</tr>
+<tr>
+<td><code>omp config set</code> 提示某个环境变量覆盖了该值。</td>
+<td>取消设置它所指出的变量，或接受该变量在此 shell 中优先生效。</td>
+</tr>
+<tr>
+<td>项目中的列表使全局配置中的列表消失了。</td>
+<td>项目列表替换了全局列表。请在项目文件中重复添加仍要保留的条目。</td>
+</tr>
+<tr>
+<td><code>Unknown setting: &lt;key&gt;</code></td>
+<td>运行 <code>omp config list</code> 并复制完整的点分隔键。</td>
+</tr>
+<tr>
+<td>值被拒绝。</td>
+<td>使用该键支持的值之一。命令行中的列表和映射必须是有效的 JSON。</td>
+</tr>
+<tr>
+<td>omp 启动时停止，并报告一个以 <code>.broken-</code> 结尾的文件和一个数字。</td>
+<td>你的 <code>config.yml</code> 不是有效的 YAML。omp 已将其移到别处。修复副本并将其移回 <code>config.yml</code>。</td>
+</tr>
+<tr>
+<td><code>omp config set</code> 更改了错误的配置。</td>
+<td>它会写入当前活动配置文件。运行 <code>omp config path</code> 查看该文件所在的目录。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="related">相关内容</h2>
+<ul>
+<li><a href="extend.html">扩展 omp 的方式</a>：当设置不够用且你需要指令、技能或插件时</li>
+<li><a href="roles.html">模型与角色</a>：为每个角色选择模型</li>
+<li><a href="approvals.html">工具审批</a>：决定哪些操作可以不经询问直接运行</li>
+<li><a href="env.html">环境变量</a>：覆盖或重新定位设置的变量</li>
+</ul>
+</article>
+  <nav class="page-turn" aria-label="章节">
+    <a href="security.html" rel="prev" class="prev">← 安全扫描</a>
+    <a href="extend.html" rel="next" class="next">扩展 omp 的方式 →</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>
